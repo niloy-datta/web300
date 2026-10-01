@@ -1,0 +1,11 @@
+services:
+  api-ts:
+    profiles: ["ts-sidecar"]
+    build:
+      context: .
+      dockerfile: apps/api-ts/Dockerfile
+    environment:
+      PORT: "8081"
+  redis-ts:
+    profiles: ["ts-sidecar"]
+    image: redis:8.2.9-alpine

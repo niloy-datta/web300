@@ -1,0 +1,17 @@
+*
+!apps/
+!apps/api/
+!apps/api/pom.xml
+!apps/api/src/
+!apps/api/src/**
+!apps/web/
+!apps/web/**
+!scripts/
+!scripts/start-render-free.sh
+**/node_modules/
+**/.next/
+**/target/
+**/.env*
+**/*.tsbuildinfo
+**/test-results/
+**/playwright-report/

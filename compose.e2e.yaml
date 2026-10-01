@@ -1,0 +1,15 @@
+services:
+  db:
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/postgresql/data:rw,nosuid,size=512m
+  api:
+    environment:
+      MFA_ENFORCEMENT_ENABLED: "true"
+      SHL_DEPLOYMENT_MODE: development
+      COMMISSION_AUTHORIZED_USERS: ""
+  web:
+    ports: !override
+      - "127.0.0.1:${SHL_E2E_PORT:-3107}:3000"
+    environment:
+      SHL_PUBLIC_ORIGIN: "http://127.0.0.1:${SHL_E2E_PORT:-3107}"

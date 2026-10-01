@@ -1,0 +1,24 @@
+FROM maven:3.9.11-eclipse-temurin-25 AS api
+WORKDIR /build
+COPY apps/api/pom.xml ./pom.xml
+COPY apps/api/src ./src
+RUN mvn -q -DskipTests package
+FROM node:24-bookworm-slim AS web
+WORKDIR /web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY apps/web ./
+RUN npm run build
+FROM eclipse-temurin:25-jre AS java
+FROM node:24-bookworm-slim
+ENV NODE_ENV=production JAVA_HOME=/opt/java/openjdk PATH="/opt/java/openjdk/bin:${PATH}"
+RUN apt-get update && apt-get install -y --no-install-recommends curl tini && rm -rf /var/lib/apt/lists/*
+COPY --from=java /opt/java/openjdk /opt/java/openjdk
+WORKDIR /app
+COPY --from=api /build/target/*.jar /app/app.jar
+COPY --from=web --chown=node:node /web /app/web
+COPY scripts/start-render-free.sh /app/start-render-free.sh
+RUN chmod 755 /app/start-render-free.sh
+USER node
+EXPOSE 10000
+ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/app/start-render-free.sh"]

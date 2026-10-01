@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: shl-nexus-free
+    runtime: docker
+    region: singapore
+    plan: free
+    branch: deploy/render-authenticated
+    dockerfilePath: Dockerfile.render-free
+    dockerContext: .
+    healthCheckPath: /login
+    envVars:
+      - key: DB_HOST
+        fromDatabase: {name: shl-operations-staging-db, property: host}
+      - key: DB_PORT
+        fromDatabase: {name: shl-operations-staging-db, property: port}
+      - key: DB_NAME
+        fromDatabase: {name: shl-operations-staging-db, property: database}
+      - key: DB_USERNAME
+        fromDatabase: {name: shl-operations-staging-db, property: user}
+      - key: DB_PASSWORD
+        fromDatabase: {name: shl-operations-staging-db, property: password}
+      - key: SHL_DEPLOYMENT_MODE
+        value: production
+      - key: MFA_ENFORCEMENT_ENABLED
+        value: "false"
+      - key: SHL_ALLOW_PASSWORD_ONLY_LOGIN
+        value: "true"
+      - key: MFA_ENCRYPTION_SEED
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_USERNAME
+        value: admin
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: COMMISSION_AUTHORIZED_USERS
+        value: ""
