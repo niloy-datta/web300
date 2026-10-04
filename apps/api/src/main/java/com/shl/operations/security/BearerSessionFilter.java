@@ -2,7 +2,6 @@ package com.shl.operations.security;
 
 import java.io.IOException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -16,8 +15,12 @@ public class BearerSessionFilter extends OncePerRequestFilter
 {
     private final SessionService sessions;
     public BearerSessionFilter(SessionService sessions)
-    { this.sessions=sessions; }
+    {
+        this.sessions=sessions;
+    }
 
+    // Password-only sessions may access only the minimum enrollment/logout endpoints.
+    // Every request is evaluated against current staff MFA state, including old sessions.
     private static boolean enrollmentEndpoint(HttpServletRequest request)
     {
         String path=request.getRequestURI();
@@ -35,23 +38,28 @@ public class BearerSessionFilter extends OncePerRequestFilter
         String auth=request.getHeader("Authorization");
         if (auth!=null && auth.startsWith("Bearer ")
             && SecurityContextHolder.getContext().getAuthentication()==null)
-            {
+        {
             var valid=sessions.validate(auth.substring(7));
             if (valid!=null)
             {
-                if (valid.enrollmentRequired() && !enrollmentEndpoint(request))
+                // A session without an approved device (ENFORCE mode) gets the same minimal surface:
+                // it can set up MFA and log out, and nothing else.
+                if ((valid.enrollmentRequired() || valid.deviceRequired()) && !enrollmentEndpoint(request))
                 {
+                    // sendError dispatches /error, which a deny-all security chain can
 
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                     response.setContentType("application/json");
                     response.setHeader("Cache-Control","no-store");
-                    response.getWriter().write("{\"error\":\"MFA enrollment required\"}");
+                    response.getWriter().write(valid.enrollmentRequired()
+                        ? "{\"error\":\"MFA enrollment required\"}"
+                        : "{\"error\":\"Device approval required\"}");
                     return;
                 }
                 var ctx=SecurityContextHolder.createEmptyContext();
                 ctx.setAuthentication(new UsernamePasswordAuthenticationToken(
                     valid.username(),null,
-                    java.util.List.of(new SimpleGrantedAuthority("ROLE_"+valid.role()))));
+                    StaffRoles.authorities(valid.role())));
                 SecurityContextHolder.setContext(ctx);
             }
         }
