@@ -35,17 +35,19 @@ public class MfaService
     public MfaService(JdbcTemplate db, PasswordEncoder passwords, AuditService audit,
         @Value("${MFA_ENCRYPTION_KEY:}") String encryptionKey,
         @Value("${MFA_ENFORCEMENT_ENABLED:false}") boolean mfaEnforced)
-        {
+    {
         this.db=db;this.passwords=passwords;this.audit=audit;this.encryptionKey=encryptionKey;this.mfaEnforced=mfaEnforced;
         if (mfaEnforced && !encryptionKey.matches("[0-9a-fA-F]{64}"))
             throw new IllegalStateException(
                 "MFA enforcement requires a valid 256-bit encryption key");
     }
     public record Enrollment(String secret,String otpAuthUrl)
-    {}
+    {
+    }
     public record Status(boolean enabled, boolean enrollmentPending,
         long recoveryCodesRemaining, boolean required)
-        {}
+        {
+        }
 
     private byte[] secretKey()
     {
@@ -66,9 +68,13 @@ public class MfaService
             byte[] joined=ByteBuffer.allocate(iv.length+encrypted.length).put(iv).put(encrypted).array();
             return Base64.getUrlEncoder().withoutPadding().encodeToString(joined);
         } catch (ResponseStatusException e)
-        { throw e; }
+        {
+            throw e;
+        }
         catch (Exception e)
-        { throw new IllegalStateException("MFA encryption failed",e); }
+        {
+            throw new IllegalStateException("MFA encryption failed",e);
+        }
     }
     private String decrypt(String encoded)
     {
@@ -82,9 +88,13 @@ public class MfaService
             return new String(cipher.doFinal(Arrays.copyOfRange(bytes,12,bytes.length)),
                 StandardCharsets.UTF_8);
         } catch (ResponseStatusException e)
-        { throw e; }
+        {
+            throw e;
+        }
         catch (Exception e)
-        { throw new IllegalStateException("MFA secret decryption failed",e); }
+        {
+            throw new IllegalStateException("MFA secret decryption failed",e);
+        }
     }
     private static String hash(String code)
     {
@@ -93,7 +103,9 @@ public class MfaService
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(code.getBytes(StandardCharsets.UTF_8)));
         } catch (Exception e)
-        { throw new IllegalStateException(e); }
+        {
+            throw new IllegalStateException(e);
+        }
     }
     private static String base32(byte[] bytes)
     {
@@ -126,7 +138,7 @@ public class MfaService
         }
         return out.toByteArray();
     }
-
+    /** RFC 6238 (SHA1/30 seconds/6 digits). Public for deterministic interoperability testing. */
     public static String totpAt(String secret,long counter)
     {
         try
@@ -139,7 +151,9 @@ public class MfaService
                 |((bytes[index+2]&0xff)<<8)|(bytes[index+3]&0xff);
             return String.format(Locale.ROOT,"%06d",number%1_000_000);
         } catch (Exception e)
-        { throw new IllegalStateException("TOTP calculation failed",e); }
+        {
+            throw new IllegalStateException("TOTP calculation failed",e);
+        }
     }
     private Long matchedStep(String secret,String code,Long last)
     {
@@ -227,12 +241,12 @@ public class MfaService
                 """,UUID.randomUUID(),id,hash(body));
             codes.add(displayed);
         }
-
+        // Any password-only sessions must not survive MFA activation.
         db.update("UPDATE auth_sessions SET revoked_at=now() WHERE staff_id=? AND revoked_at IS NULL",id);
         audit.log("MFA_ENABLED","STAFF",id,"Recovery codes issued; sessions revoked");
         return codes;
     }
-
+    /** Caller holds the login rate-limiter row lock; the staff row serializes code reuse. */
     @Transactional
     public boolean verify(UUID staffId,String code)
     {
