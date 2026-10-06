@@ -24,14 +24,16 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 public class SecurityConfig
 {
     @Bean PasswordEncoder passwordEncoder()
-    { return new BCryptPasswordEncoder(); }
+    {
+        return new BCryptPasswordEncoder();
+    }
 
     @Bean UserDetailsService users(JdbcTemplate db)
     {
         return username -> db.query("SELECT username, password_hash, role, enabled FROM staff_users WHERE username = ?",
             (rs, row) -> User.withUsername(rs.getString("username"))
                 .password(rs.getString("password_hash"))
-                .authorities("ROLE_" + rs.getString("role"))
+                .authorities(StaffRoles.authorityNames(rs.getString("role")))
                 .disabled(!rs.getBoolean("enabled")).build(), username)
             .stream().findFirst().orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
     }
@@ -44,7 +46,7 @@ public class SecurityConfig
         @Value("${MFA_ENFORCEMENT_ENABLED:false}") boolean mfaRequired,
         @Value("${MFA_ENCRYPTION_KEY:}") String mfaKey,
         @Value("${SHL_ALLOW_PASSWORD_ONLY_LOGIN:false}") boolean allowPasswordOnly)
-        {
+    {
         return args ->
         {
             ReleaseSafety.verify(deploymentMode, profiles, mfaRequired, mfaKey, allowPasswordOnly);
@@ -66,7 +68,7 @@ public class SecurityConfig
     @Bean
     public org.springframework.security.access.expression.method.MethodSecurityExpressionHandler methodSecurityExpressionHandler(
         com.shl.operations.accesscontrol.ShlPermissionEvaluator permissionEvaluator)
-        {
+    {
         var handler = new org.springframework.security.access.expression.method.DefaultMethodSecurityExpressionHandler();
         handler.setPermissionEvaluator(permissionEvaluator);
         return handler;
@@ -78,13 +80,23 @@ public class SecurityConfig
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
 
+
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/sessions").permitAll()
 
+                .requestMatchers(HttpMethod.POST, "/api/auth/device-challenge").permitAll()
+                // Anonymous forgotten-password flow: mail goes only to the configured recovery address.
+                .requestMatchers(HttpMethod.POST, "/api/auth/password-recovery", "/api/auth/password-recovery/redeem").permitAll()
+                // Fine-grained security.* permissions are enforced per method with @PreAuthorize.
+                .requestMatchers("/api/auth/devices/**", "/api/auth/devices", "/api/security/**").authenticated()
+
                 .requestMatchers(HttpMethod.POST, "/api/integrations/website/leads").permitAll()
                 .requestMatchers("/api/auth/sessions/**", "/api/auth/sessions", "/api/auth/mfa/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/me", "/api/me/effective-permissions").authenticated()
+                .requestMatchers("/api/enterprise/access-control/**", "/api/access-control/**").authenticated()
+                .requestMatchers("/api/documents/download/**", "/api/enterprise/documents/download/**").permitAll()
+                .requestMatchers("/api/documents/**", "/api/enterprise/documents/**").authenticated()
 
                 .requestMatchers("/api/staff/password", "/api/staff/options").authenticated()
                 .requestMatchers("/api/staff/**", "/api/staff").hasRole("ADMIN")
@@ -115,6 +127,7 @@ public class SecurityConfig
                 .requestMatchers("/api/tasks/**", "/api/tasks").hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING","LOGISTICS","FINANCE")
                 .requestMatchers("/api/rfqs/**", "/api/rfqs").hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING")
                 .requestMatchers("/api/products/**", "/api/products").hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING")
+                // Widest role set used by the partner controllers; their @PreAuthorize narrows
 
                 .requestMatchers("/api/partner-intelligence/**")
                     .hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING","LOGISTICS")
@@ -124,6 +137,9 @@ public class SecurityConfig
                     .hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING")
                 .requestMatchers(HttpMethod.PUT,"/api/customers/*","/api/suppliers/*")
                     .hasAnyRole("ADMIN","MANAGEMENT","BD","SOURCING")
+                // IT-only Mail Intelligence: authenticated here; each endpoint enforces an explicit
+
+                .requestMatchers("/api/mail/**").authenticated()
                 .requestMatchers("/api/**").denyAll()
                 .anyRequest().denyAll())
             .httpBasic(b -> b.disable())

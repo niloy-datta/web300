@@ -2,10 +2,12 @@ package com.shl.operations.security;
 
 import java.util.Arrays;
 
+/** Reject unsafe release configuration before accepting production traffic. */
 public final class ReleaseSafety
 {
     private ReleaseSafety()
-    {}
+    {
+    }
 
     public static boolean isProduction(String mode, String activeProfiles)
     {
