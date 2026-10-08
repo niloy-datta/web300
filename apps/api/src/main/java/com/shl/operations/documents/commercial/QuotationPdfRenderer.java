@@ -55,10 +55,13 @@ public class QuotationPdfRenderer
             PDPageContentStream cs = new PDPageContentStream(doc, currentPage);
             float y = PAGE_HEIGHT - 40f;
 
+
             y = drawHeader(cs, data, y);
             y = drawCustomerAndMetaBlock(cs, data, y);
 
+
             y = drawTableHeader(cs, y);
+
 
             for (QuotationLineData item : data.items())
             {
@@ -77,6 +80,7 @@ public class QuotationPdfRenderer
                 y = drawTableRow(cs, item, data.currency(), y);
             }
 
+
             if (y < MARGIN_BOTTOM + 100f)
             {
                 cs.close();
@@ -90,6 +94,7 @@ public class QuotationPdfRenderer
             y = drawTotalsAndTerms(cs, data, y);
 
             cs.close();
+
 
             int totalPages = pages.size();
             for (int i = 0; i < totalPages; i++)
@@ -116,10 +121,12 @@ public class QuotationPdfRenderer
     {
         DocumentIssuerProfile issuer = data.issuer();
 
+
         cs.setNonStrokingColor(new java.awt.Color(18, 38, 58));
         cs.addRect(MARGIN_LEFT, y - 4f, CONTENT_WIDTH, 4f);
         cs.fill();
         y -= 20f;
+
 
         cs.setNonStrokingColor(new java.awt.Color(20, 25, 35));
         cs.setFont(fontBold, 16f);
@@ -127,6 +134,7 @@ public class QuotationPdfRenderer
         cs.newLineAtOffset(MARGIN_LEFT, y);
         cs.showText(sanitize(issuer.legalName()));
         cs.endText();
+
 
         String title = sanitize(data.documentType());
         cs.setFont(fontBold, 18f);
@@ -138,12 +146,14 @@ public class QuotationPdfRenderer
         cs.endText();
         y -= 14f;
 
+
         cs.setFont(fontRegular, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(80, 85, 95));
         cs.beginText();
         cs.newLineAtOffset(MARGIN_LEFT, y);
         cs.showText(sanitize(issuer.divisionName() + " • " + issuer.addressLine1()));
         cs.endText();
+
 
         String contactInfo = sanitize(issuer.email() + " • " + issuer.phone());
         float contactWidth = fontRegular.getStringWidth(contactInfo) / 1000f * 8.5f;
@@ -152,6 +162,7 @@ public class QuotationPdfRenderer
         cs.showText(contactInfo);
         cs.endText();
         y -= 18f;
+
 
         cs.setStrokingColor(new java.awt.Color(210, 215, 225));
         cs.setLineWidth(0.75f);
@@ -186,6 +197,7 @@ public class QuotationPdfRenderer
     {
         float blockTop = y;
         float halfWidth = CONTENT_WIDTH / 2f;
+
 
         cs.setFont(fontBold, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(100, 105, 115));
@@ -225,6 +237,7 @@ public class QuotationPdfRenderer
 
         float leftBottom = y;
 
+
         float rightX = MARGIN_LEFT + halfWidth + 10f;
         float rightY = blockTop;
 
@@ -244,6 +257,7 @@ public class QuotationPdfRenderer
         rightY = drawMetaLine(cs, rightX, rightY, "Validity Period:", validStr);
 
         float bottomY = Math.min(leftBottom, rightY) - 12f;
+
 
         cs.setStrokingColor(new java.awt.Color(230, 235, 240));
         cs.setLineWidth(0.5f);
@@ -289,6 +303,7 @@ public class QuotationPdfRenderer
         cs.setFont(fontBold, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(30, 40, 55));
 
+
         cs.beginText();
         cs.newLineAtOffset(MARGIN_LEFT + 6f, y + 2f);
         cs.showText("#");
@@ -311,11 +326,13 @@ public class QuotationPdfRenderer
     {
         float rowHeight = item.specifications() != null && !item.specifications().isBlank() ? 26f : 16f;
 
+
         cs.setStrokingColor(new java.awt.Color(235, 238, 243));
         cs.setLineWidth(0.5f);
         cs.moveTo(MARGIN_LEFT, y - 4f);
         cs.lineTo(MARGIN_LEFT + CONTENT_WIDTH, y - 4f);
         cs.stroke();
+
 
         cs.setFont(fontRegular, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(60, 65, 75));
@@ -323,6 +340,7 @@ public class QuotationPdfRenderer
         cs.newLineAtOffset(MARGIN_LEFT + 6f, y + 2f);
         cs.showText(String.valueOf(item.lineNumber()));
         cs.endText();
+
 
         cs.setFont(fontBold, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(20, 25, 35));
@@ -341,13 +359,17 @@ public class QuotationPdfRenderer
             cs.endText();
         }
 
+
         cs.setFont(fontRegular, 8.5f);
         cs.setNonStrokingColor(new java.awt.Color(30, 35, 45));
         drawRightText(cs, fontRegular, 8.5f, MONEY_FMT.format(item.quantity()), MARGIN_LEFT + 25f + 220f + 60f - 6f, y + 2f);
 
+
         drawCenterText(cs, fontRegular, 8.5f, sanitize(item.unit()), MARGIN_LEFT + 25f + 220f + 60f + (45f / 2f), y + 2f);
 
+
         drawRightText(cs, fontRegular, 8.5f, PRICE_FMT.format(item.unitPrice()), MARGIN_LEFT + 25f + 220f + 60f + 45f + 80f - 6f, y + 2f);
+
 
         cs.setFont(fontBold, 8.5f);
         drawRightText(cs, fontBold, 8.5f, MONEY_FMT.format(item.lineTotal()), MARGIN_LEFT + CONTENT_WIDTH - 6f, y + 2f);
@@ -358,6 +380,7 @@ public class QuotationPdfRenderer
     private float drawTotalsAndTerms(PDPageContentStream cs, QuotationDocumentData data, float y) throws IOException
     {
         y -= 6f;
+
 
         float boxWidth = 200f;
         float boxX = MARGIN_LEFT + CONTENT_WIDTH - boxWidth;
@@ -389,6 +412,7 @@ public class QuotationPdfRenderer
         cs.endText();
 
         y -= (boxH + 14f);
+
 
         cs.setNonStrokingColor(new java.awt.Color(248, 249, 251));
         cs.addRect(MARGIN_LEFT, y - 48f, CONTENT_WIDTH, 54f);
@@ -432,6 +456,7 @@ public class QuotationPdfRenderer
         String text = sanitize(watermarkText);
         float textWidth = fontBold.getStringWidth(text) / 1000f * 42f;
 
+
         cs.saveGraphicsState();
         PDExtendedGraphicsState gs = new PDExtendedGraphicsState();
         gs.setNonStrokingAlphaConstant(0.12f);
@@ -444,6 +469,7 @@ public class QuotationPdfRenderer
         cs.showText(text);
         cs.endText();
         cs.restoreGraphicsState();
+
 
         cs.beginText();
         cs.setFont(fontBold, 9f);
