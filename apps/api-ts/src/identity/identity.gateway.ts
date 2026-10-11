@@ -3,7 +3,7 @@ import { ForbiddenException, Injectable, ServiceUnavailableException, Unauthoriz
 export interface CurrentUser
 { username: string; role: string; }
 
-
+/** Delegates every check to the legacy API. No token or authorization result is cached. */
 @Injectable()
 export class IdentityGateway
 {

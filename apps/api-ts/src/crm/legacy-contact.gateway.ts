@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, ServiceUnavailable
 
 type ContactResource = 'customers' | 'suppliers';
 
-
+/** Delegate each read to the current authority; never cache a session or a response. */
 @Injectable()
 export class LegacyContactGateway
 {

@@ -11,14 +11,16 @@ export class ContactsController
   @Get('customers')
   @ApiOperation({ summary: 'Read customers from the legacy authority' })
   @ApiResponse({ status: 200, description: 'Legacy customer page' })
-  customers(@Req() request: { url: string }, @Headers('authorization') token?: string): Promise<unknown>
+  customers(@Req() request:
+  { url: string }, @Headers('authorization') token?: string): Promise<unknown>
   {
     return this.contacts.list('customers', request.url, token);
   }
   @Get('suppliers')
   @ApiOperation({ summary: 'Read suppliers from the legacy authority' })
   @ApiResponse({ status: 200, description: 'Legacy supplier page' })
-  suppliers(@Req() request: { url: string }, @Headers('authorization') token?: string): Promise<unknown>
+  suppliers(@Req() request:
+  { url: string }, @Headers('authorization') token?: string): Promise<unknown>
   {
     return this.contacts.list('suppliers', request.url, token);
   }

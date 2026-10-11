@@ -19,7 +19,8 @@ test('liveness is process-only and request IDs are server-generated', async () =
 test('readiness requires the protected Java API to answer its unauthenticated challenge', async () =>
 {
   const originalFetch = globalThis.fetch;
-  let probe: { url: string; method?: string; redirect?: string; authorization: string | null } | undefined;
+  let probe:
+  { url: string; method?: string; redirect?: string; authorization: string | null } | undefined;
   globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
   {
     probe = {

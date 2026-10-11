@@ -1,6 +1,6 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 
-
+/** The sidecar cannot serve delegated routes when the authoritative Java API is unavailable. */
 @Injectable()
 export class LegacyApiReadiness
 {

@@ -10,8 +10,11 @@ class SafeErrorFilter implements ExceptionFilter
   catch(error: unknown, host: ArgumentsHost): void
   {
     const context = host.switchToHttp();
-    const response = context.getResponse<{ status(code: number): { send(value: unknown): void } }>();
-    const request = context.getRequest<{ id: string }>();
+    const response = context.getResponse<
+    { status(code: number):
+    { send(value: unknown): void } }>();
+    const request = context.getRequest<
+    { id: string }>();
     const status = error instanceof HttpException ? error.getStatus() : 500;
     response.status(status).send({ statusCode: status, error: status === 404 ? 'Not Found' : status >= 500 ? 'Internal Server Error' : 'Request failed', requestId: request.id });
   }
