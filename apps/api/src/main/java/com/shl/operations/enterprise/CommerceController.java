@@ -28,7 +28,7 @@ public class CommerceController
         JdbcTemplate db,
         AuditService audit,
         com.shl.operations.accesscontrol.AccessPolicy accessPolicy)
-        {
+    {
         this.db = db;
         this.audit = audit;
         this.accessPolicy = accessPolicy;
@@ -36,14 +36,18 @@ public class CommerceController
     public record QuoteInput(@NotNull UUID rfqId,
         @NotNull @DecimalMin("0.0001") @Digits(integer=14,fraction=4) BigDecimal unitPrice,
         LocalDate validUntil)
-        {}
+        {
+        }
     public record OrderInput(@NotNull UUID quoteId)
-    {}
+    {
+    }
     public record PurchaseInput(@NotNull UUID salesOrderId, @NotNull UUID supplierOfferId,
         @NotNull @DecimalMin("0.001") @Digits(integer=15,fraction=3) BigDecimal quantity)
-        {}
+        {
+        }
     public record StatusInput(@NotBlank String status)
-    {}
+    {
+    }
 
     private Map<String,Object> locked(String sql, Object... args)
     {
@@ -70,18 +74,17 @@ public class CommerceController
     }
     private Pages.Result list(String select, String from, String searchField, String q, String order,
         int page, int size)
-        {
+    {
         String term = q == null ? "" : q.trim();
         term = term.substring(0, Math.min(100, term.length())).toLowerCase(Locale.ROOT);
         return Pages.of(db, select, from, " WHERE lower(" + searchField + ") LIKE ?",
-            new Object[]
-            { "%" + term + "%" }, order, page, size);
+            new Object[] { "%" + term + "%" }, order, page, size);
     }
     @GetMapping("/quotes")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING')")
     public Pages.Result quotes(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="20") int size)
-        {
+    {
         return list("cq.*,r.reference AS rfq_reference,r.subject,c.name AS customer_name",
             "FROM customer_quotes cq JOIN rfqs r ON r.id=cq.rfq_id JOIN customers c ON c.id=r.customer_id",
             "r.subject",q,"ORDER BY cq.created_at DESC, cq.id DESC",page,size);
@@ -93,6 +96,7 @@ public class CommerceController
     {
         var rfq = locked("SELECT id,status,quantity,currency FROM rfqs WHERE id=? FOR UPDATE", input.rfqId());
         require("READY_FOR_QUOTE".equals(rfq.get("status")), "RFQ must be ready for quote");
+
 
         Long structured=db.queryForObject("""
             SELECT count(*) FROM rfq_line_items WHERE rfq_id=?
@@ -163,7 +167,7 @@ public class CommerceController
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING','LOGISTICS','FINANCE')")
     public Pages.Result orders(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="20") int size)
-        {
+    {
         return list("so.*, c.name AS customer_name, r.subject AS rfq_subject",
             "FROM sales_orders so JOIN customers c ON c.id=so.customer_id JOIN rfqs r ON r.id=so.rfq_id",
             "so.reference",q,"ORDER BY so.created_at DESC, so.id DESC",page,size);
@@ -227,7 +231,7 @@ public class CommerceController
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','SOURCING','LOGISTICS','FINANCE')")
     public Pages.Result purchaseOrders(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         return list("po.*,s.name AS supplier_name,so.reference AS sales_reference",
             "FROM purchase_orders po JOIN suppliers s ON s.id=po.supplier_id JOIN sales_orders so ON so.id=po.sales_order_id",
             "po.reference",q,"ORDER BY po.created_at DESC,po.id DESC",page,size);

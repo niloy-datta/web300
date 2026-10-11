@@ -17,8 +17,7 @@ public class AuditController
         @RequestParam(defaultValue="25") int size)
         {
         return Pages.of(db,"id,actor,action,entity_type,entity_id,detail,created_at",
-            "FROM audit_events","",new Object[]
-            {},
+            "FROM audit_events","",new Object[]{},
             "ORDER BY created_at DESC,id DESC",page,size);
     }
 }

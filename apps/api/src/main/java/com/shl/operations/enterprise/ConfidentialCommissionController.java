@@ -16,6 +16,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * Separate confidential data boundary. ADMIN and MANAGEMENT do not imply access.
+ * Exact staff usernames must be explicitly provisioned via protected deployment configuration.
+ * The Document Vault applies the same exact match; usernames are unique ignoring case (V40).
+ */
 @RestController
 @RequestMapping("/api/costs/commissions")
 @PreAuthorize("isAuthenticated()")
@@ -28,7 +33,7 @@ public class ConfidentialCommissionController
 
     public ConfidentialCommissionController(JdbcTemplate db,AuditService audit,
         @Value("${COMMISSION_AUTHORIZED_USERS:}") String members)
-        {
+    {
         this.db=db;this.audit=audit;
         Set<String> names=new HashSet<>();
         for(String member:members.split(","))
@@ -38,6 +43,12 @@ public class ConfidentialCommissionController
         }
         this.authorized=Set.copyOf(names);
     }
+    private boolean authorized()
+    {
+
+
+        return authorized.contains(audit.actor());
+    }
     public record Input(
         @NotNull UUID projectId,@NotBlank String beneficiaryType,
         @NotBlank @Size(max=160) String beneficiary,
@@ -45,13 +56,15 @@ public class ConfidentialCommissionController
         @NotNull @DecimalMin("0.0001") @DecimalMax("100.0000")
             @Digits(integer=3,fraction=4) BigDecimal ratePercent,
         @NotBlank @Pattern(regexp="[A-Z]{3}") String currency)
-        {}
+        {
+        }
     public record Status(@NotBlank String status)
-    {}
+    {
+    }
 
     private void requireAccess()
     {
-        if(!authorized.contains(audit.actor()))
+        if(!authorized())
             throw new ResponseStatusException(FORBIDDEN,"Explicit commission authorization required");
     }
     private void require(boolean check,String message)
@@ -73,12 +86,12 @@ public class ConfidentialCommissionController
     @GetMapping("/access")
     public Map<String,Boolean> access()
     {
-        return Map.of("allowed",authorized.contains(audit.actor()));
+        return Map.of("allowed",authorized());
     }
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         requireAccess();
         String term=q==null?"":q.trim().toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(100,term.length()));
@@ -86,8 +99,7 @@ public class ConfidentialCommissionController
             "c.*,p.reference AS project_reference",
             "FROM confidential_commissions c JOIN business_projects p ON p.id=c.project_id",
             " WHERE (lower(c.reference) LIKE ? OR lower(c.beneficiary) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},
+            new Object[]{"%"+term+"%","%"+term+"%"},
             "ORDER BY c.created_at DESC,c.id DESC",page,size);
     }
     @GetMapping("/{id}")

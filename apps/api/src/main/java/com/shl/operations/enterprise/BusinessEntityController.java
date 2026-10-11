@@ -35,7 +35,8 @@ public class BusinessEntityController
         @NotBlank String countryCode,@Size(max=120) String city,
         @Size(max=240) String website,@Size(max=120) String registrationNumber,
         @NotBlank String status)
-        {}
+        {
+        }
     public record ContactInput(
         @NotBlank @Size(max=160) String fullName,
         @Size(max=120) String positionTitle,
@@ -43,7 +44,8 @@ public class BusinessEntityController
         @Email @Size(max=240) String email,
         @Size(max=60) String phone,
         boolean primary, boolean active)
-        {}
+        {
+        }
 
     private static String normalized(String value)
     {
@@ -84,7 +86,9 @@ public class BusinessEntityController
                 require("https".equalsIgnoreCase(url.getScheme()) && url.getHost()!=null
                     && url.getUserInfo()==null,"Only HTTPS website addresses are allowed");
             } catch(IllegalArgumentException e)
-            {throw new ResponseStatusException(BAD_REQUEST,"Invalid HTTPS website");}
+            {
+                throw new ResponseStatusException(BAD_REQUEST,"Invalid HTTPS website");
+            }
         }
     }
     private void validateContact(ContactInput input)
@@ -115,18 +119,19 @@ public class BusinessEntityController
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=q==null?"":q.trim().toLowerCase(Locale.ROOT);
         String like="%"+term.substring(0,Math.min(100,term.length()))+"%";
         return Pages.of(db,"e.*,cu.name AS customer_name,s.name AS supplier_name",
             "FROM business_entities e LEFT JOIN customers cu ON cu.id=e.customer_id LEFT JOIN suppliers s ON s.id=e.supplier_id",
             " WHERE lower(e.legal_name) LIKE ? OR lower(e.reference) LIKE ? OR lower(coalesce(e.branch_name,'')) LIKE ?",
-            new Object[]
-            {like,like,like},"ORDER BY e.created_at DESC,e.id DESC",page,size);
+            new Object[]{like,like,like},"ORDER BY e.created_at DESC,e.id DESC",page,size);
     }
     @GetMapping("/{id}")
     public Map<String,Object> get(@PathVariable UUID id)
-    {return entity(id);}
+    {
+        return entity(id);
+    }
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT')")
@@ -171,12 +176,11 @@ public class BusinessEntityController
     @GetMapping("/{id}/contacts")
     public Pages.Result contacts(@PathVariable UUID id,@RequestParam(defaultValue="0") int page,
         @RequestParam(defaultValue="20") int size)
-        {
+    {
         entity(id);
         return Pages.of(db,
             "id,entity_id,full_name,position_title,contact_role,email,phone,is_primary,active,created_at,updated_at",
-            "FROM business_entity_contacts"," WHERE entity_id=?",new Object[]
-            {id},
+            "FROM business_entity_contacts"," WHERE entity_id=?",new Object[]{id},
             "ORDER BY created_at DESC,id DESC",page,size);
     }
     @PostMapping("/{id}/contacts")
@@ -184,7 +188,7 @@ public class BusinessEntityController
     @Transactional
     public ResponseEntity<Map<String,Object>> addContact(@PathVariable UUID id,
         @Valid @RequestBody ContactInput input)
-        {
+    {
         validateContact(input);
         entity(id);
         UUID contactId=UUID.randomUUID();
@@ -204,7 +208,7 @@ public class BusinessEntityController
     @Transactional
     public Map<String,Object> updateContact(@PathVariable UUID id,@PathVariable UUID contactId,
         @Valid @RequestBody ContactInput input)
-        {
+    {
         validateContact(input);
         if(db.queryForList("SELECT id FROM business_entity_contacts WHERE entity_id=? AND id=? FOR UPDATE",
             id,contactId).isEmpty()) throw new ResponseStatusException(NOT_FOUND,"Contact not found");
