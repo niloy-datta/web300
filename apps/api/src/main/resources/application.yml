@@ -11,6 +11,7 @@ spring:
     enabled: true
   servlet:
     multipart:
+      # Matches PartnerImportService.MAX_WORKBOOK_BYTES; Spring's 1MB default rejected real workbooks.
       max-file-size: 20MB
       max-request-size: 21MB
 management:

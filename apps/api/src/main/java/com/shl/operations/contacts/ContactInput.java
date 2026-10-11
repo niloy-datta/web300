@@ -8,4 +8,5 @@ public record ContactInput(
     @Size(max = 60) String phone,
     @Size(max = 100) String country
 )
-{}
+{
+}

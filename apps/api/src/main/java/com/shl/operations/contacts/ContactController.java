@@ -82,6 +82,7 @@ public class ContactController
     }
 
     @GetMapping("/suppliers")
+    @PreAuthorize("hasPermission(null, 'sourcing.supplier.read')")
     public Page<Supplier> suppliers(
         @RequestParam(defaultValue = "") String q,
         @RequestParam(defaultValue = "0") int page,
@@ -91,12 +92,14 @@ public class ContactController
     }
 
     @GetMapping("/suppliers/{id}")
+    @PreAuthorize("hasPermission(#id, 'supplier', 'sourcing.supplier.read')")
     public Supplier supplier(@PathVariable UUID id)
     {
         return suppliers.findById(id).orElseThrow(() -> new ResponseStatusException(NOT_FOUND));
     }
 
     @PostMapping("/suppliers")
+    @PreAuthorize("hasPermission(null, 'sourcing.supplier.create')")
     @Transactional
     public ResponseEntity<Supplier> createSupplier(@Valid @RequestBody ContactInput input)
     {
@@ -106,6 +109,7 @@ public class ContactController
     }
 
     @PutMapping("/suppliers/{id}")
+    @PreAuthorize("hasPermission(#id, 'supplier', 'sourcing.supplier.update')")
     @Transactional
     public Supplier updateSupplier(@PathVariable UUID id, @Valid @RequestBody ContactInput input)
     {

@@ -10,7 +10,8 @@ test('contact reads delegate authorization, filters and failures to the legacy A
   let status = 200;
   let malformed = false;
   let unavailable = false;
-  const calls: Array<{ url: string; method?: string; authorization: string | null; redirect?: RequestRedirect }> = [];
+  const calls: Array<
+  { url: string; method?: string; authorization: string | null; redirect?: RequestRedirect }> = [];
   globalThis.fetch = async (input, init) =>
   {
     calls.push({ url: String(input), method: init?.method, authorization: new Headers(init?.headers).get("authorization"), redirect: init?.redirect });

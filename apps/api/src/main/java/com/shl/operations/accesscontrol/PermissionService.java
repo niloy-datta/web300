@@ -52,15 +52,18 @@ public class PermissionService
         UUID staffId = (UUID) user.get("id");
         String role = (String) user.get("role");
 
+
         List<String> rolePermissions = db.queryForList("""
             SELECT permission_id FROM role_permission_grants WHERE role = ?
-            """, String.class, role);
+            """, String.class, com.shl.operations.security.StaffRoles.accessRole(role));
 
         Set<String> effective = new HashSet<>(rolePermissions);
+
 
         List<Map<String, Object>> overrides = db.queryForList("""
             SELECT permission_id, grant_type FROM user_permission_overrides WHERE staff_id = ?
             """, staffId);
+
 
         for (Map<String, Object> override : overrides)
         {

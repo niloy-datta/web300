@@ -14,9 +14,14 @@ public class Customer
     @Column(length = 100) public String country;
     @Column(name = "created_at", nullable = false) public Instant createdAt;
     protected Customer()
-    {}
+    {
+    }
     public Customer(ContactInput input)
-    { id = UUID.randomUUID(); createdAt = Instant.now(); update(input); }
+    {
+        id = UUID.randomUUID();
+        createdAt = Instant.now();
+        update(input);
+    }
     public void update(ContactInput input)
     {
         name = input.name().trim(); email = input.email(); phone = input.phone(); country = input.country();
