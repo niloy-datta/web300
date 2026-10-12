@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+/** Read-only deterministic CRM triage; never an AI conversion probability. */
 @RestController
 @RequestMapping("/api/growth/leads")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD')")

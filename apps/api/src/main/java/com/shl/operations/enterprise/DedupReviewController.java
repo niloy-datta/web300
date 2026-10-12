@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
+/** Read-only exact-key duplicate candidates. Never modifies or merges a business record. */
 @RestController
 @RequestMapping("/api/dedup")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT')")
@@ -15,7 +16,9 @@ public class DedupReviewController
 {
     private final JdbcTemplate db;
     public DedupReviewController(JdbcTemplate db)
-    {this.db=db;}
+    {
+        this.db=db;
+    }
 
     private static final Map<String,String> SIMPLE_TABLES=Map.of(
         "customers","customers","suppliers","suppliers");
@@ -24,14 +27,13 @@ public class DedupReviewController
     @GetMapping("/candidates")
     public Pages.Result candidates(@RequestParam(defaultValue="customers") String entity,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         if(!TYPES.contains(entity))
             throw new ResponseStatusException(BAD_REQUEST,"Unsupported directory");
         String sql=entity.equals("consignees")?consigneeMatches():
             contactMatches(SIMPLE_TABLES.get(entity));
         return Pages.of(db,"match_type,match_key,candidate_count,member_ids",
-            "FROM ("+sql+") AS candidate_groups","",new Object[]
-            {},
+            "FROM ("+sql+") AS candidate_groups","",new Object[]{},
             "ORDER BY candidate_count DESC,match_type ASC,match_key ASC",
             page,Math.min(50,size));
     }

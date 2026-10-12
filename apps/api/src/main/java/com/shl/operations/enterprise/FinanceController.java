@@ -42,17 +42,20 @@ public class FinanceController
         @NotNull @DecimalMin("0.01") @Digits(integer = 18, fraction = 2) BigDecimal amount,
         LocalDate dueDate
     )
-    {}
+    {
+    }
 
     public record PaymentInput(
         @NotNull @DecimalMin("0.01") @Digits(integer = 18, fraction = 2) BigDecimal amount,
         @NotBlank @Size(max = 120) String reference,
         @NotNull LocalDate paidOn
     )
-    {}
+    {
+    }
 
     public record StatusInput(@NotBlank String status)
-    {}
+    {
+    }
 
     @GetMapping("/invoices")
     public Pages.Result list(

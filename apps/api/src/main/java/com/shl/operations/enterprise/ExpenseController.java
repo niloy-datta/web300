@@ -22,7 +22,10 @@ public class ExpenseController
     private final JdbcTemplate db;
     private final AuditService audit;
     public ExpenseController(JdbcTemplate db,AuditService audit)
-    {this.db=db;this.audit=audit;}
+    {
+        this.db=db;
+        this.audit=audit;
+    }
     private static final Set<String> CATEGORIES=Set.of(
         "FREIGHT","CUSTOMS","PACKAGING","BANK_FEES","OPERATIONS","OTHER");
     public record Input(@NotNull UUID projectId,@NotBlank String category,
@@ -30,9 +33,11 @@ public class ExpenseController
         @NotNull @DecimalMin("0.01") @Digits(integer=18,fraction=2) BigDecimal amount,
         @NotBlank @Pattern(regexp="[A-Z]{3}") String currency,
         @NotNull LocalDate incurredOn)
-        {}
+        {
+        }
     public record Status(@NotBlank String status)
-    {}
+    {
+    }
 
     private Map<String,Object> row(String sql,Object...args)
     {
@@ -46,14 +51,13 @@ public class ExpenseController
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=q==null?"":q.trim().toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(100,term.length()));
         return Pages.of(db,"e.*,p.reference AS project_reference,p.title AS project_title",
             "FROM project_expenses e JOIN business_projects p ON p.id=e.project_id",
             " WHERE (lower(e.reference) LIKE ? OR lower(p.title) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},
+            new Object[]{"%"+term+"%","%"+term+"%"},
             "ORDER BY e.created_at DESC,e.id DESC",page,size);
     }
     @GetMapping("/{id}")

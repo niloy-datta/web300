@@ -46,8 +46,7 @@ public class FinanceService
         return Pages.of(db, "i.*,so.reference AS sales_reference,coalesce(p.paid,0) AS paid_amount",
             "FROM invoices i JOIN sales_orders so ON so.id=i.sales_order_id " +
                 "LEFT JOIN (SELECT invoice_id,sum(amount) AS paid FROM invoice_payments GROUP BY invoice_id) p ON p.invoice_id=i.id",
-            " WHERE lower(i.reference) LIKE ?", new Object[]
-            {"%" + term + "%"},
+            " WHERE lower(i.reference) LIKE ?", new Object[]{"%" + term + "%"},
             "ORDER BY i.created_at DESC,i.id DESC", page, size);
     }
 

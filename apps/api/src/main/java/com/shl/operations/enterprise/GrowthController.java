@@ -21,7 +21,10 @@ public class GrowthController
     private final JdbcTemplate db;
     private final AuditService audit;
     public GrowthController(JdbcTemplate db,AuditService audit)
-    {this.db=db;this.audit=audit;}
+    {
+        this.db=db;
+        this.audit=audit;
+    }
 
     public record LeadInput(
         UUID customerId,
@@ -32,18 +35,23 @@ public class GrowthController
         @NotBlank @Size(max=180) String subject,
         @Size(max=2000) String description,
         UUID ownerId, LocalDate nextFollowUp)
-        {}
+        {
+        }
     public record ProjectInput(@NotNull UUID customerId,UUID leadId,UUID salesOrderId,
         @NotBlank @Size(max=180) String title, @Size(max=2000) String description,
         @NotNull UUID ownerId, LocalDate dueDate)
-        {}
+        {
+        }
     public record ChangeStatus(@NotBlank String status)
-    {}
+    {
+    }
     public record NoteInput(@NotBlank @Size(max=2000) String note)
-    {}
+    {
+    }
     public record LeadActivityInput(@NotBlank String activityType,
         @NotBlank @Size(max=2000) String note,LocalDate nextFollowUp)
-        {}
+        {
+        }
 
     private static final Set<String> ACTIVITY_TYPES=Set.of(
         "NOTE","CALL","EMAIL","WECHAT","MEETING","OTHER");
@@ -77,15 +85,14 @@ public class GrowthController
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD')")
     public Pages.Result leads(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=clean(q).toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(term.length(),100));
         return Pages.of(db,"l.*,u.username AS owner_name,c.name AS customer_name",
             "FROM crm_leads l LEFT JOIN staff_users u ON u.id=l.owner_id "+
                 "LEFT JOIN customers c ON c.id=l.customer_id",
             " WHERE (lower(l.company_name) LIKE ? OR lower(l.subject) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},
+            new Object[]{"%"+term+"%","%"+term+"%"},
             "ORDER BY l.created_at DESC,l.id DESC",page,size);
     }
     @GetMapping("/leads/{id}")
@@ -148,7 +155,7 @@ public class GrowthController
     @Transactional
     public Map<String,Object> addLeadActivity(@PathVariable UUID id,
         @Valid @RequestBody LeadActivityInput input)
-        {
+    {
         if(!ACTIVITY_TYPES.contains(input.activityType()))
             throw new ResponseStatusException(BAD_REQUEST,"Invalid activity type");
         var current=row("SELECT status FROM crm_leads WHERE id=? FOR UPDATE",id);
@@ -179,15 +186,14 @@ public class GrowthController
     @GetMapping("/projects")
     public Pages.Result projects(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=clean(q).toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(term.length(),100));
         return Pages.of(db,"p.*,c.name AS customer_name,u.username AS owner_name",
             "FROM business_projects p JOIN customers c ON c.id=p.customer_id "+
                 "JOIN staff_users u ON u.id=p.owner_id",
             " WHERE (lower(p.title) LIKE ? OR lower(p.reference) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},
+            new Object[]{"%"+term+"%","%"+term+"%"},
             "ORDER BY p.created_at DESC,p.id DESC",page,size);
     }
     @GetMapping("/projects/{id}")
@@ -234,7 +240,7 @@ public class GrowthController
     @Transactional
     public Map<String,Object> projectStatus(@PathVariable UUID id,
         @Valid @RequestBody ChangeStatus input)
-        {
+    {
         var item=row("SELECT * FROM business_projects WHERE id=? FOR UPDATE",id);
         String old=(String)item.get("status"), next=input.status();
         Map<String,Set<String>> steps=Map.of(
