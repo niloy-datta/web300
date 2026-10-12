@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/** Manager-approved routing of open leads to active BD staff. No external messaging. */
 @RestController
 @RequestMapping("/api/growth/leads")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD')")
@@ -28,7 +29,8 @@ public class LeadRoutingController
     }
     public record AssignmentInput(@NotNull UUID ownerId,
         @NotBlank @Size(max=300) String reason)
-        {}
+        {
+        }
 
     private Map<String,Object> lockedLead(UUID id)
     {
@@ -74,12 +76,11 @@ public class LeadRoutingController
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT')")
     public Pages.Result queue(@RequestParam(defaultValue="0") int page,
         @RequestParam(defaultValue="20") int size)
-        {
+    {
         return Pages.of(db,"l.id,l.reference,l.company_name,l.subject,l.source,l.status,l.created_at",
             "FROM crm_leads l",
             " WHERE l.owner_id IS NULL AND l.status NOT IN ('WON','LOST')",
-            new Object[]
-            {},"ORDER BY l.created_at ASC,l.id ASC",page,size);
+            new Object[]{},"ORDER BY l.created_at ASC,l.id ASC",page,size);
     }
 
     @GetMapping("/workload")
@@ -120,7 +121,7 @@ public class LeadRoutingController
     @Transactional
     public Map<String,Object> assign(@PathVariable UUID id,
         @Valid @RequestBody AssignmentInput input)
-        {
+    {
         Map<String,Object> lead=lockedLead(id);
         requireOpen(lead);
         return save(lead,activeBd(input.ownerId()),input.reason().trim());

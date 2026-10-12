@@ -14,6 +14,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * Unposted billing preparation, not legal invoice issuance or accounting.
+ * Requires complete staff-recorded delivery for all approved supplier allocations.
+ */
 @RestController
 @RequestMapping("/api/finance/line-billing")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','FINANCE')")
@@ -26,12 +30,15 @@ public class LineBillingReviewController
         this.db=db;this.audit=audit;
     }
     public record Create(@NotNull UUID salesOrderId,LocalDate dueDate)
-    {}
+    {
+    }
     public record Review(@NotBlank @Pattern(regexp="REVIEWED|VOID") String decision,
         @NotBlank @Size(max=1000) String notes)
-        {}
+        {
+        }
     public record Detail(Map<String,Object> billing,List<Map<String,Object>> lines)
-    {}
+    {
+    }
     private Map<String,Object> one(String sql,Object...args)
     {
         return db.queryForList(sql,args).stream().findFirst().orElseThrow(
@@ -92,13 +99,12 @@ public class LineBillingReviewController
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="0") int page,
         @RequestParam(defaultValue="20") int size)
-        {
+    {
         return Pages.of(db,
             "b.*,o.reference AS order_reference,c.name AS customer_name",
             "FROM line_billing_candidates b JOIN line_sales_orders o ON o.id=b.sales_order_id "+
             "JOIN customers c ON c.id=b.customer_id",
-            "",new Object[]
-            {},"ORDER BY b.created_at DESC,b.id DESC",page,size);
+            "",new Object[]{},"ORDER BY b.created_at DESC,b.id DESC",page,size);
     }
 
     @GetMapping("/{id}")

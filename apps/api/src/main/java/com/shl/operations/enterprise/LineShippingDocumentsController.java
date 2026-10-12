@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * Internal manual shipping-document checklist. Staff references are not proof of a
+ * document, and this endpoint never accepts files, external links or verification claims.
+ */
 @RestController
 @RequestMapping("/api/logistics/line-shipments/{shipmentId}/documents")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','LOGISTICS','SOURCING')")
@@ -35,10 +39,12 @@ public class LineShippingDocumentsController
     }
     public record Item(String kind,String label,String status,String documentReference,
         String note,String updatedBy,OffsetDateTime updatedAt)
-        {}
+        {
+        }
     public record Change(@NotBlank String status,
         @Size(max=120) String documentReference,@Size(max=300) String note)
-        {}
+        {
+        }
 
     private String normalize(String value)
     {
@@ -74,7 +80,7 @@ public class LineShippingDocumentsController
     @Transactional
     public List<Item> change(@PathVariable UUID shipmentId,@PathVariable String kind,
         @Valid @RequestBody Change input)
-        {
+    {
         if(!KINDS.containsKey(kind))
             throw new ResponseStatusException(BAD_REQUEST,"Unknown document requirement");
         if(!STATUSES.contains(input.status()))

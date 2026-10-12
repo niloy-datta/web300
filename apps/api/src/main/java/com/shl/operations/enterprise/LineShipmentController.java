@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/** Evidence-based manual shipment milestones; no carrier tracking or invoices are implied. */
 @RestController
 @RequestMapping("/api/logistics/line-shipments")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','LOGISTICS','SOURCING')")
@@ -32,12 +33,15 @@ public class LineShipmentController
         @Size(max=160) String carrier,
         @Size(max=120) String trackingNumber,
         LocalDate etd,LocalDate eta)
-        {}
+        {
+        }
     public record Status(@NotBlank String status,@Size(max=300) String notes)
-    {}
+    {
+    }
     public record ShipmentDetails(Map<String,Object> shipment,
         List<Map<String,Object>> lines,List<Map<String,Object>> milestones)
-        {}
+        {
+        }
     private Map<String,Object> one(String sql,Object...args)
     {
         return db.queryForList(sql,args).stream().findFirst().orElseThrow(
@@ -59,22 +63,21 @@ public class LineShipmentController
     @GetMapping
     public Pages.Result list(@RequestParam(required=false) UUID salesOrderId,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String where=salesOrderId==null?"":" WHERE sh.sales_order_id=?";
         return Pages.of(db,"sh.*,po.reference AS po_reference,s.name AS supplier_name",
             "FROM line_shipments sh JOIN line_purchase_orders po ON po.id=sh.purchase_order_id "+
             "JOIN suppliers s ON s.id=po.supplier_id",where,
-            salesOrderId==null?new Object[]
-            {}:new Object[]
-            {salesOrderId},
+            salesOrderId==null?new Object[]{}:new Object[]{salesOrderId},
             "ORDER BY sh.created_at DESC,sh.id DESC",page,size);
     }
+
 
     @GetMapping("/eligible-purchase-orders")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','LOGISTICS')")
     public Pages.Result eligiblePurchases(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=q.trim().toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(100,term.length()));
         return Pages.of(db,"po.id,po.reference,po.status,s.name AS supplier_name,so.reference AS sales_reference",
@@ -83,8 +86,7 @@ public class LineShipmentController
             " WHERE po.status='ISSUED' AND so.status='CONFIRMED' "+
             "AND NOT EXISTS(SELECT 1 FROM line_shipments sh WHERE sh.purchase_order_id=po.id) "+
             "AND (lower(po.reference) LIKE ? OR lower(s.name) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},"ORDER BY po.created_at DESC,po.id DESC",page,size);
+            new Object[]{"%"+term+"%","%"+term+"%"},"ORDER BY po.created_at DESC,po.id DESC",page,size);
     }
     @GetMapping("/{id}")
     public ShipmentDetails detail(@PathVariable UUID id)

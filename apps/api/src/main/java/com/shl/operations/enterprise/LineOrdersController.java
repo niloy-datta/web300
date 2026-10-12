@@ -15,6 +15,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * Isolated multi-line commercial order and supplier PO allocation.
+ * No legacy shipment, ledger, payments or external release is triggered.
+ */
 @RestController
 @RequestMapping("/api/commerce/line-orders")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING')")
@@ -68,9 +72,7 @@ public class LineOrdersController
         String where=rfqId==null?"":" WHERE o.rfq_id=?";
         return Pages.of(db,"o.*,c.name AS customer_name",
             "FROM line_sales_orders o JOIN customers c ON c.id=o.customer_id",
-            where,rfqId==null?new Object[]
-            {}:new Object[]
-            {rfqId},
+            where,rfqId==null?new Object[]{}:new Object[]{rfqId},
             "ORDER BY o.created_at DESC,o.id DESC",page,size);
     }
 

@@ -21,18 +21,24 @@ public class LogisticsController
     private final JdbcTemplate db;
     private final AuditService audit;
     public LogisticsController(JdbcTemplate db, AuditService audit)
-    { this.db=db; this.audit=audit; }
+    {
+        this.db=db;
+        this.audit=audit;
+    }
     public record ShipmentInput(
         @NotNull UUID salesOrderId, UUID purchaseOrderId,
         @NotBlank @Size(max=160) String origin,
         @NotBlank @Size(max=160) String destination,
         @Size(max=160) String carrier, @Size(max=120) String trackingNumber,
         LocalDate etd, LocalDate eta)
-        {}
+        {
+        }
     public record StatusInput(@NotBlank String status, @Size(max=300) String notes)
-    {}
+    {
+    }
     public record ConsigneeAssignment(@NotNull UUID consigneeId)
-    {}
+    {
+    }
     private Map<String,Object> row(String sql,Object... values)
     {
         return db.queryForList(sql,values).stream().findFirst()
@@ -45,14 +51,13 @@ public class LogisticsController
     @GetMapping("/shipments")
     public Pages.Result list(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=q==null?"":q.trim().toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(100,term.length()));
         return Pages.of(db,"sh.*,so.reference AS sales_reference,so.customer_id AS customer_id,c.code AS consignee_code,c.company_name AS consignee_name",
             "FROM shipments sh JOIN sales_orders so ON so.id=sh.sales_order_id LEFT JOIN consignees c ON c.id=sh.consignee_id",
             " WHERE lower(sh.reference) LIKE ? OR lower(sh.destination) LIKE ? OR lower(coalesce(c.company_name,'')) LIKE ?",
-            new Object[]
-            {"%"+term+"%","%"+term+"%","%"+term+"%"},
+            new Object[] {"%"+term+"%","%"+term+"%","%"+term+"%"},
             "ORDER BY sh.created_at DESC,sh.id DESC",page,size);
     }
     @GetMapping("/shipments/{id}")
@@ -94,7 +99,7 @@ public class LogisticsController
     @Transactional
     public Map<String,Object> assignConsignee(@PathVariable UUID id,
         @Valid @RequestBody ConsigneeAssignment input)
-        {
+    {
         var shipment=row("SELECT * FROM shipments WHERE id=? FOR UPDATE",id);
         require("BOOKED".equals(shipment.get("status")),
             "Consignee can only be assigned before shipment departure");
