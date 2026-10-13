@@ -21,14 +21,19 @@ public class TasksController
     private final JdbcTemplate db;
     private final AuditService audit;
     public TasksController(JdbcTemplate db,AuditService audit)
-    { this.db=db;this.audit=audit; }
+    {
+        this.db=db;
+        this.audit=audit;
+    }
     public record TaskInput(@NotBlank @Size(max=180) String title,
         @Size(max=2000) String description,@NotNull UUID assigneeId,
         UUID rfqId,UUID salesOrderId,UUID shipmentId,LocalDate dueDate,
         @NotBlank String priority)
-        {}
+        {
+        }
     public record StatusInput(@NotBlank String status)
-    {}
+    {
+    }
     private Map<String,Object> getForUpdate(UUID id)
     {
         return db.queryForList("""
@@ -46,11 +51,9 @@ public class TasksController
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="0") int page,
         @RequestParam(defaultValue="20") int size)
-        {
+    {
         String where=manager()?"":" WHERE u.username=?";
-        Object[] args=manager()?new Object[]
-        {}:new Object[]
-        {audit.actor()};
+        Object[] args=manager()?new Object[]{}:new Object[]{audit.actor()};
         return Pages.of(db,"t.*,u.username AS assignee_name",
             "FROM work_tasks t JOIN staff_users u ON u.id=t.assignee_id",where,args,
             "ORDER BY t.created_at DESC,t.id DESC",page,size);

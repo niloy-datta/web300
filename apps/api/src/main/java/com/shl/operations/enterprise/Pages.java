@@ -7,12 +7,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 public final class Pages
 {
     private Pages()
-    {}
+    {
+    }
     public record Result(List<Map<String, Object>> content, long totalElements, int totalPages)
-    {}
+    {
+    }
     public static Result of(JdbcTemplate db, String select, String from, String where,
         Object[] args, String order, int page, int size)
-        {
+    {
         int p = Math.max(0, page);
         int s = Math.max(1, Math.min(100, size));
         Long count = db.queryForObject("SELECT count(*) " + from + where, Long.class, args);

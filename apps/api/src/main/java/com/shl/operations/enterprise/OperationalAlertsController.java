@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+/** Role-scoped operational due dates; nothing is pushed to external messaging systems. */
 @RestController
 @RequestMapping("/api/alerts")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING','LOGISTICS','FINANCE')")
@@ -15,12 +16,16 @@ public class OperationalAlertsController
 {
     private final JdbcTemplate db;
     public OperationalAlertsController(JdbcTemplate db)
-    {this.db=db;}
+    {
+        this.db=db;
+    }
     public record Alert(String source,String reference,String title,LocalDate dueDate,
         String urgency,String url)
-        {}
+        {
+        }
     public record Feed(List<Alert> items,int overdue,int dueToday,int upcoming,String timezone)
-    {}
+    {
+    }
 
     private String urgency(LocalDate date,LocalDate today)
     {
@@ -46,6 +51,7 @@ public class OperationalAlertsController
         boolean manager=anyRole("ADMIN","MANAGEMENT");
         List<Alert> alerts=new ArrayList<>();
 
+
         String tasks="""
             SELECT t.title,t.due_date,t.id FROM work_tasks t
             JOIN staff_users s ON s.id=t.assignee_id
@@ -53,9 +59,7 @@ public class OperationalAlertsController
               AND t.due_date <= ?
             """+(manager?"":" AND s.username=?")+
             " ORDER BY t.due_date ASC,t.id ASC LIMIT 60";
-        Object[] args=manager?new Object[]
-        {end}:new Object[]
-        {end,me};
+        Object[] args=manager?new Object[]{end}:new Object[]{end,me};
         alerts.addAll(db.query(tasks,(rs,i)->new Alert("TASK",
             rs.getObject("id").toString(),rs.getString("title"),
             rs.getObject("due_date",LocalDate.class),
@@ -76,9 +80,7 @@ public class OperationalAlertsController
                 LocalDate date=rs.getObject("next_follow_up",LocalDate.class);
                 return new Alert("LEAD",rs.getString("reference"),rs.getString("subject"),
                     date,urgency(date,today),"/workspace/growth/leads");
-            },manager?new Object[]
-            {end}:new Object[]
-            {end,me}));
+            },manager?new Object[]{end}:new Object[]{end,me}));
         }
         String projects="""
             SELECT p.reference,p.title,p.due_date FROM business_projects p
@@ -92,9 +94,7 @@ public class OperationalAlertsController
             LocalDate date=rs.getObject("due_date",LocalDate.class);
             return new Alert("PROJECT",rs.getString("reference"),rs.getString("title"),
                 date,urgency(date,today),"/workspace/growth/projects");
-        },manager?new Object[]
-        {end}:new Object[]
-        {end,me}));
+        },manager?new Object[]{end}:new Object[]{end,me}));
 
         if(anyRole("ADMIN","MANAGEMENT","LOGISTICS","SOURCING"))
         {
@@ -111,6 +111,7 @@ public class OperationalAlertsController
                     "/workspace/enterprise/shipments");
             },end));
         }
+
 
         if(anyRole("ADMIN","MANAGEMENT","LOGISTICS","SOURCING"))
         {

@@ -99,8 +99,7 @@ public class SupplierComplianceController
             """, """
             FROM supplier_compliance_evidence e
             LEFT JOIN supplier_compliance_reviews r ON r.evidence_id=e.id
-            """, " WHERE e.supplier_id=?", new Object[]
-            {supplierId},
+            """, " WHERE e.supplier_id=?", new Object[]{supplierId},
             "ORDER BY e.created_at DESC,e.id DESC", page, size);
     }
 

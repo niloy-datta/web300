@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.FORBIDDEN;
 
+/** Nonfinancial operational projection; never exposes prices, margins or commissions. */
 @RestController
 @RequestMapping("/api/workspace/overview")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING','LOGISTICS','FINANCE')")
@@ -18,16 +19,24 @@ public class WorkspaceOverviewController
     private final JdbcTemplate db;
     private final OperationalAlertsController alerts;
     public WorkspaceOverviewController(JdbcTemplate db, OperationalAlertsController alerts)
-    {this.db=db;this.alerts=alerts;}
+    {
+        this.db=db;
+        this.alerts=alerts;
+    }
     public record Metric(String key,String label,long value,String href)
-    {}
+    {
+    }
     public record Item(String id,String reference,String title,String context,String status,String owner,
         LocalDate dueDate,String url,String stage)
-        {}
+        {
+        }
     public record Stage(String key,String label,long count,String href)
-    {}
+    {
+    }
     private long count(String sql,Object...args)
-    {return Objects.requireNonNullElse(db.queryForObject(sql,Long.class,args),0L);}
+    {
+        return Objects.requireNonNullElse(db.queryForObject(sql,Long.class,args),0L);
+    }
     private List<Item> rows(String sql,String stage,Object...args)
     {
         return db.query(sql,(r,i)->new Item(r.getString("id"),r.getString("reference"),r.getString("title"),
@@ -47,9 +56,7 @@ public class WorkspaceOverviewController
         if("team".equals(scope)&&!manager)throw new ResponseStatusException(FORBIDDEN,"Management scope required");
         boolean team=manager&&"team".equals(scope);LocalDate today=LocalDate.now(ZoneOffset.UTC);
         List<Metric> metrics=new ArrayList<>();List<Item> work=new ArrayList<>();List<Stage> pipeline=new ArrayList<>();
-        Object[] taskArgs=team?new Object[]
-        {}:new Object[]
-        {me};String taskWhere=team?"":" AND u.username=?";
+        Object[] taskArgs=team?new Object[]{}:new Object[]{me};String taskWhere=team?"":" AND u.username=?";
         long tasks=count("SELECT count(*) FROM work_tasks t JOIN staff_users u ON u.id=t.assignee_id WHERE t.status<>'DONE'"+taskWhere,taskArgs);
         metrics.add(new Metric("tasks",team?"Open team tasks":"My open tasks",tasks,"/workspace/enterprise/tasks"));
         work.addAll(rows("SELECT t.id::text,t.id::text AS reference,t.title,'Task' AS context,t.status,u.username AS owner,t.due_date,'/workspace/enterprise/tasks' AS url FROM work_tasks t JOIN staff_users u ON u.id=t.assignee_id WHERE t.status<>'DONE'"+taskWhere+" ORDER BY t.due_date ASC NULLS LAST,t.created_at DESC LIMIT 12","tasks",taskArgs));
@@ -65,10 +72,7 @@ public class WorkspaceOverviewController
         {
             long open=count("SELECT count(*) FROM rfqs WHERE status<>'CLOSED'");
             metrics.add(new Metric("rfqs","Open RFQs",open,"/workspace/rfqs"));
-            for(var stage:List.of(new String[]
-            {"NEW","RFQs"},new String[]
-            {"SOURCING","Supplier comparison"},new String[]
-            {"READY_FOR_QUOTE","Quotation ready"}))
+            for(var stage:List.of(new String[]{"NEW","RFQs"},new String[]{"SOURCING","Supplier comparison"},new String[]{"READY_FOR_QUOTE","Quotation ready"}))
                 pipeline.add(new Stage(stage[0],stage[1],count("SELECT count(*) FROM rfqs WHERE status=?",stage[0]),"/workspace/rfqs"));
             work.addAll(rows("SELECT r.id::text,r.reference,r.subject AS title,c.name AS context,r.status,'Sourcing desk' AS owner,r.deadline AS due_date,'/workspace/rfqs?rfqId='||r.id AS url FROM rfqs r JOIN customers c ON c.id=r.customer_id WHERE r.status<>'CLOSED' ORDER BY r.deadline ASC NULLS LAST,r.created_at DESC LIMIT 12","rfq"));
             pipeline.add(new Stage("order","Line orders",count("SELECT count(*) FROM line_sales_orders WHERE status='CONFIRMED'"),"/workspace/rfqs"));

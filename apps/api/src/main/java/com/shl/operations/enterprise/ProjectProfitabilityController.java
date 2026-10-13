@@ -5,6 +5,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Order-value contribution estimate only. Does NOT represent recognized revenue,
+ * cash profit, FX gain, tax-adjusted margin, or include confidential commissions.
+ */
 @RestController
 @RequestMapping("/api/costs/profitability")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','FINANCE')")
@@ -12,13 +16,15 @@ public class ProjectProfitabilityController
 {
     private final JdbcTemplate db;
     public ProjectProfitabilityController(JdbcTemplate db)
-    {this.db=db;}
+    {
+        this.db=db;
+    }
 
     @GetMapping
     public Pages.Result list(@RequestParam(defaultValue="") String q,
         @RequestParam(defaultValue="0") int page,
         @RequestParam(defaultValue="20") int size)
-        {
+    {
         String term=q==null?"":q.trim().toLowerCase(Locale.ROOT);
         term=term.substring(0,Math.min(100,term.length()));
         return Pages.of(db,"""
@@ -58,8 +64,7 @@ public class ProjectProfitabilityController
             ) exp ON true
             """,
             " WHERE (lower(p.title) LIKE ? OR lower(p.reference) LIKE ?)",
-            new Object[]
-            {"%"+term+"%","%"+term+"%"},
+            new Object[]{"%"+term+"%","%"+term+"%"},
             "ORDER BY p.created_at DESC,p.id DESC",page,size);
     }
 }
