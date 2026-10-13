@@ -2,6 +2,9 @@ package com.shl.operations.partnerintelligence;
 
 import java.util.Map;
 
+/**
+ * Canonical partner intelligence field mappings.
+ */
 public enum ColumnMapping
 {
     COMPANY_NAME("company_name", true),

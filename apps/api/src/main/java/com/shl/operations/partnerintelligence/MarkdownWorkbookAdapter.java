@@ -9,10 +9,12 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
+/** Converts the cell-value Markdown export into an XLSX stream for the normal staged importer. */
 final class MarkdownWorkbookAdapter
 {
     private MarkdownWorkbookAdapter()
-    {}
+    {
+    }
 
     static boolean isMarkdown(String fileName, byte[] content)
     {
@@ -141,7 +143,10 @@ final class MarkdownWorkbookAdapter
         {
             char ch = body.charAt(i);
             if (escaped)
-            { cell.append(ch); escaped = false; }
+            {
+                cell.append(ch);
+                escaped = false;
+            }
             else if (ch == '\\') escaped = true;
             else if (ch == '|')
             { cells.add(cell.toString().trim()); cell.setLength(0); }
@@ -171,7 +176,9 @@ final class MarkdownWorkbookAdapter
     }
 
     private record MarkdownSheet(String workbookName, String name, List<String> headers, List<MarkdownRow> rows, Map<Integer, List<String>> hyperlinks)
-    {}
+    {
+    }
     private record MarkdownRow(int excelRow, List<String> cells)
-    {}
+    {
+    }
 }

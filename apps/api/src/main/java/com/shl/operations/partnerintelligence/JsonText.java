@@ -3,6 +3,13 @@ package com.shl.operations.partnerintelligence;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * RFC 8259 compliant JSON encoding for the small string-only documents that the
+ * partner import stores in jsonb columns (validation errors, unmapped cells).
+ * Workbook cells routinely contain backslashes, line breaks and tabs; every
+ * control character must be escaped or PostgreSQL rejects the ::jsonb cast and
+ * the whole import fails.
+ */
 final class JsonText
 {
     private JsonText()

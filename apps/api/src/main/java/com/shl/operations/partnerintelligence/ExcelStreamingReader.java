@@ -15,6 +15,10 @@ import javax.xml.parsers.SAXParserFactory;
 import java.io.InputStream;
 import java.util.*;
 
+/**
+ * Memory-efficient streaming reader for large XLSX workbooks using Apache POI SAX events.
+ * Capable of parsing 40,000+ rows across multiple worksheets with bounded memory.
+ */
 public class ExcelStreamingReader
 {
     @FunctionalInterface
@@ -34,7 +38,7 @@ public class ExcelStreamingReader
 
             SAXParserFactory saxFactory = SAXParserFactory.newInstance();
             saxFactory.setNamespaceAware(true);
-
+            // Disable DTD / external entities for security
             saxFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
 
             while (iter.hasNext())
@@ -89,6 +93,7 @@ public class ExcelStreamingReader
         public void cell(String cellReference, String formattedValue, org.apache.poi.xssf.usermodel.XSSFComment comment)
         {
             int thisCol = (cellReference == null) ? (currentCol + 1) : new CellReference(cellReference).getCol();
+
 
             while (currentCol < thisCol - 1)
             {

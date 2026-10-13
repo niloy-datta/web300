@@ -8,6 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Controller for partner directory search, profile retrieval, duplicate reviews,
+ * and verification workflows.
+ */
 @RestController
 @RequestMapping("/api/partner-intelligence")
 public class PartnerDirectoryController
@@ -16,9 +20,11 @@ public class PartnerDirectoryController
     private final PartnerReviewService reviewService;
 
     public record DecisionRequest(String decision, String notes)
-    {}
+    {
+    }
     public record VerificationRequest(String status, String notes)
-    {}
+    {
+    }
 
     public PartnerDirectoryController(
         PartnerDirectoryService directoryService,

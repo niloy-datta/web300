@@ -21,6 +21,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.json.JsonMapper;
 
+/**
+ * Opt-in machine-to-machine intake. HMAC authenticates the raw request bytes;
+ * staff session credentials are never accepted as substitutes.
+ */
 @RestController
 @RequestMapping("/api/integrations/website")
 public class WebsiteLeadIntakeController
@@ -32,7 +36,7 @@ public class WebsiteLeadIntakeController
 
     public WebsiteLeadIntakeController(JdbcTemplate db, JsonMapper json, Validator validator,
         @Value("${SHL_WEBSITE_INTAKE_SECRET:}") String sharedSecret)
-        {
+    {
         this.db = db;
         this.json = json;
         this.validator = validator;
@@ -48,7 +52,8 @@ public class WebsiteLeadIntakeController
         @NotBlank @Size(max=180) String subject,
         @Size(max=2000) String description
     )
-    {}
+    {
+    }
 
     private static String digest(byte[] data)
     {
@@ -94,8 +99,8 @@ public class WebsiteLeadIntakeController
         @RequestHeader("X-SHL-Timestamp") String timestamp,
         @RequestHeader("X-SHL-Signature") String signature,
         @RequestBody byte[] payload)
-        {
-
+    {
+        // Intentionally unavailable until approved secrets and ingress are provisioned.
         if (sharedSecret.length() < 32)
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Integration disabled");
         if (payload.length == 0 || payload.length > 8192)
