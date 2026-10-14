@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/** Append-only supplier pricing tied to a specific RFQ requirement line. */
 @RestController
 @RequestMapping("/api/rfqs/{rfqId}/line-offers")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING')")
@@ -36,14 +37,16 @@ public class RfqLineOffersController
         @Size(max=160) String port,
         @Size(max=2000) String notes
     )
-    {}
+    {
+    }
 
     public record PriceRow(UUID id, UUID rfqId, UUID itemId, int lineNumber,
         String productName, String unit, BigDecimal requestedQuantity,
         UUID supplierId, String supplierName, int revisionNumber,
         BigDecimal unitPrice, BigDecimal moq, int leadDays,
         String incoterm, String port, String notes, String createdBy, Instant createdAt)
-        {}
+        {
+        }
 
     private static String optional(String value)
     {

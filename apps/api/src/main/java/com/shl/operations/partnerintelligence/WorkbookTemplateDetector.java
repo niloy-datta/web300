@@ -2,6 +2,9 @@ package com.shl.operations.partnerintelligence;
 
 import java.util.*;
 
+/**
+ * Intelligent detector for partner workbook sheet schemas and column positions.
+ */
 public class WorkbookTemplateDetector
 {
     public record DetectionResult(
@@ -13,12 +16,16 @@ public class WorkbookTemplateDetector
     {
     }
 
+    /**
+     * Inspects raw row candidate headers to detect template and column mapping.
+     */
     public DetectionResult detect(String sheetName, List<List<String>> sampleRows)
     {
         if (sampleRows == null || sampleRows.isEmpty())
         {
             return new DetectionResult(WorkbookTemplate.GENERIC_LOGISTICS, Map.of(), List.of(), 0);
         }
+
 
         int headerRowIdx = 0;
         int maxMatchedKeywords = -1;
@@ -73,6 +80,7 @@ public class WorkbookTemplateDetector
     {
         String allHeaders = String.join(" ", headers).toLowerCase(Locale.ROOT);
 
+
         if (allHeaders.contains("origin") && allHeaders.contains("destination") &&
             (allHeaders.contains("carrier") || allHeaders.contains("dg") || allHeaders.contains("truck") || allHeaders.contains("shipping line")))
         {
@@ -86,11 +94,13 @@ public class WorkbookTemplateDetector
             return WorkbookTemplate.CHINA_SUPPLIER_CAPABILITIES;
         }
 
+
         if (sheetName.contains("millennium") || allHeaders.contains("millennium") ||
             (allHeaders.contains("services offered") && allHeaders.contains("country") && allHeaders.contains("city")))
         {
             return WorkbookTemplate.MILLENNIUM_NETWORK;
         }
+
 
         if (sheetName.contains("latam") || sheetName.contains("latin") || sheetName.contains("america") ||
             allHeaders.contains("empresa") || allHeaders.contains("pais") || allHeaders.contains("contacto") ||
@@ -99,6 +109,7 @@ public class WorkbookTemplateDetector
             return WorkbookTemplate.LATIN_AMERICA_VARIANT;
         }
 
+        // Regional 9-column template
         if (allHeaders.contains("strengths") || allHeaders.contains("routes") ||
             allHeaders.contains("communication channel") ||
             (allHeaders.contains("directory") && allHeaders.contains("company") && allHeaders.contains("email")))

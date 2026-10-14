@@ -13,6 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/**
+ * Separate from commercial supplier offer / order pricing until
+ * full multi-line RFQ-to-quote matching has been reviewed.
+ */
 @RestController
 @RequestMapping("/api/rfqs/{rfqId}/items")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING')")
@@ -41,7 +45,7 @@ public class RfqItemsController
     {
         public ItemInput(String productName,String specifications,String hsCode,BigDecimal quantity,
             String unit,String toleranceNotes,String originCountry,String targetDestination)
-            {
+        {
             this(productName,specifications,hsCode,quantity,unit,toleranceNotes,originCountry,targetDestination,null);
         }
     }
@@ -51,7 +55,8 @@ public class RfqItemsController
         String hsCode, BigDecimal quantity, String unit, String toleranceNotes,
         String originCountry, String targetDestination, UUID truckProductId, Instant createdAt, Instant updatedAt
     )
-    {}
+    {
+    }
 
     private static String clean(String text)
     {
@@ -92,6 +97,7 @@ public class RfqItemsController
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"RFQ not found");
     }
 
+    /** Lock parent before any change to serialize with supplier offers and state transitions. */
     private void requireEditable(UUID rfqId)
     {
         String state=db.query("SELECT status FROM rfqs WHERE id=? FOR UPDATE",
@@ -159,7 +165,7 @@ public class RfqItemsController
     @Transactional
     public ItemRow update(@PathVariable UUID rfqId,@PathVariable UUID itemId,
         @Valid @RequestBody ItemInput input)
-        {
+    {
         requireEditable(rfqId);
         requireActiveCatalogProduct(input.truckProductId());
         ItemRow original=get(rfqId,itemId);

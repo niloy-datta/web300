@@ -1,5 +1,8 @@
 package com.shl.operations.partnerintelligence;
 
+/**
+ * Supported Excel logistics partner import workbook templates.
+ */
 public enum WorkbookTemplate
 {
     REGIONAL_NINE_COLUMN("Regional 9-Column (Asia, Europe, ME, India, USA, Canada, Australia)"),

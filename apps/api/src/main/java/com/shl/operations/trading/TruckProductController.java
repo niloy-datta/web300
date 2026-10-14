@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/** Catalog facts are entered by staff; the service does not infer specifications or certification. */
 @RestController
 @RequestMapping("/api/products")
 @PreAuthorize("hasAnyRole('ADMIN','MANAGEMENT','BD','SOURCING')")
@@ -23,22 +24,31 @@ public class TruckProductController
     private final JdbcTemplate db;
     private final AuditService audit;
     public TruckProductController(JdbcTemplate db, AuditService audit)
-    { this.db=db; this.audit=audit; }
+    {
+        this.db=db;
+        this.audit=audit;
+    }
 
     public record Category(UUID id, UUID parentId, String slug, String name, boolean active)
-    {}
+    {
+    }
     public record Manufacturer(UUID id, String name, String country, String website)
-    {}
+    {
+    }
     public record SpecTemplate(UUID id, String fieldKey, String label, String unit, String dataType, boolean required)
-    {}
+    {
+    }
     public record SpecInput(@NotBlank @Size(max=80) String fieldKey, @NotBlank @Size(max=120) String label,
         @NotBlank @Size(max=500) String value, @Size(max=40) String unit)
-        {}
+        {
+        }
     public record MarketNote(@NotBlank @Size(max=100) String country, @NotBlank @Size(max=1000) String note)
-    {}
+    {
+    }
     public record DocumentRef(@NotBlank @Size(max=160) String label, @NotBlank @Size(max=1000) String reference,
         @Size(max=80) String mediaType)
-        {}
+        {
+        }
     public record ProductInput(@NotNull UUID categoryId, UUID manufacturerId,
         @Size(max=100) String modelCode, @NotBlank @Size(max=160) String modelName,
         @Size(max=120) String brand, @Size(max=3000) String description,
@@ -48,28 +58,38 @@ public class TruckProductController
         @Size(max=30) List<@Valid MarketNote> marketNotes,
         @Size(max=30) List<@Valid DocumentRef> documents,
         @Size(max=50) List<@NotNull UUID> supplierIds)
-        {}
+        {
+        }
     public record Product(UUID id, UUID categoryId, String category, UUID manufacturerId,
         String manufacturer, String modelCode, String modelName, String brand, String description,
         String status, String createdBy, String approvedBy, java.time.Instant approvedAt,
         java.time.Instant createdAt, java.time.Instant updatedAt)
-        {}
+        {
+        }
     public record ProductDetail(Product product, List<Map<String,Object>> specifications,
         List<String> applications, List<String> configurations, List<Map<String,Object>> marketNotes,
         List<Map<String,Object>> documents, List<Map<String,Object>> suppliers)
-        {}
+        {
+        }
     public record CategoryInput(@NotBlank @Size(max=120) String name, UUID parentId)
-    {}
+    {
+    }
     public record ManufacturerInput(@NotBlank @Size(max=160) String name, @Size(max=100) String country,
         @Size(max=500) String website)
-        {}
+        {
+        }
     public record HistoryRow(UUID id,String actor,String action,Map<String,Object> details,java.time.Instant createdAt)
-    {}
+    {
+    }
 
     private String actor()
-    {return SecurityContextHolder.getContext().getAuthentication().getName();}
+    {
+        return SecurityContextHolder.getContext().getAuthentication().getName();
+    }
     private static String clean(String s)
-    {return s==null||s.isBlank()?null:s.trim();}
+    {
+        return s==null||s.isBlank()?null:s.trim();
+    }
     private static Product map(ResultSet r,int n)throws SQLException
     {return new Product(r.getObject("id",UUID.class),
         r.getObject("category_id",UUID.class),r.getString("category"),r.getObject("manufacturer_id",UUID.class),
@@ -139,7 +159,9 @@ public class TruckProductController
         if(in.supplierIds()!=null)for(UUID supplier:new HashSet<>(in.supplierIds()))db.update("INSERT INTO truck_product_suppliers(product_id,supplier_id) VALUES(?,?)",id,supplier);
     }
     private static List<String> distinct(List<String> values)
-    {return values==null?List.of():values.stream().map(String::trim).filter(s->!s.isEmpty()).distinct().toList();}
+    {
+        return values==null?List.of():values.stream().map(String::trim).filter(s->!s.isEmpty()).distinct().toList();
+    }
 
     @GetMapping("/categories") public List<Category> categories()
     {return db.query("SELECT id,parent_id,slug,name,active FROM truck_product_categories WHERE active ORDER BY parent_id NULLS FIRST,name",
@@ -179,13 +201,21 @@ public class TruckProductController
     @GetMapping public Pages.Result list(@RequestParam(defaultValue="") String q,@RequestParam(required=false) UUID categoryId,
         @RequestParam(defaultValue="") String status,@RequestParam(defaultValue="modelName") String sort,
         @RequestParam(defaultValue="asc") String direction,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size)
-        {
+    {
         String where=" WHERE (lower(p.model_name) LIKE lower(?) OR lower(coalesce(p.brand,'')) LIKE lower(?) OR lower(coalesce(m.name,'')) LIKE lower(?) OR lower(coalesce(p.model_code,'')) LIKE lower(?))";
         List<Object> args=new ArrayList<>();String needle="%"+q.trim().substring(0,Math.min(q.trim().length(),100))+"%";Collections.addAll(args,needle,needle,needle,needle);
         if(categoryId!=null)
-        {where+=" AND (p.category_id=? OR c.parent_id=?)";args.add(categoryId);args.add(categoryId);}
+        {
+            where+=" AND (p.category_id=? OR c.parent_id=?)";
+            args.add(categoryId);
+            args.add(categoryId);
+        }
         if(!status.isBlank())
-        {if(!Set.of("DRAFT","ACTIVE","ARCHIVED").contains(status))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid status filter");where+=" AND p.status=?";args.add(status);}
+        {
+            if(!Set.of("DRAFT","ACTIVE","ARCHIVED").contains(status))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid status filter");
+            where+=" AND p.status=?";
+            args.add(status);
+        }
         String orderColumn=switch(sort)
         {case "category"->"c.name";case "manufacturer"->"m.name";case "updatedAt"->"p.updated_at";default->"p.model_name";};
         String order="ORDER BY "+orderColumn+("desc".equalsIgnoreCase(direction)?" DESC":" ASC")+",p.id";

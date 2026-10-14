@@ -45,7 +45,8 @@ public class TradingController
         @NotBlank @Pattern(regexp = "[A-Z]{3}") String currency,
         LocalDate deadline
     )
-    {}
+    {
+    }
 
     public record OfferInput(
         @NotNull UUID supplierId,
@@ -54,27 +55,33 @@ public class TradingController
         @NotNull @Min(1) @Max(3650) Integer leadDays,
         @Size(max = 2000) String notes
     )
-    {}
+    {
+    }
 
     public record StatusInput(@NotBlank String status)
-    {}
+    {
+    }
 
     public record RfqRow(
         UUID id, String reference, UUID customerId, String customerName,
         String subject, String details, BigDecimal quantity, String unit, String currency,
         LocalDate deadline, String status, long offerCount, Instant createdAt
     )
-    {}
+    {
+    }
 
     public record RfqPage(List<RfqRow> content, long totalElements, int totalPages)
-    {}
+    {
+    }
 
     public record OfferRow(UUID id, UUID supplierId, String supplierName,
         BigDecimal unitPrice, BigDecimal moq, int leadDays, String notes, Instant updatedAt)
-        {}
+        {
+        }
 
     public record ActivityRow(String actor, String action, String detail, Instant createdAt)
-    {}
+    {
+    }
 
     @GetMapping
     public RfqPage list(
