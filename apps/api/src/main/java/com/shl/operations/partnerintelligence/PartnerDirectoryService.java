@@ -11,6 +11,10 @@ import java.util.*;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+/**
+ * Service for partner directory queries, faceted search, partner profiles,
+ * and high-level partner intelligence metrics.
+ */
 @Service
 public class PartnerDirectoryService
 {
@@ -349,7 +353,8 @@ public class PartnerDirectoryService
                 entityRef = db.queryForObject("SELECT reference FROM business_entities WHERE id = ?", String.class, entityId);
             }
             catch (Exception ignored)
-            {}
+            {
+            }
         }
 
         return new PartnerDetail(

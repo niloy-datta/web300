@@ -2,6 +2,9 @@ package com.shl.operations.partnerintelligence;
 
 import java.util.*;
 
+/**
+ * Intelligent duplicate detector for logistics partner companies and contacts.
+ */
 public class PartnerDuplicateDetector
 {
     public record DuplicateMatch(
@@ -69,6 +72,7 @@ public class PartnerDuplicateDetector
         double score = 0.0;
         boolean sameCountry = country1 != null && country2 != null && country1.equalsIgnoreCase(country2);
 
+
         if (norm1 != null && norm2 != null && !norm1.isEmpty() && norm1.equalsIgnoreCase(norm2))
         {
             score = sameCountry ? 96.0 : 88.0;
@@ -84,6 +88,7 @@ public class PartnerDuplicateDetector
                 reasons.add(String.format("High name similarity (%.0f%%) via Jaro-Winkler", jw * 100));
             }
         }
+
 
         if (email1 != null && email2 != null && !email1.isEmpty() && !email2.isEmpty())
         {
@@ -103,6 +108,7 @@ public class PartnerDuplicateDetector
                 }
             }
         }
+
 
         if (phone1 != null && phone2 != null && !phone1.isEmpty() && phone1.equals(phone2))
         {
@@ -124,6 +130,9 @@ public class PartnerDuplicateDetector
         return Set.of("gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "qq.com", "163.com", "126.com", "sina.com").contains(domain);
     }
 
+    /**
+     * Standard Jaro-Winkler distance metric.
+     */
     public static double jaroWinkler(String s1, String s2)
     {
         if (s1 == null || s2 == null) return 0.0;
@@ -166,6 +175,7 @@ public class PartnerDuplicateDetector
 
         double m = matches;
         double jaro = ((m / s1.length()) + (m / s2.length()) + ((m - t) / m)) / 3.0;
+
 
         int prefix = 0;
         for (int i = 0; i < Math.min(4, Math.min(s1.length(), s2.length())); i++)

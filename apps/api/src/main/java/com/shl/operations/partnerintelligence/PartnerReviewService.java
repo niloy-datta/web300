@@ -14,6 +14,10 @@ import java.util.*;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+/**
+ * Service for authorized human-in-the-loop duplicate review decisions
+ * and partner verification status workflow.
+ */
 @Service
 public class PartnerReviewService
 {
@@ -101,6 +105,7 @@ public class PartnerReviewService
                 db.update("UPDATE partner_freight_routes SET partner_id = ? WHERE partner_id = ?", review.targetPartnerId(), review.candidatePartnerId());
                 db.update("UPDATE partner_import_source_rows SET normalized_partner_id = ? WHERE normalized_partner_id = ?", review.targetPartnerId(), review.candidatePartnerId());
 
+
                 db.update("""
                     UPDATE logistics_partners
                     SET total_source_occurrences = total_source_occurrences + (SELECT coalesce(total_source_occurrences, 1) FROM logistics_partners WHERE id = ?),
@@ -109,6 +114,7 @@ public class PartnerReviewService
                     """,
                     review.candidatePartnerId(), review.targetPartnerId()
                 );
+
 
                 db.update("UPDATE logistics_partners SET verification_status = 'INACTIVE', internal_notes = 'Merged into partner " + review.targetPartnerId() + "', updated_at = now() WHERE id = ?", review.candidatePartnerId());
             }

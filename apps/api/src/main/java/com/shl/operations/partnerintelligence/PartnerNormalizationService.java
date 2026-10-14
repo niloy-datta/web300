@@ -5,6 +5,9 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.regex.Pattern;
 
+/**
+ * Enterprise data quality, cleaning, and normalization service for partner intelligence records.
+ */
 @Service
 public class PartnerNormalizationService
 {
@@ -21,7 +24,7 @@ public class PartnerNormalizationService
 
     static
     {
-
+        // code -> [code, English Name, Region]
         mapCountry("CN", "China", "Asia", "prc", "people's republic of china", "china", "cn");
         mapCountry("US", "United States", "North America", "usa", "united states of america", "united states", "u.s.a.", "us");
         mapCountry("DE", "Germany", "Europe", "deutschland", "germany", "de");
@@ -60,17 +63,15 @@ public class PartnerNormalizationService
     {
         for (String alias : aliases)
         {
-            COUNTRY_MAP.put(alias.toLowerCase(Locale.ROOT), new String[]
-            {code, name, region});
+            COUNTRY_MAP.put(alias.toLowerCase(Locale.ROOT), new String[]{code, name, region});
         }
-        COUNTRY_MAP.put(code.toLowerCase(Locale.ROOT), new String[]
-        {code, name, region});
-        COUNTRY_MAP.put(name.toLowerCase(Locale.ROOT), new String[]
-        {code, name, region});
+        COUNTRY_MAP.put(code.toLowerCase(Locale.ROOT), new String[]{code, name, region});
+        COUNTRY_MAP.put(name.toLowerCase(Locale.ROOT), new String[]{code, name, region});
     }
 
     public record NormalizedCountry(String code, String name, String region)
-    {}
+    {
+    }
 
     public NormalizedCountry normalizeCountry(String rawCountry, String rawCity, String sheetName)
     {
@@ -83,6 +84,7 @@ public class PartnerNormalizationService
                 return new NormalizedCountry(v[0], v[1], v[2]);
             }
         }
+
 
         if (rawCity != null && !rawCity.trim().isEmpty())
         {
@@ -109,6 +111,7 @@ public class PartnerNormalizationService
             }
         }
 
+        // Infer region from sheet name if country not found
         String sheetLower = sheetName == null ? "" : sheetName.toLowerCase(Locale.ROOT);
         for (Map.Entry<String, String[]> country : COUNTRY_MAP.entrySet())
         {

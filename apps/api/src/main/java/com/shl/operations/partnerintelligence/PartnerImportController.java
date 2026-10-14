@@ -12,6 +12,10 @@ import java.util.UUID;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
+/**
+ * Controller for partner intelligence workbook upload, template inspection,
+ * and asynchronous batch import tracking.
+ */
 @RestController
 @RequestMapping("/api/partner-intelligence/import")
 @PreAuthorize("hasAnyRole('ADMIN', 'MANAGEMENT')")

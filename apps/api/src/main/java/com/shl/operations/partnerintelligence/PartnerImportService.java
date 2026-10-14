@@ -25,14 +25,20 @@ import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.CONFLICT;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+/**
+ * High-performance, asynchronous service for managing Excel partner workbooks import,
+ * staging, normalization, formula sanitization, and provenance tracking.
+ */
 @Service
 public class PartnerImportService
 {
-
+    /** Upper bound shared with spring.servlet.multipart.max-file-size; POI expands XLSX several-fold in memory. */
     static final long MAX_WORKBOOK_BYTES = 20L * 1024 * 1024;
 
+    /** Batches in these states block a re-upload of the same file checksum. FAILED/CANCELLED may be retried. */
     static final List<String> ACTIVE_OR_DONE_STATUSES = List.of("PENDING", "PARSING", "STAGED", "NORMALIZING", "COMPLETED");
 
+    /** Mappings that the importer writes to dedicated columns; every other recognized column is preserved in unmapped_data. */
     private static final Set<ColumnMapping> PERSISTED_MAPPINGS = EnumSet.of(
         ColumnMapping.COMPANY_NAME, ColumnMapping.COUNTRY, ColumnMapping.CITY, ColumnMapping.CONTACT_PERSON,
         ColumnMapping.JOB_TITLE_ROLE, ColumnMapping.EMAIL_ADDRESS, ColumnMapping.PHONE_NUMBER, ColumnMapping.COMM_CHANNEL,
@@ -88,6 +94,7 @@ public class PartnerImportService
     {
     }
 
+    /** Pure constructor for preview/unit tests that never touch the database. */
     public PartnerImportService(
         JdbcTemplate db,
         PartnerNormalizationService normalizer,
@@ -113,6 +120,9 @@ public class PartnerImportService
         this.audit = audit;
     }
 
+    /**
+     * Previews an uploaded workbook by detecting sheet schemas, headers, and column mappings.
+     */
     public DetectionPreview previewWorkbook(byte[] content, String fileName)
     {
         if (content == null || content.length == 0)
@@ -176,6 +186,9 @@ public class PartnerImportService
         }
     }
 
+    /**
+     * Creates an import batch record with SHA-256 checksum and bounds validation.
+     */
     @Transactional
     public ImportBatchInfo createBatch(String fileName, byte[] content, String uploadedBy)
     {
@@ -189,6 +202,8 @@ public class PartnerImportService
         }
 
         String checksum = calculateSha256(content);
+
+
 
         db.query("SELECT pg_advisory_xact_lock(hashtext(?))", rs -> null, "partner-import:" + checksum);
         List<UUID> existing = db.queryForList(
@@ -222,6 +237,11 @@ public class PartnerImportService
         return getBatch(batchId);
     }
 
+    /**
+     * Runs the import inside one transaction. If anything fails, all partner/staging
+     * writes roll back and the batch is then marked FAILED in a separate statement,
+     * so a failed import is visible instead of remaining PENDING forever.
+     */
     public ImportBatchInfo processBatch(UUID batchId, byte[] content, String actor)
     {
         try
@@ -276,6 +296,7 @@ public class PartnerImportService
                 Sheet sheet = workbook.getSheetAt(s);
                 String sheetName = sheet.getSheetName();
 
+
                 List<List<String>> sampleRows = new ArrayList<>();
                 for (int r = 0; r < Math.min(sheet.getLastRowNum() + 1, 12); r++)
                 {
@@ -315,6 +336,7 @@ public class PartnerImportService
 
                     totalRows++;
 
+
                     Map<ColumnMapping, String> mapped = new EnumMap<>(ColumnMapping.class);
                     Map<String, String> unmapped = new LinkedHashMap<>();
 
@@ -329,6 +351,7 @@ public class PartnerImportService
                         }
                         else if (!val.isEmpty())
                         {
+
 
                             String headerName = c < detected.detectedHeaders().size() ? detected.detectedHeaders().get(c) : "Column_" + (c + 1);
                             unmapped.put(headerName, val);
@@ -376,6 +399,7 @@ public class PartnerImportService
                     if ("VALID".equals(status)) validRows++;
                     else flaggedRows++;
 
+
                     Optional<PartnerDuplicateDetector.DuplicateMatch> dupMatch = duplicateDetector.evaluateCandidate(
                         rawCompany, normName, nc.code(), emails.isEmpty() ? null : emails.get(0), cleanPhone, existingPartners
                     );
@@ -394,31 +418,37 @@ public class PartnerImportService
                             partnerId, rawCompany, normName, nc.code(), emails.isEmpty() ? null : emails.get(0), cleanPhone
                         ));
 
+
                         if (dupMatch.isPresent())
                         {
                             recordDuplicateReview(partnerId, dupMatch.get(), actor);
                         }
                     }
 
+
                     UUID sourceRowId = stageRow(batchId, batch.fileName(), sheetName, r + 1, detected.template().name(),
                         rawCompany, rawCountry, rawCity, rawContact, rawRole, rawEmail, rawPhone,
                         rawChannel, rawDirectory, rawStrengths, rawRoutes, status,
                         validationErrors, partnerId, unmapped);
+
 
                     if (!normalizer.isPlaceholder(rawContact) || !emails.isEmpty() || cleanPhone != null)
                     {
                         insertContact(partnerId, rawContact, rawRole, emails.isEmpty() ? null : emails.get(0), cleanPhone, rawChannel, sourceRowId);
                     }
 
+
                     if (!normalizer.isPlaceholder(rawStrengths))
                     {
                         insertCapability(partnerId, rawStrengths, sourceRowId);
                     }
 
+
                     if (!normalizer.isPlaceholder(rawRoutes))
                     {
                         insertRoute(partnerId, rawRoutes, sourceRowId);
                     }
+
 
                     if (!normalizer.isPlaceholder(rawDirectory))
                     {
@@ -698,6 +728,7 @@ public class PartnerImportService
         return JsonText.object(map);
     }
 
+    /** Collision-resistant reference derived from the random partner UUID (fits varchar(32)). */
     static String partnerReference(UUID id)
     {
         return "LP-" + id.toString().replace("-", "").substring(0, 16).toUpperCase(Locale.ROOT);
