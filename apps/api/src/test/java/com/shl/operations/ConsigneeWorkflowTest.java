@@ -17,8 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties =
-{
+@SpringBootTest(properties = {
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -121,7 +120,8 @@ class ConsigneeWorkflowTest
                     "independent-manager",null,java.util.List.of(
                         new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_MANAGEMENT"))));
             commerce.quoteStatus(quote,new CommerceController.StatusInput("APPROVED"));
-        } finally
+        }
+        finally
         {
             org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(previous);
         }

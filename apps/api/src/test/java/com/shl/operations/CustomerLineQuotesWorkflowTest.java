@@ -20,8 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -118,7 +117,8 @@ class CustomerLineQuotesWorkflowTest
             assertThat(quotes.review(quoteId,
                 new CustomerLineQuotesController.Review("APPROVED","Costs reviewed"))
                 .quote().get("status")).isEqualTo("APPROVED");
-        } finally
+        }
+        finally
         {
             SecurityContextHolder.getContext().setAuthentication(original);
         }
@@ -316,6 +316,7 @@ class CustomerLineQuotesWorkflowTest
             UUID.randomUUID())).isInstanceOf(AccessDeniedException.class);
     }
 
+
     @Test @WithMockUser(username="line-booking-author",roles="BD")
     void issuedSupplierPoCreatesAuditedAndImmutableShipmentMilestones()
     {
@@ -511,6 +512,7 @@ class CustomerLineQuotesWorkflowTest
         } finally
         {SecurityContextHolder.getContext().setAuthentication(initial);}
     }
+
 
     @Test @WithMockUser(username="billing-quote-author",roles="BD")
     void deliveredLineOrderGeneratesReviewedButUnpostedBillingCandidate()

@@ -14,8 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -64,8 +63,7 @@ class DedupReviewWorkflowTest
             first,"Buyer A "+first,"CN");
         db.update("INSERT INTO customers(id,name,country) VALUES(?,?,?)",
             second,"Buyer B "+second,"CN");
-        for(UUID owner:new UUID[]
-        {first,second})
+        for(UUID owner:new UUID[]{first,second})
         {
             UUID id=UUID.randomUUID();
             db.update("""

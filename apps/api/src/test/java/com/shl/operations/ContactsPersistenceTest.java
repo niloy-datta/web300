@@ -13,8 +13,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(properties =
-{ "BOOTSTRAP_ADMIN_USERNAME=test-admin",
+@SpringBootTest(properties = { "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456" })
 class ContactsPersistenceTest
 {
