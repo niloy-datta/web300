@@ -18,8 +18,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties =
-{
+@SpringBootTest(properties = {
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -50,7 +49,7 @@ class EnterpriseWorkflowTest
     @Autowired JdbcTemplate db;
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void fullCommercialLifecycleHonorsLinkagesTransitionsAndPaymentLimits()
     {
         String suffix = UUID.randomUUID().toString();
@@ -93,7 +92,8 @@ class EnterpriseWorkflowTest
                         java.util.List.of(new org.springframework.security.core.authority
                             .SimpleGrantedAuthority("ROLE_MANAGEMENT"))));
             commerce.quoteStatus(quoteId,new CommerceController.StatusInput("APPROVED"));
-        } finally
+        }
+        finally
         {
             org.springframework.security.core.context.SecurityContextHolder.getContext()
                 .setAuthentication(originalAuth);
@@ -125,6 +125,7 @@ class EnterpriseWorkflowTest
         assertThat((BigDecimal)profitRow.get("provisional_contribution"))
             .isEqualByComparingTo(new BigDecimal("5000.00"));
         assertThat(((String)profitRow.get("currency")).trim()).isEqualTo("USD");
+
 
         UUID shipmentId=(UUID)logistics.create(new LogisticsController.ShipmentInput(
             salesId,poId,"Shanghai, CN","Rotterdam, NL","Carrier X","BILL-TEST",
@@ -174,7 +175,7 @@ class EnterpriseWorkflowTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void expiredQuotesCannotBeApprovedOrTurnedIntoOrders()
     {
         String suffix=UUID.randomUUID().toString();
@@ -214,7 +215,8 @@ class EnterpriseWorkflowTest
                 new CommerceController.StatusInput("APPROVED")))
                 .isInstanceOf(ResponseStatusException.class);
             commerce.quoteStatus(validId,new CommerceController.StatusInput("APPROVED"));
-        } finally
+        }
+        finally
         {
             context.setAuthentication(original);
         }
@@ -227,7 +229,7 @@ class EnterpriseWorkflowTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void administratorsCanProvisionStaffAndRoleChangesAreValidated()
     {
         String username="operator-"+UUID.randomUUID().toString().substring(0,8);
@@ -248,7 +250,7 @@ class EnterpriseWorkflowTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void leadPipelineCreatesLinkedProjectWithAuditableNotes()
     {
         String suffix=UUID.randomUUID().toString();
@@ -304,7 +306,7 @@ class EnterpriseWorkflowTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void roleScopedAlertFeedUsesRealDeadlines()
     {
         String suffix=UUID.randomUUID().toString();

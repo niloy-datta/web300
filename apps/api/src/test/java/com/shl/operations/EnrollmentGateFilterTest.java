@@ -19,7 +19,9 @@ class EnrollmentGateFilterTest
     private final String token="a".repeat(43);
 
     @AfterEach void clear()
-    { SecurityContextHolder.clearContext(); }
+    {
+        SecurityContextHolder.clearContext();
+    }
 
     private int status(String method,String path,boolean enrollmentOnly) throws Exception
     {

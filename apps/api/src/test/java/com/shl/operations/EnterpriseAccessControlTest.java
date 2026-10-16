@@ -33,8 +33,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest(properties =
-{
+@SpringBootTest(properties = {
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456",
     "COMMISSION_AUTHORIZED_USERS=test-admin"
@@ -122,6 +121,7 @@ class EnterpriseAccessControlTest
         assertThat(accessPolicy.canCreateCustomer()).isTrue();
         assertThat(accessPolicy.canApproveQuote()).isFalse();
 
+
         var page = contactController.customers("", 0, 10);
         assertThat(page).isNotNull();
     }
@@ -131,6 +131,7 @@ class EnterpriseAccessControlTest
     void bdUserCannotAccessRestrictedFinance()
     {
         ensureStaff("bd-restricted", "BD", true);
+
 
         assertThatThrownBy(() -> financeController.list("", 0, 10))
             .isInstanceOf(AccessDeniedException.class);
@@ -156,16 +157,20 @@ class EnterpriseAccessControlTest
     {
         UUID staffId = ensureStaff("bd-denied-user", "BD", true);
 
+
         Set<String> before = permissionService.getEffectivePermissions("bd-denied-user");
         assertThat(before).contains("crm.customer.update");
+
 
         permissionService.setOverride("admin", staffId, "crm.customer.update", "DENY", "Restricted pending review");
 
         Set<String> after = permissionService.getEffectivePermissions("bd-denied-user");
         assertThat(after).doesNotContain("crm.customer.update");
 
+        // Method security rejects update
         assertThatThrownBy(() -> accessPolicy.check(UUID.randomUUID(), "customer", "crm.customer.update"))
             .isInstanceOf(AccessDeniedException.class);
+
 
         permissionService.revokeOverride("admin", staffId, "crm.customer.update");
         Set<String> restored = permissionService.getEffectivePermissions("bd-denied-user");
@@ -178,13 +183,16 @@ class EnterpriseAccessControlTest
     {
         UUID staffId = ensureStaff("custom-granted-user", "LOGISTICS", true);
 
+
         Set<String> before = permissionService.getEffectivePermissions("custom-granted-user");
         assertThat(before).doesNotContain("crm.customer.create");
+
 
         permissionService.setOverride("admin", staffId, "crm.customer.create", "ALLOW", "Special project allowance");
 
         Set<String> after = permissionService.getEffectivePermissions("custom-granted-user");
         assertThat(after).contains("crm.customer.create");
+
 
         permissionService.revokeOverride("admin", staffId, "crm.customer.create");
     }
@@ -245,6 +253,8 @@ class EnterpriseAccessControlTest
         )).getBody();
 
         tradingController.changeStatus(rfq.id(), new TradingController.StatusInput("SOURCING"));
+
+
 
         assertThat(accessPolicy.canApproveQuote()).isTrue();
     }

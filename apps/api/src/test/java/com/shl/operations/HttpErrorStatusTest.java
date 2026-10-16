@@ -17,8 +17,8 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties =
-{
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
     "BOOTSTRAP_ADMIN_USERNAME=http-status-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=synthetic-http-status-password"
 })
