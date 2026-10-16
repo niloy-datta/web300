@@ -17,8 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })

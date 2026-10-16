@@ -17,8 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456",
     "MFA_ENCRYPTION_KEY=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -48,7 +47,7 @@ class MfaSecurityTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void enrollmentRequiresTotpAndRecoveryCodesCannotBeReplayed()
     {
         String name="mfa-"+UUID.randomUUID().toString().substring(0,12);
@@ -90,7 +89,7 @@ class MfaSecurityTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void mfaCannotBeEnabledWithoutCorrectCurrentPassword()
     {
         String name="protect-"+UUID.randomUUID().toString().substring(0,12);

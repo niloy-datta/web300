@@ -31,8 +31,11 @@ import java.util.concurrent.Future;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest(properties =
-{"BOOTSTRAP_ADMIN_USERNAME=test-admin", "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"})
+/**
+ * P0 import reliability: jsonb-safe staging, durable FAILED status, checksum
+ * idempotency (including concurrent uploads) and role denial. Synthetic data only.
+ */
+@SpringBootTest(properties = {"BOOTSTRAP_ADMIN_USERNAME=test-admin", "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"})
 class PartnerImportReliabilityTest
 {
     static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17.6");
@@ -54,17 +57,16 @@ class PartnerImportReliabilityTest
     @Autowired PartnerImportController controller;
     @Autowired JdbcTemplate db;
 
+    /** Unique per call so tests never trip each other's checksum idempotency. */
     private static byte[] workbook(String tag) throws IOException
     {
         try (XSSFWorkbook wb = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream())
         {
             Sheet sheet = wb.createSheet("Synthetic Partners");
             Row header = sheet.createRow(0);
-            String[] headers =
-            {"Company Name", "Country", "Email Address", "Phone Number", "Warehouse Address"};
+            String[] headers = {"Company Name", "Country", "Email Address", "Phone Number", "Warehouse Address"};
             for (int i = 0; i < headers.length; i++) header.createCell(i).setCellValue(headers[i]);
-            String[][] rows =
-            {
+            String[][] rows = {
                 {"Synthetic Alpha Freight " + tag, "Singapore", "ops@alpha.example", "+65 6000 0001", "Unit 5\\B\nTest Road \"North\""},
                 {"Synthetic Beta Cargo " + tag, "Germany", "info@beta.example", "+49 30 000002", "C:\\"}
             };
@@ -119,6 +121,7 @@ class PartnerImportReliabilityTest
         assertThat(after.errorMessage()).isNotBlank();
         assertThat(db.queryForObject("SELECT count(*) FROM partner_import_source_rows WHERE batch_id = ?", Integer.class, batch.id()))
             .isZero();
+
 
         assertThat(imports.createBatch("corrupt.xlsx", corrupt, "test-admin").status()).isEqualTo("PENDING");
     }

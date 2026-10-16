@@ -37,7 +37,7 @@ public class PartnerImportWorkflowTest
         try (XSSFWorkbook wb = new XSSFWorkbook();
              ByteArrayOutputStream out = new ByteArrayOutputStream())
         {
-
+            // Sheet 1: Regional 9-Column
             Sheet s1 = wb.createSheet("Asia Forwarders");
             Row r0 = s1.createRow(0);
             r0.createCell(0).setCellValue("Company");
@@ -60,6 +60,7 @@ public class PartnerImportWorkflowTest
             r1.createCell(6).setCellValue("Managing Director");
             r1.createCell(7).setCellValue("Tan Ah Teck");
             r1.createCell(8).setCellValue("tan@apex-logistics.sg; ops@apex-logistics.sg");
+
 
             Sheet s2 = wb.createSheet("LATAM Partners");
             Row s2Title = s2.createRow(0);
@@ -91,6 +92,7 @@ public class PartnerImportWorkflowTest
             s2Row.createCell(9).setCellValue("carlos.mendoza@andescargo.cl");
             s2Row.createCell(10).setCellValue("Formula payload: =1+1");
 
+
             Sheet s3 = wb.createSheet("Millennium Members");
             Row s3Headers = s3.createRow(0);
             s3Headers.createCell(0).setCellValue("Company Name");
@@ -109,6 +111,7 @@ public class PartnerImportWorkflowTest
             s3Row.createCell(4).setCellValue("Hans Gruber");
             s3Row.createCell(5).setCellValue("h.gruber@bavaria-trans.de");
             s3Row.createCell(6).setCellValue("+49-89-123456");
+
 
             Sheet s4 = wb.createSheet("China Freight Co");
             Row s4Headers = s4.createRow(0);
@@ -151,11 +154,13 @@ public class PartnerImportWorkflowTest
         assertEquals(4, preview.totalSheets());
         assertEquals(4, preview.sheets().size());
 
+
         PartnerImportService.SheetPreview s1 = preview.sheets().get(0);
         assertEquals("Asia Forwarders", s1.sheetName());
         assertEquals(WorkbookTemplate.REGIONAL_NINE_COLUMN, s1.template());
         assertTrue(s1.headers().contains("Company"));
         assertTrue(s1.headers().contains("Email"));
+
 
         PartnerImportService.SheetPreview s2 = preview.sheets().get(1);
         assertEquals("LATAM Partners", s2.sheetName());
@@ -163,11 +168,13 @@ public class PartnerImportWorkflowTest
         assertTrue(s2.headers().contains("Empresa"));
         assertTrue(s2.headers().contains("Correo Electronico"));
 
+
         PartnerImportService.SheetPreview s3 = preview.sheets().get(2);
         assertEquals("Millennium Members", s3.sheetName());
         assertEquals(WorkbookTemplate.MILLENNIUM_NETWORK, s3.template());
         assertTrue(s3.headers().contains("Company Name"));
         assertTrue(s3.headers().contains("Email Address"));
+
 
         PartnerImportService.SheetPreview s4 = preview.sheets().get(3);
         assertEquals("China Freight Co", s4.sheetName());
