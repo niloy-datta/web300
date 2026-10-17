@@ -34,6 +34,7 @@ public class PartnerNormalizationTest
         assertEquals("Brazil", c4.name());
         assertEquals("Latin America", c4.region());
 
+
         PartnerNormalizationService.NormalizedCountry c5 = normalizer.normalizeCountry(null, "Shanghai", null);
         assertEquals("CN", c5.code());
         assertEquals("China", c5.name());

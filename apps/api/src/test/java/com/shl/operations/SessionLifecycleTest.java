@@ -19,8 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -42,7 +41,8 @@ class SessionLifecycleTest
     private static final String PASSWORD="strong-operator-password-0001";
 
     private record Person(UUID id,String username)
-    {}
+    {
+    }
     private Person createPerson()
     {
         String name="staff-"+UUID.randomUUID().toString().substring(0,12);
@@ -51,7 +51,7 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void opaqueTokensCanBeRevokedAndNeverAppearInDatabase()
     {
         Person person=createPerson();
@@ -68,7 +68,47 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
+    void mailboxOwnerCanSignInWithCompanyEmailUnderTheSameLockout()
+    {
+        Person person=createPerson();
+        String address=person.username()+"@shl-mail.test";
+        db.update("""
+            INSERT INTO mail_mailboxes (id, address, display_name, created_by, owner_staff_id)
+            VALUES (?, ?, 'Owner mailbox', 'test-setup', ?)
+            """,UUID.randomUUID(),address,person.id());
+
+        var granted=sessions.login(address.toUpperCase(),PASSWORD);
+        assertThat(granted.username()).isEqualTo(person.username());
+
+        assertThatThrownBy(()->sessions.login(address,"wrong-password-0000"))
+            .isInstanceOfSatisfying(ResponseStatusException.class,
+                e->assertThat(e.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED));
+        assertThatThrownBy(()->sessions.login("nobody-"+address,PASSWORD))
+            .isInstanceOfSatisfying(ResponseStatusException.class,
+                e->assertThat(e.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED));
+
+        Long failures=db.queryForObject("SELECT failures FROM auth_login_limits WHERE login_key=?",Long.class,
+            sha256Hex(person.username().toLowerCase()));
+        assertThat(failures).isEqualTo(1L);
+    }
+
+    private static String sha256Hex(String value)
+    {
+        try
+        {
+            byte[] digest=java.security.MessageDigest.getInstance("SHA-256")
+                .digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(digest);
+        }
+        catch(java.security.NoSuchAlgorithmException e)
+        {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @Test
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void disablingOrChangingRolesRevokesPreviousSessions()
     {
         Person person=createPerson();
@@ -84,7 +124,7 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void changingPasswordRevokesAllSessionsAndOldPassword()
     {
         Person person=createPerson();
@@ -97,7 +137,8 @@ class SessionLifecycleTest
                     List.of(new SimpleGrantedAuthority("ROLE_BD"))));
             staff.changePassword(new StaffController.ChangePassword(PASSWORD,
                 "unique-replacement-password-0002"));
-        } finally
+        }
+        finally
         {
             SecurityContextHolder.getContext().setAuthentication(previous);
         }
@@ -109,7 +150,7 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void verifiedAdminCanRecoverStaffPasswordAndRevokeSessions()
     {
         Person person=createPerson();
@@ -124,7 +165,7 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void resetRequiresAdminPasswordAndBlocksSelfReset()
     {
         Person person=createPerson();
@@ -146,7 +187,7 @@ class SessionLifecycleTest
     }
 
     @Test
-    @WithMockUser(username="test-admin",roles="ADMIN")
+    @WithMockUser(username="test-admin",authorities={"ROLE_ADMIN","ACCOUNT_ADMIN"})
     void repeatedBadPasswordsAreThrottledPersistently()
     {
         Person person=createPerson();

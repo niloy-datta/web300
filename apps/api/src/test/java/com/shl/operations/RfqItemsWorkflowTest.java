@@ -20,8 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{
+@SpringBootTest(properties={
     "BOOTSTRAP_ADMIN_USERNAME=test-admin",
     "BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"
 })
@@ -118,6 +117,7 @@ class RfqItemsWorkflowTest
             .isInstanceOf(ResponseStatusException.class)
             .hasMessageContaining("per line");
         assertThat(items.list(id)).hasSize(2);
+
 
         assertThatThrownBy(()->rfqs.changeStatus(id,
             new TradingController.StatusInput("READY_FOR_QUOTE")))

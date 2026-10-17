@@ -85,11 +85,13 @@ class QuotationPdfRendererTest
         assertThat(pdfBytes).isNotNull();
         assertThat(pdfBytes.length).isGreaterThan(1000);
 
+
         assertThat(pdfBytes[0]).isEqualTo((byte) '%');
         assertThat(pdfBytes[1]).isEqualTo((byte) 'P');
         assertThat(pdfBytes[2]).isEqualTo((byte) 'D');
         assertThat(pdfBytes[3]).isEqualTo((byte) 'F');
         assertThat(pdfBytes[4]).isEqualTo((byte) '-');
+
 
         try (PDDocument doc = Loader.loadPDF(pdfBytes))
         {
@@ -107,6 +109,7 @@ class QuotationPdfRendererTest
             assertThat(text).contains("3,200.00");
             assertThat(text).contains("7,700.00 USD");
             assertThat(text).contains("Page 1 of 1");
+
 
             assertThat(text).doesNotContain("supplier_id");
             assertThat(text).doesNotContain("Internal cost");
