@@ -15,15 +15,18 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties=
-{"BOOTSTRAP_ADMIN_USERNAME=test-admin","BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"})
+@SpringBootTest(properties={"BOOTSTRAP_ADMIN_USERNAME=test-admin","BOOTSTRAP_ADMIN_PASSWORD=unique-test-password-123456"})
 class TruckProductWorkflowTest
 {
     static final PostgreSQLContainer postgres=new PostgreSQLContainer("postgres:17.6");
     static
     {postgres.start();}
     @DynamicPropertySource static void database(DynamicPropertyRegistry r)
-    {r.add("DB_URL",postgres::getJdbcUrl);r.add("DB_USERNAME",postgres::getUsername);r.add("DB_PASSWORD",postgres::getPassword);}
+    {
+        r.add("DB_URL",postgres::getJdbcUrl);
+        r.add("DB_USERNAME",postgres::getUsername);
+        r.add("DB_PASSWORD",postgres::getPassword);
+    }
     @Autowired TruckProductController products;
     @Autowired JdbcTemplate db;
 
@@ -76,5 +79,7 @@ class TruckProductWorkflowTest
 
     @Test @WithMockUser(username="finance_user",roles="FINANCE")
     void financeRoleCannotReadTruckCatalog()
-    {assertThatThrownBy(products::categories).isInstanceOf(AccessDeniedException.class);}
+    {
+        assertThatThrownBy(products::categories).isInstanceOf(AccessDeniedException.class);
+    }
 }

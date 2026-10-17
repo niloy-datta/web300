@@ -1,6 +1,6 @@
 import { pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
 
-
+/** Read-only schema descriptions of V1. They do not connect to a database or manage migrations. */
 const contactColumns = () => ({
   id: uuid('id').primaryKey(),
   name: varchar('name', { length: 160 }).notNull(),

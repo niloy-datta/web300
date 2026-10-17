@@ -4,6 +4,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.UUID;
 
+/**
+ * Seeds synthetic, enabled staff rows for principals that tests switch to.
+ * Granular permissions (V28) resolve from staff_users, so an approver must be
+ * a real account whose role carries the grant; unknown principals are denied.
+ */
 final class TestStaffAccounts
 {
     private TestStaffAccounts()

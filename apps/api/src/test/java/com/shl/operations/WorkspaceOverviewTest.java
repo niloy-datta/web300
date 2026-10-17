@@ -11,21 +11,34 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.*;
-@SpringBootTest(properties=
-{"BOOTSTRAP_ADMIN_USERNAME=nexus-test-admin","BOOTSTRAP_ADMIN_PASSWORD=synthetic-nexus-password"})
+@SpringBootTest(properties={"BOOTSTRAP_ADMIN_USERNAME=nexus-test-admin","BOOTSTRAP_ADMIN_PASSWORD=synthetic-nexus-password"})
 class WorkspaceOverviewTest
 {
  static final PostgreSQLContainer postgres=new PostgreSQLContainer("postgres:17.6");static
  {postgres.start();}
  @DynamicPropertySource static void database(DynamicPropertyRegistry r)
- {r.add("DB_URL",postgres::getJdbcUrl);r.add("DB_USERNAME",postgres::getUsername);r.add("DB_PASSWORD",postgres::getPassword);}
+ {
+     r.add("DB_URL",postgres::getJdbcUrl);
+     r.add("DB_USERNAME",postgres::getUsername);
+     r.add("DB_PASSWORD",postgres::getPassword);
+ }
  @Autowired WorkspaceOverviewController overview;@Autowired JdbcTemplate db;
  UUID staff(String username)
- {UUID id=UUID.randomUUID();db.update("INSERT INTO staff_users(id,username,password_hash,role,enabled) VALUES (?,?,'unused-synthetic-hash','BD',true)",id,username);return id;}
+ {
+     UUID id=UUID.randomUUID();
+     db.update("INSERT INTO staff_users(id,username,password_hash,role,enabled) VALUES (?,?,'unused-synthetic-hash','BD',true)",id,username);
+     return id;
+ }
  UUID task(UUID user,String title)
- {UUID id=UUID.randomUUID();db.update("INSERT INTO work_tasks(id,title,assignee_id,priority,status) VALUES (?,?,?,'HIGH','TODO')",id,title,user);return id;}
+ {
+     UUID id=UUID.randomUUID();
+     db.update("INSERT INTO work_tasks(id,title,assignee_id,priority,status) VALUES (?,?,?,'HIGH','TODO')",id,title,user);
+     return id;
+ }
  @SuppressWarnings("unchecked") List<WorkspaceOverviewController.Item> items(Map<String,Object> r,String key)
- {return (List<WorkspaceOverviewController.Item>)r.get(key);}
+ {
+     return (List<WorkspaceOverviewController.Item>)r.get(key);
+ }
  @Test @WithMockUser(username="nexus-bd",roles="BD") void personalTasksAndLeadsAreOwnerScoped()
  {
   UUID own=staff("nexus-bd"),other=staff("nexus-other"),task=task(own,"Own synthetic task"),secret=task(other,"Other synthetic task");
