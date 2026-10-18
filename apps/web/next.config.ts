@@ -15,7 +15,10 @@ const config: NextConfig = {
     {
       headers.push({ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" });
     }
-    return [{ source: "/:path*", headers }];
+
+    const viewable = headers.map(h => h.key === "X-Frame-Options" ? { ...h, value: "SAMEORIGIN" }
+      : h.key === "Content-Security-Policy" ? { ...h, value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'" } : h);
+    return [{ source: "/:path*", headers }, { source: "/api/enterprise/documents/download/:token", headers: viewable }];
   }
 };
 export default config;

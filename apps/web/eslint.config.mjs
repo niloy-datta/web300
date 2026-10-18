@@ -5,4 +5,3 @@ export default defineConfig([
   { ignores: ["playwright-report/**", "test-results/**", "e2e/.auth/**"] },
   ...nextVitals, ...nextTs,
 ]);
-

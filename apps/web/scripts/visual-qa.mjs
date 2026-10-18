@@ -120,7 +120,7 @@ async function run()
 
     const page = await context.newPage();
 
-    
+
     await page.route("**/api/data/me", route =>
       route.fulfill({
         status: 200,
@@ -206,7 +206,7 @@ async function run()
       });
     }
 
-    
+
     console.log("Testing Quick Report CSV export...");
     const [download] = await Promise.all([
       page.waitForEvent("download"),
@@ -215,7 +215,7 @@ async function run()
     const suggestedName = download.suggestedFilename();
     console.log(`CSV Download triggered successfully: ${suggestedName}`);
 
-    
+
     console.log("Testing theme toggle (Light / Dark)...");
     const themeBtn = page.getByRole("button", { name: /Switch to light theme|Switch to dark theme/i });
     if (await themeBtn.isVisible())
@@ -225,11 +225,11 @@ async function run()
       const lightShot = resolve(evidenceDir, "command-center-light-theme.png");
       await page.screenshot({ path: lightShot, fullPage: true });
       console.log(`Light theme screenshot captured: ${lightShot}`);
-      await themeBtn.click(); 
+      await themeBtn.click();
       await page.waitForTimeout(300);
     }
 
-    
+
     console.log("Running Axe accessibility scan...");
     await page.setViewportSize({ width: 1440, height: 1000 });
     const accessibilityResults = await new AxeBuilder({ page })

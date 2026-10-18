@@ -12,8 +12,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
     "lucide-react": "^1.70.0",
-    "next": "^16.0.10",
+    "mammoth": "^1.13.1",
+    "next": "^16.4.6",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"
   },
@@ -24,7 +26,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^16.0.10",
+    "eslint-config-next": "^16.4.6",
     "typescript": "^5.9.0"
   }
 }
