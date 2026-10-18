@@ -3,8 +3,10 @@ import {useMemo,useState} from "react";
 import {WorkspaceDialog} from "./workspace-dialog";
 import {parseContactCsv,contactIssues,importFields,type ImportRecord} from "@/lib/contact-import";
 import {expireWorkspaceSession} from "@/lib/session-client";
-type Row={record:ImportRecord;message:string;state:"invalid"|"unchecked"|"ready"|"duplicate"|"saved"|"failed"};
-export function ContactImport({kind,onClose,onSaved}:{kind:"customers"|"suppliers";onClose:()=>void;onSaved:()=>void})
+type Row=
+{record:ImportRecord;message:string;state:"invalid"|"unchecked"|"ready"|"duplicate"|"saved"|"failed"};
+export function ContactImport({kind,onClose,onSaved}:
+{kind:"customers"|"suppliers";onClose:()=>void;onSaved:()=>void})
 {
  const [csv,setCsv]=useState<string[][]>([]),[mapping,setMapping]=useState<Record<string,string>>({}),[checked,setChecked]=useState<Row[]|null>(null);
  const [error,setError]=useState(""),[busy,setBusy]=useState(false),[approved,setApproved]=useState(false);
@@ -32,7 +34,9 @@ export function ContactImport({kind,onClose,onSaved}:{kind:"customers"|"supplier
   {if(row.state==="invalid")continue;
    const response=await fetch("/api/data/"+kind+"?"+new URLSearchParams({q:row.record.name,size:"100"}),{cache:"no-store"});
    if(response.status===401)expireWorkspaceSession();if(!response.ok)throw new Error("Directory validation unavailable. No records have been saved.");
-   const data=await response.json() as {totalElements:number;content:{name:string;email:string|null}[]};
+   const data=await response.json() as
+   {totalElements:number;content:
+   {name:string;email:string|null}[]};
    const duplicate=data.content.some(item=>item.name.trim().toLocaleLowerCase()===row.record.name.toLocaleLowerCase());
    row.state=duplicate||data.totalElements>100?"duplicate":"ready";row.message=duplicate?"Existing name — review manually":data.totalElements>100?"Too many matches — review manually":"Validated for review";
   }setChecked(next);}catch(e)
@@ -44,10 +48,12 @@ export function ContactImport({kind,onClose,onSaved}:{kind:"customers"|"supplier
   try
   {for(const row of next)
   {if(row.state!=="ready")continue;
-   
+
    const check=await fetch("/api/data/"+kind+"?"+new URLSearchParams({q:row.record.name,size:"100"}),{cache:"no-store"});
    if(!check.ok)throw new Error("Final duplicate check unavailable. Remaining records were not sent.");
-   const found=await check.json() as {totalElements:number;content:{name:string}[]};
+   const found=await check.json() as
+   {totalElements:number;content:
+   {name:string}[]};
    if(found.totalElements>100||found.content.some(x=>x.name.trim().toLowerCase()===row.record.name.toLowerCase()))
    {row.state="duplicate";row.message="Name now exists — skipped";continue;}
    try

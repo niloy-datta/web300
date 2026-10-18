@@ -1,17 +1,24 @@
 
 
+
+
+
+
+
+
+
 .nx-executive-shell
 {
   --nx-bg: #080d16;
-  --nx-sidebar-bg: #0d1726;
+  --nx-sidebar-bg: var(--nx-subtle);
   --nx-surface: #111e30;
-  --nx-subtle: #18283d;
+  --nx-subtle: var(--nx-soft);
   --nx-ink: #eff5ff;
   --nx-muted: #afc1d9;
-  --nx-line: #29394f;
+  --nx-line: var(--nx-line);
   --nx-primary: #75adff;
   --nx-primary-bright: #5796ff;
-  --nx-soft: #162942;
+  --nx-soft: var(--nx-soft);
   --nx-success: #41c9a5;
   --nx-warning: #f2be65;
   --nx-danger: #f18796;
@@ -37,6 +44,7 @@
   --nx-shadow: 0 3px 16px rgba(22, 35, 56, 0.08);
   color-scheme: light;
 }
+
 
 .nx-executive-shell .nx-sidebar
 {
@@ -83,7 +91,7 @@
 
 .nx-brand-title small
 {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--nx-muted);
@@ -96,7 +104,7 @@
 
 .nx-executive-shell .nx-nav-group > p
 {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -127,9 +135,9 @@
 
 .nx-executive-shell .nx-nav-group a[aria-current="page"]
 {
-  background: #172c47;
+  background: var(--nx-soft);
   color: #ffffff;
-  border: 1px solid #234873;
+  border: 1px solid var(--nx-line);
   box-shadow: inset 3px 0 var(--nx-primary-bright);
 }
 
@@ -153,13 +161,13 @@
 .nx-nav-badge
 {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #18283D !important;
+  background: var(--nx-soft) !important;
   color: #94A3B8 !important;
-  border: 1px solid #29394F !important;
+  border: 1px solid var(--nx-line) !important;
 }
 
 .nx-executive-shell .nx-sidebar-foot
@@ -167,12 +175,13 @@
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--nx-line);
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 
 .nx-executive-shell .nx-main
 {
@@ -182,7 +191,8 @@
 .nx-executive-shell .nx-topbar
 {
   height: 60px;
-  background: var(--nx-bg);
+  /* Same navy chrome as every other desk: .nx-topbar re-points the ink tokens to light text. */
+  background: #0e2142;
   border-bottom: 1px solid var(--nx-line);
   padding: 0 24px;
   display: flex;
@@ -217,6 +227,10 @@
   white-space: nowrap;
 }
 
+
+
+
+
 .exec-v4-root
 {
   max-width: 1680px;
@@ -226,6 +240,7 @@
   gap: 16px;
   color: var(--nx-ink);
 }
+
 
 .exec-v4-header
 {
@@ -299,8 +314,8 @@
 .exec-v4-btn-action
 {
   height: 36px;
-  background: #172d47;
-  border: 1px solid #234c75;
+  background: var(--nx-soft);
+  border: 1px solid var(--nx-line);
   border-radius: 8px;
   padding: 0 12px;
   font-size: 11.5px;
@@ -315,7 +330,7 @@
 
 .exec-v4-btn-action:hover
 {
-  background: #1f3b5e;
+  background: var(--nx-soft);
   border-color: var(--nx-primary);
 }
 
@@ -344,6 +359,10 @@
   background: var(--nx-subtle);
   color: var(--nx-ink);
 }
+
+
+
+
 
 .exec-v4-kpis
 {
@@ -389,21 +408,21 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: #18283d;
+  background: var(--nx-soft);
   color: var(--nx-primary);
   border: 1px solid rgba(117, 173, 255, 0.2);
 }
 
 .exec-v4-kpi-icon-blue
-{ background: #132742; color: #75adff; border-color: #274b78; }
+{ background: var(--nx-soft); color: var(--nx-primary); border-color: var(--nx-line); }
 .exec-v4-kpi-icon-green
 { background: #0e2e28; color: #41c9a5; border-color: #1a5747; }
 .exec-v4-kpi-icon-indigo
-{ background: #1a2444; color: #9bb7ff; border-color: #324377; }
+{ background: var(--nx-soft); color: #9bb7ff; border-color: #324377; }
 .exec-v4-kpi-icon-amber
 { background: #2f2512; color: #f2be65; border-color: #5c4720; }
 .exec-v4-kpi-icon-cyan
-{ background: #0f2c3d; color: #5796ff; border-color: #21516f; }
+{ background: #0f2c3d; color: #5796ff; border-color: var(--nx-line); }
 .exec-v4-kpi-icon-coral
 { background: #351a22; color: #f18796; border-color: #632e3a; }
 
@@ -444,6 +463,10 @@
   color: var(--nx-muted);
   margin-top: 2px;
 }
+
+
+
+
 
 .exec-v4-middle-grid
 {
@@ -504,6 +527,7 @@
   text-decoration: underline;
 }
 
+
 .exec-v4-pipeline-body
 {
   padding: 20px;
@@ -535,15 +559,15 @@
 
 .exec-v4-stage-col:hover
 {
-  background: #172d47;
-  border-color: #274b78;
+  background: var(--nx-soft);
+  border-color: var(--nx-line);
 }
 
 .exec-v4-stage-bar-wrap
 {
   width: 100%;
   height: 110px;
-  background: #0d1726;
+  background: var(--nx-subtle);
   border: 1px solid var(--nx-line);
   border-radius: 6px;
   display: flex;
@@ -557,7 +581,7 @@
 {
   width: 100%;
   min-height: 8px;
-  background: linear-gradient(180deg, var(--nx-primary) 0%, #1e4575 100%);
+  background: linear-gradient(180deg, var(--nx-primary) 0%, var(--nx-primary) 100%);
   border-radius: 4px;
   transition: height 300ms ease;
   position: relative;
@@ -584,10 +608,11 @@
 
 .exec-v4-stage-pct
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-primary);
   margin-top: 2px;
 }
+
 
 .exec-v4-shipment-body
 {
@@ -614,7 +639,7 @@
 
 .exec-v4-ship-stat-item span
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
   text-transform: uppercase;
 }
@@ -658,15 +683,15 @@
 
 .exec-v4-badge
 {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 99px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: #172d47;
-  color: #75adff;
-  border: 1px solid #234c75;
+  background: var(--nx-soft);
+  color: var(--nx-primary);
+  border: 1px solid var(--nx-line);
 }
 
 .exec-v4-badge-green
@@ -675,6 +700,7 @@
 { background: #2f2512; color: #f2be65; border-color: #5c4720; }
 .exec-v4-badge-red
 { background: #351a22; color: #f18796; border-color: #632e3a; }
+
 
 .exec-v4-timeline
 {
@@ -714,11 +740,11 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #18283d;
+  background: var(--nx-soft);
   border: 2px solid var(--nx-line);
   display: grid;
   place-items: center;
-  font-size: 9px;
+  font-size: 11px;
   z-index: 2;
   margin-bottom: 6px;
 }
@@ -732,7 +758,7 @@
 
 .exec-v4-dot-current
 {
-  background: #162942;
+  background: var(--nx-soft);
   border-color: #5796ff;
   color: #ffffff;
   box-shadow: 0 0 10px rgba(87, 150, 255, 0.4);
@@ -740,18 +766,22 @@
 
 .exec-v4-timeline-label
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
 }
 
 .exec-v4-shipment-note
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
   display: flex;
   align-items: center;
   gap: 6px;
 }
+
+
+
+
 
 .exec-v4-bottom-grid
 {
@@ -783,8 +813,8 @@
 
 .exec-v4-approval-item:hover
 {
-  background: #172d47;
-  border-color: #274b78;
+  background: var(--nx-soft);
+  border-color: var(--nx-line);
 }
 
 .exec-v4-approval-copy
@@ -805,12 +835,13 @@
 
 .exec-v4-approval-copy small
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 
 .exec-v4-table-wrap
 {
@@ -829,10 +860,10 @@
 .exec-v4-table th
 {
   padding: 9px 12px;
-  background: #0d1726;
+  background: var(--nx-subtle);
   border-bottom: 1px solid var(--nx-line);
   color: var(--nx-muted);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -867,7 +898,7 @@
 
 .exec-v4-table-matter small
 {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--nx-muted);
 }
 
@@ -883,14 +914,15 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #172d47;
-  border: 1px solid #274b78;
-  color: #75adff;
-  font-size: 9px;
+  background: var(--nx-soft);
+  border: 1px solid var(--nx-line);
+  color: var(--nx-primary);
+  font-size: 11px;
   display: grid;
   place-items: center;
   font-weight: 700;
 }
+
 
 .exec-v4-activity-list
 {
@@ -915,8 +947,8 @@
 
 .exec-v4-activity-item:hover
 {
-  background: #172d47;
-  border-color: #274b78;
+  background: var(--nx-soft);
+  border-color: var(--nx-line);
 }
 
 .exec-v4-urgency-dot
@@ -953,7 +985,7 @@
 
 .exec-v4-activity-copy small
 {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
 }
 
@@ -961,15 +993,19 @@
 {
   margin: 12px;
   padding: 10px 14px;
-  background: #101c2d;
-  border: 1px solid #1c324e;
+  background: var(--nx-soft);
+  border: 1px solid var(--nx-line);
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--nx-muted);
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
+
+
+
 
 .nx-executive-shell
 {
@@ -1019,10 +1055,8 @@
   {
     display: none !important;
   }
-  .nx-executive-shell .nx-topbar .os-command-launcher
-  {
-    display: none !important;
-  }
+  /* Keep global search on narrow executive views (touch devices have no Ctrl/Cmd+K);
+     nexus.css already compacts the launcher to an icon at <=700px, as on every other page. */
   .nx-executive-shell .nx-topbar
   {
     padding: 0 16px !important;
@@ -1042,7 +1076,7 @@
   }
   .nx-executive-shell .nx-breadcrumb
   {
-    font-size: 10.5px !important;
+    font-size: 11.5px !important;
     gap: 6px !important;
   }
   .exec-v4-kpis
@@ -1197,4 +1231,80 @@
   {
     align-items: flex-start;
   }
+}
+
+/* Light theme: the sidebar and notice banners above hard-code dark-theme colours.
+   Map them to the light tokens so text meets WCAG AA (4.5:1) on the light surfaces. */
+.nx-executive-shell[data-nexus-theme="light"] .nx-sidebar
+{
+  color: var(--nx-ink);
+}
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-group > p
+{
+  color: var(--nx-muted);
+}
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-group a
+{
+  color: var(--nx-ink);
+}
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-group a:hover
+{
+  background: var(--nx-subtle);
+  color: var(--nx-primary-bright);
+}
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-group a[aria-current="page"]
+{
+  background: var(--nx-soft);
+  color: var(--nx-primary-bright);
+  border-color: var(--nx-line);
+}
+.nx-executive-shell[data-nexus-theme="light"] .exec-v4-notice-banner
+{
+  background: var(--nx-subtle);
+  border-color: var(--nx-line);
+}
+
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-planned,
+.nx-executive-shell[data-nexus-theme="light"] .nx-nav-planned span:first-of-type
+{
+  color: var(--nx-muted) !important;
+}
+
+/* Light theme: stage labels sit on tinted column backgrounds; keep them at WCAG AA contrast. */
+.nx-executive-shell[data-nexus-theme="light"] .exec-v4-stage-pct
+{
+  color: #1e40af;
+}
+
+
+.nx-executive-shell,
+.nx-executive-shell[data-nexus-theme="dark"]
+{
+  --nx-bg: #141716; --nx-sidebar-bg: #1c211f; --nx-surface: #1b1f1d; --nx-subtle: #212624; --nx-soft: #28302c;
+  --nx-ink: #ebe8e1; --nx-muted: #a7a59d; --nx-line: #2f3532; --nx-primary: #9cc5b0; --nx-primary-bright: #b3d4c2;
+  --nx-accent: #3f7a66; --nx-success: #93c7a0; --nx-warning: #dcb072; --nx-danger: #e1907f; --nx-shadow: none;
+}
+.nx-executive-shell[data-nexus-theme="light"]
+{
+  --nx-bg: #f6f4ef; --nx-sidebar-bg: #1f2421; --nx-surface: #fffefb; --nx-subtle: #f2efe8; --nx-soft: #ebe6dc;
+  --nx-ink: #1f2421; --nx-muted: #5c625e; --nx-line: #e3ddd1; --nx-primary: #2f5d4f; --nx-primary-bright: #264d41;
+  --nx-accent: #2f5d4f; --nx-success: #377048; --nx-warning: #8d5c14; --nx-danger: #a3402f; --nx-shadow: 0 1px 2px #1f24210d;
+}
+.nx-executive-shell .nx-topbar
+{ background: var(--nx-bg); border-bottom-color: var(--nx-line); }
+.exec-v4-btn-action
+{ background: var(--nx-accent); border-color: var(--nx-accent); color: #fff; }
+.exec-v4-btn-action:hover
+{ background: var(--nx-accent); filter: brightness(1.08); }
+.exec-v4-kpi-icon-wrap,
+:is(.exec-v4-kpi-icon-blue, .exec-v4-kpi-icon-green, .exec-v4-kpi-icon-indigo, .exec-v4-kpi-icon-amber, .exec-v4-kpi-icon-cyan, .exec-v4-kpi-icon-coral)
+{
+  background: var(--nx-soft); color: var(--nx-primary); border-color: var(--nx-line);
+}
+/* The sidebar is charcoal in both themes, so it carries its own light-on-dark tokens. */
+.nx-executive-shell .nx-sidebar
+{
+  --nx-ink: #ebe8e1; --nx-muted: #a7a59d; --nx-line: #2f3532; --nx-subtle: #282e2b; --nx-soft: #2f5d4f;
+  --nx-primary: #cfe2d7; --nx-primary-bright: #ffffff;
+  background: #1f2421; color: #d9d6ce; border-right-color: #1f2421;
 }

@@ -9,7 +9,8 @@ import {
 } from "lucide-react";
 import type { Overview } from "./nexus-overview";
 
-type Props = {
+type Props =
+{
   data: Overview | null;
   error: string;
   loading: boolean;
@@ -30,7 +31,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
   {
     return (data?.priorities ?? []).filter(item =>
     {
-      
+
       if (period === "TODAY")
       {
         if (!item.dueDate || item.dueDate !== data?.asOfUtc) return false;
@@ -42,7 +43,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
         if (!item.dueDate || item.dueDate.slice(0, 7) !== data?.asOfUtc.slice(0, 7)) return false;
       }
 
-      
+
       if (department === "TRADING" && !["rfq", "inquiry"].includes(item.stage)) return false;
       if (department === "LOGISTICS" && !["shipment", "exception"].includes(item.stage)) return false;
       if (department === "PROCUREMENT" && !["tasks", "order"].includes(item.stage)) return false;
@@ -54,7 +55,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
   const metric = (key: string) => data?.metrics.find(item => item.key === key);
   const shipmentCount = data?.pipeline.find(item => item.key === "shipment")?.count ?? 0;
 
-  
+
   const kpiCards = [
     {
       key: "tasks",
@@ -121,7 +122,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
     pct: number;
   }
 
-  
+
   const pipelineStages: PipelineStageItem[] = useMemo(() =>
   {
     const defaultList: PipelineStageItem[] = [
@@ -146,7 +147,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
     });
   }, [data]);
 
-  
+
   const featuredShipment = useMemo(() =>
   {
     return data?.shipments?.[0] ?? null;
@@ -154,7 +155,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
 
   const logisticsStats = data?.logistics;
 
-  
+
   const exportCsv = () =>
   {
     if (!priorities.length) return;
@@ -175,7 +176,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
 
   return (
     <div className="exec-v4-root">
-      
+      {                           }
       <header className="exec-v4-header">
         <div className="exec-v4-title-group">
           <p className="nx-eyebrow">
@@ -241,7 +242,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
         </div>
       </header>
 
-      
+      {                  }
       {error && (
         <div className="nx-error" role="alert">
           <AlertTriangle size={18} />
@@ -252,7 +253,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
         </div>
       )}
 
-      
+      {                                                       }
       <section className="exec-v4-kpis" aria-label="Executive KPI Metrics">
         {kpiCards.map(kpi => (
           <Link href={kpi.href} className="exec-v4-kpi-card" key={kpi.key} aria-busy={loading}>
@@ -271,9 +272,9 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
         ))}
       </section>
 
-      
+      {                                                                      }
       <div className="exec-v4-middle-grid">
-        
+        {                               }
         <section className="exec-v4-panel" aria-labelledby="pipeline-heading">
           <div className="exec-v4-panel-head">
             <div className="exec-v4-panel-title">
@@ -305,7 +306,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
           </div>
         </section>
 
-        
+        {                          }
         <section className="exec-v4-panel" aria-labelledby="shipment-watch-heading">
           <div className="exec-v4-panel-head">
             <div className="exec-v4-panel-title">
@@ -350,7 +351,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
                   </span>
                 </div>
 
-                
+                {                                  }
                 <div className="exec-v4-timeline">
                   <div className="exec-v4-timeline-step">
                     <div className="exec-v4-timeline-dot exec-v4-dot-completed">✓</div>
@@ -387,9 +388,9 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
         </section>
       </div>
 
-      
+      {                                 }
       <div className="exec-v4-bottom-grid">
-        
+        {                                         }
         <section className="exec-v4-panel" aria-labelledby="approvals-heading">
           <div className="exec-v4-panel-head">
             <div className="exec-v4-panel-title">
@@ -426,7 +427,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
           </div>
         </section>
 
-        
+        {                                  }
         <section className="exec-v4-panel" aria-labelledby="priority-heading">
           <div className="exec-v4-panel-head">
             <div className="exec-v4-panel-title">
@@ -460,7 +461,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
                   priorities.slice(0, 5).map(item => (
                     <tr key={`${item.stage}-${item.id}`}>
                       <td>
-                        <span className="exec-v4-badge" style={{ fontSize: "8.5px", padding: "2px 6px" }}>
+                        <span className="exec-v4-badge" style={{ fontSize: "11px", padding: "2px 6px" }}>
                           {item.stage.replaceAll("_", " ")}
                         </span>
                       </td>
@@ -499,7 +500,7 @@ export function ExecutiveOverview({ data, error, loading, period, setPeriod, onR
           </div>
         </section>
 
-        
+        {                                   }
         <section className="exec-v4-panel" aria-labelledby="activity-heading">
           <div className="exec-v4-panel-head">
             <div className="exec-v4-panel-title">
