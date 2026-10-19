@@ -3,8 +3,10 @@ import Link from "next/link";
 import {Building2,Mail,Phone,Globe,ArrowUpRight,X} from "lucide-react";
 import {WorkspaceDialog} from "./workspace-dialog";
 import {useWorkspaceIdentity} from "./workspace-identity";
-type Contact={id:string;name:string;country:string|null;email:string|null;phone:string|null;createdAt:string};
-export function NexusProfile({record,kind,onClose}:{record:Contact;kind:"customers"|"suppliers";onClose:()=>void})
+type Contact=
+{id:string;name:string;country:string|null;email:string|null;phone:string|null;createdAt:string};
+export function NexusProfile({record,kind,onClose}:
+{record:Contact;kind:"customers"|"suppliers";onClose:()=>void})
 {
  const {staff}=useWorkspaceIdentity();const commercial=!!staff&&["ADMIN","MANAGEMENT","BD","SOURCING"].includes(staff.role);
  return <div className="nx-profile-backdrop"><WorkspaceDialog className="nx-profile-drawer" aria-label={record.name+" profile"} onClose={onClose}>

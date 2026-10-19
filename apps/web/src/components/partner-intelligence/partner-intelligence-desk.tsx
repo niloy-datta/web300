@@ -6,10 +6,12 @@ import {
   Search, RefreshCw, ChevronRight, X, FileSpreadsheet, ShieldAlert
 } from "lucide-react";
 import "./partner-intelligence.css";
+import { useConfirmDialog } from "@/components/confirm-dialog";
 
 type Tab = "overview" | "directory" | "import" | "reviews";
 
-type SheetPreview = {
+type SheetPreview =
+{
   sheetName: string;
   template: string;
   headers: string[];
@@ -17,25 +19,30 @@ type SheetPreview = {
   totalSampleRows: number;
 };
 
-type PreviewData = {
+type PreviewData =
+{
   fileName: string;
   fileSizeBytes: number;
   totalSheets: number;
   sheets: SheetPreview[];
 };
 
-type OverviewData = {
+type OverviewData =
+{
   totalSourceRows: number;
   countryCoverageCount: number;
   totalPartners: number;
   verifiedPartners: number;
   pendingDuplicateReviews: number;
   activeImportBatches: number;
-  regionBreakdown: { region: string; count: number }[];
-  topCountries: { country: string; count: number }[];
+  regionBreakdown:
+  { region: string; count: number }[];
+  topCountries:
+  { country: string; count: number }[];
 };
 
-type Partner = {
+type Partner =
+{
   id: string;
   reference: string;
   companyName: string;
@@ -51,20 +58,27 @@ type Partner = {
   createdAt: string;
 };
 
-type PartnerDetail = Partner & {
+type PartnerDetail = Partner &
+{
   website: string | null;
   outreachStatus: string;
   internalNotes: string | null;
   businessEntityId?: string | null;
   businessEntityReference?: string | null;
-  contacts: { id: string; fullName: string; positionTitle: string; email: string; phone: string; communicationChannel: string }[];
-  capabilities: { id: string; capabilityType: string; description: string }[];
-  routes: { id: string; origin: string; destination: string; transportMode: string }[];
-  directories: { id: string; directoryName: string }[];
-  sourceEvidence: { id: string; fileName: string; sheetName: string; rowNumber: number; templateType: string; validationStatus: string }[];
+  contacts:
+  { id: string; fullName: string; positionTitle: string; email: string; phone: string; communicationChannel: string }[];
+  capabilities:
+  { id: string; capabilityType: string; description: string }[];
+  routes:
+  { id: string; origin: string; destination: string; transportMode: string }[];
+  directories:
+  { id: string; directoryName: string }[];
+  sourceEvidence:
+  { id: string; fileName: string; sheetName: string; rowNumber: number; templateType: string; validationStatus: string }[];
 };
 
-type DuplicateReview = {
+type DuplicateReview =
+{
   id: string;
   targetPartnerId: string;
   targetCompanyName: string;
@@ -78,7 +92,8 @@ type DuplicateReview = {
   createdAt: string;
 };
 
-type ImportBatch = {
+type ImportBatch =
+{
   id: string;
   fileName: string;
   fileChecksum: string;
@@ -96,6 +111,7 @@ type ImportBatch = {
 
 export function PartnerIntelligenceDesk()
 {
+  const [confirmDialog, askConfirm] = useConfirmDialog();
   const [tab, setTab] = useState<Tab>("overview");
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [partners, setPartners] = useState<Partner[]>([]);
@@ -320,13 +336,13 @@ export function PartnerIntelligenceDesk()
       if (res.ok)
       {
         const data = await res.json();
-        alert(`Successfully linked partner to Corporate Entity Registry!\nReference: ${data.entityReference}`);
+        void askConfirm({ title: "Partner linked to the entity registry", message: `Reference: ${data.entityReference}`, tone: "success", notice: true });
         openPartnerDetail(partnerId);
         loadPartners();
         loadOverview();
       } else
       {
-        alert("Failed to promote partner to entity registry.");
+        void askConfirm({ title: "Could not link partner", message: "Promoting this partner to the entity registry failed. Please try again.", tone: "danger", notice: true });
       }
     } finally
     {
@@ -335,8 +351,8 @@ export function PartnerIntelligenceDesk()
   };
 
   return (
-    <div className="pi-root">
-      
+    <div className="pi-root">{confirmDialog}
+      {            }
       <header className="pi-header">
         <div className="pi-title-group">
           <p className="nx-eyebrow">
@@ -392,7 +408,7 @@ export function PartnerIntelligenceDesk()
         </div>
       </header>
 
-      
+      {                     }
       {tab === "overview" && (
         <>
           <section className="pi-metrics-grid" aria-label="Global Intelligence Metrics">
@@ -402,7 +418,7 @@ export function PartnerIntelligenceDesk()
                 <div className="pi-metric-icon"><FileSpreadsheet size={16} /></div>
               </div>
               <div className="pi-metric-val">{overview ? overview.totalSourceRows.toLocaleString() : "—"}</div>
-              <div className="pi-metric-sub">Across 92 worksheets</div>
+              <div className="pi-metric-sub">From imported partner lists</div>
             </div>
 
             <div className="pi-metric-card">
@@ -466,14 +482,15 @@ export function PartnerIntelligenceDesk()
                       fontSize: "13px",
                       padding: "8px 12px",
                       borderRadius: "6px",
-                      background: "#0c1523",
-                      border: "1px solid #1c2b3e",
+                      background: "var(--nx-subtle, #0c1523)",
+                      color: "var(--nx-ink, #e6edf6)",
+                      border: "1px solid var(--nx-line, #1c2b3e)",
                       cursor: "pointer",
                       transition: "all 0.15s ease"
                     }}
                   >
-                    <span>{r.region}</span>
-                    <strong style={{ color: "#75adff" }}>{r.count.toLocaleString()} partners ➔</strong>
+                    <span>{r.region.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase())}</span>
+                    <strong style={{ color: "var(--nx-ink, #75adff)" }}>{r.count.toLocaleString()} {r.count === 1 ? "partner" : "partners"} →</strong>
                   </div>
                 ))}
               </div>
@@ -502,14 +519,15 @@ export function PartnerIntelligenceDesk()
                       fontSize: "13px",
                       padding: "8px 12px",
                       borderRadius: "6px",
-                      background: "#0c1523",
-                      border: "1px solid #1c2b3e",
+                      background: "var(--nx-subtle, #0c1523)",
+                      color: "var(--nx-ink, #e6edf6)",
+                      border: "1px solid var(--nx-line, #1c2b3e)",
                       cursor: "pointer",
                       transition: "all 0.15s ease"
                     }}
                   >
                     <span>{c.country}</span>
-                    <strong style={{ color: "#41c9a5" }}>{c.count.toLocaleString()} partners ➔</strong>
+                    <strong style={{ color: "var(--nx-ink, #41c9a5)" }}>{c.count.toLocaleString()} {c.count === 1 ? "partner" : "partners"} →</strong>
                   </div>
                 ))}
               </div>
@@ -518,7 +536,7 @@ export function PartnerIntelligenceDesk()
         </>
       )}
 
-      
+      {                      }
       {tab === "directory" && (
         <section className="pi-panel">
           <div className="pi-panel-head">
@@ -670,7 +688,7 @@ export function PartnerIntelligenceDesk()
         </section>
       )}
 
-      
+      {                                }
       {tab === "import" && (
         <section className="pi-panel">
           <div className="pi-panel-head">
@@ -751,7 +769,7 @@ export function PartnerIntelligenceDesk()
             </div>
           )}
 
-          
+          {                                                        }
           <div style={{ margin: "24px 20px 20px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
               <h3 style={{ fontSize: "14px", margin: 0, color: "#75adff" }}>Historical Import Batches & Provenance Audit Trail</h3>
@@ -807,7 +825,7 @@ export function PartnerIntelligenceDesk()
         </section>
       )}
 
-      
+      {                             }
       {tab === "reviews" && (
         <section className="pi-panel">
           <div className="pi-panel-head">
@@ -878,7 +896,7 @@ export function PartnerIntelligenceDesk()
         </section>
       )}
 
-      
+      {                          }
       {selectedPartner && (
         <div className="pi-modal-backdrop" onClick={() => setSelectedPartner(null)}>
           <div className="pi-modal" onClick={e => e.stopPropagation()}>
@@ -901,7 +919,7 @@ export function PartnerIntelligenceDesk()
             </div>
 
             <div className="pi-modal-body">
-              
+              {                                               }
               <div style={{ background: "#0a1320", border: "1px solid #1e3a5f", borderRadius: "8px", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
                 <div>
                   <span style={{ fontSize: "11px", color: "#8ea4c1", textTransform: "uppercase", letterSpacing: "0.5px" }}>Corporate Registry Status</span>
@@ -930,7 +948,7 @@ export function PartnerIntelligenceDesk()
                 )}
               </div>
 
-              
+              {              }
               <div>
                 <h3 style={{ fontSize: "13px", fontWeight: 700, margin: "0 0 10px", color: "#75adff" }}>
                   Named Commercial Contacts ({selectedPartner.contacts.length})
@@ -947,7 +965,7 @@ export function PartnerIntelligenceDesk()
                 </div>
               </div>
 
-              
+              {                  }
               <div>
                 <h3 style={{ fontSize: "13px", fontWeight: 700, margin: "0 0 10px", color: "#75adff" }}>
                   Verified Freight Lanes ({selectedPartner.routes.length})
@@ -961,7 +979,7 @@ export function PartnerIntelligenceDesk()
                 </div>
               </div>
 
-              
+              {                       }
               <div>
                 <h3 style={{ fontSize: "13px", fontWeight: 700, margin: "0 0 10px", color: "#75adff" }}>
                   Source Staging Evidence ({selectedPartner.sourceEvidence.length} records)

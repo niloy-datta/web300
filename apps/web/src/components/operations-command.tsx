@@ -5,7 +5,10 @@ import {usePathname,useRouter} from "next/navigation";
 import {navigationMatches,visibleNavigation,type NavModule} from "@/lib/operations-navigation";
 import {useWorkspaceIdentity} from "./workspace-identity";
 
-
+/**
+ * Global Ctrl/Cmd+K module finder. No saved search history or third-party data.
+ * Navigation visibility is presentation-only; API access is enforced separately.
+ */
 export function OperationsCommand()
 {
   const path=usePathname();

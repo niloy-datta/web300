@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useWorkspaceIdentity } from "./workspace-identity";
 import { OperationsCommand } from "./operations-command";
-import { visibleNavigation, type NavGroup, type NavModule, type NavigationIcon } from "@/lib/operations-navigation";
+import { visibleNavigation } from "@/lib/operations-navigation";
 
 const icons = {
   grid: LayoutDashboard,
@@ -23,7 +23,8 @@ const icons = {
   lock: Lock
 };
 
-export function NexusShell({ children, initialTheme }: { children: ReactNode; initialTheme: "light" | "dark" })
+export function NexusShell({ children, initialTheme }:
+{ children: ReactNode; initialTheme: "light" | "dark" })
 {
   const { staff, commissionAccess } = useWorkspaceIdentity();
   const path = usePathname();
@@ -61,60 +62,9 @@ export function NexusShell({ children, initialTheme }: { children: ReactNode; in
   if (enrolled) return <>{children}</>;
 
   const available = visibleNavigation(staff?.role, commissionAccess);
-  const entries = available.flatMap(group => group.items);
 
-  const makeNav = (
-    label: string,
-    href: string,
-    icon: NavigationIcon,
-    symbol = "◈",
-    planned = false
-  ): NavModule => ({
-    label,
-    href,
-    icon,
-    symbol,
-    description: label,
-    planned
-  });
 
-  const nav: readonly NavGroup[] = path === "/workspace/command-center" ? [
-    {
-      label: "WORKSPACE",
-      items: [
-        makeNav("Overview", "/workspace/command-center", "grid"),
-        makeNav("My Day", "/workspace", "check", "▦"),
-        makeNav("Customers & CRM", "/workspace?view=customers", "users", "♙")
-      ].filter(item => entries.some(e => e.href === item.href))
-    },
-    {
-      label: "OPERATIONS",
-      items: [
-        makeNav("Suppliers", "/workspace?view=suppliers", "building", "◇"),
-        makeNav("Partner Intelligence", "/workspace/partners", "building", "❖"),
-        makeNav("Trading & RFQs", "/workspace/rfqs", "layers", "▤"),
-        makeNav("Procurement", "/workspace/enterprise/purchase-orders", "package", "◫"),
-        makeNav("Truck Catalog", "/workspace/products", "package", "◫"),
-        makeNav("Logistics", "/workspace/shipments/line", "ship", "⛟"),
-        makeNav("Finance", "/workspace/enterprise/invoices", "chart", "◰")
-      ].filter(item => entries.some(e => e.href === item.href))
-    },
-    {
-      label: "INTELLIGENCE",
-      items: [
-        makeNav("Documents", "/workspace/enterprise/quotes", "layers", "▤"),
-        makeNav("Mail Center", "#", "check", "✉", true),
-        makeNav("AI Command", "#", "grid", "⚡", true)
-      ]
-    },
-    {
-      label: "ADMINISTRATION",
-      items: [
-        makeNav("Staff & Access", "/workspace/enterprise/staff", "users", "♧"),
-        makeNav("Reports", "/workspace/enterprise/audit", "lock", "⊞")
-      ].filter(item => entries.some(e => e.href === item.href))
-    }
-  ].filter(group => group.items.length) : available;
+  const nav = available;
 
   const current = path + (path === "/workspace" && query.get("view") ? "?view=" + query.get("view") : "");
   const active = nav.flatMap(group => group.items).find(item => item.href === current);
@@ -138,6 +88,11 @@ export function NexusShell({ children, initialTheme }: { children: ReactNode; in
   function theme()
   {
     const next = !dark;
+
+
+    const root = document.documentElement;
+    root.classList.add("nx-theme-switching");
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("nx-theme-switching")));
     setDark(next);
     document.cookie =
       "shl_nexus_theme=" +
@@ -313,18 +268,18 @@ export function NexusShell({ children, initialTheme }: { children: ReactNode; in
             </button>
 
             <details className="nx-profile">
-              <summary>
+              <summary aria-label="Account menu">
                 <span>{staff?.username.slice(0, 1).toUpperCase() || "S"}</span>
                 <div>
                   <strong>{staff?.username || "Loading account"}</strong>
-                  <small>{staff?.role || "Checking access"}</small>
+                  <small>{staff?.designation || staff?.role || "Checking access"}</small>
                 </div>
                 <ChevronDown size={12} />
               </summary>
               <div className="nx-profile-menu">
                 <p className="nx-profile-identity">
                   {staff?.username}
-                  <small>{staff?.role}</small>
+                  <small>{staff?.designation || staff?.role}</small>
                 </p>
                 <Link href="/workspace/account">
                   <Settings size={15} /> My security
