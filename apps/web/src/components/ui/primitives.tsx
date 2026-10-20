@@ -1,7 +1,11 @@
 import type {ReactNode} from "react";
 
-
-export function StatCard({label,value,detail,icon,loading=false}:{
+/**
+ * Small dependency-free UI primitives. Reuse everywhere in the operations
+ * workspace instead of recreating metric/empty/error styles per module.
+ */
+export function StatCard({label,value,detail,icon,loading=false}:
+{
   label:string;value:number|null;detail:string;icon?:ReactNode;loading?:boolean
 })
 {
@@ -13,7 +17,8 @@ export function StatCard({label,value,detail,icon,loading=false}:{
   </article>;
 }
 
-export function EmptyState({title,description,action,icon}:{
+export function EmptyState({title,description,action,icon}:
+{
   title:string;description:string;action?:ReactNode;icon?:ReactNode
 })
 {
@@ -23,7 +28,8 @@ export function EmptyState({title,description,action,icon}:{
   </div>;
 }
 
-export function FeedbackNotice({message,kind="error",action}:{
+export function FeedbackNotice({message,kind="error",action}:
+{
   message:string;kind?:"error"|"success"|"info";action?:ReactNode
 })
 {

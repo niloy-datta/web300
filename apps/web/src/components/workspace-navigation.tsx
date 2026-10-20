@@ -6,7 +6,8 @@ import { visibleNavigation } from "@/lib/operations-navigation";
 import { useId, useState } from "react";
 import { useWorkspaceIdentity } from "./workspace-identity";
 
-export function WorkspaceNavigation({ role, commissionAccess, variant = "enterprise" }: {
+export function WorkspaceNavigation({ role, commissionAccess, variant = "enterprise" }:
+{
   role?: string | null; commissionAccess?: boolean; variant?: "workspace" | "enterprise" | "desk" | "cockpit";
 })
 {

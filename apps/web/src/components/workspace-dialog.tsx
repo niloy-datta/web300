@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
 
-type Props = ComponentPropsWithoutRef<"section"> & { onClose: () => void; busy?: boolean; initialFocus?: "field" | "dialog" };
+type Props = ComponentPropsWithoutRef<"section"> &
+{ onClose: () => void; busy?: boolean; initialFocus?: "field" | "dialog" };
 
 export function WorkspaceDialog({ children, onClose, busy = false, initialFocus = "field", ...props }: Props)
 {

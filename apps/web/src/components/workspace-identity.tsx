@@ -4,16 +4,21 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { usePathname, useRouter } from "next/navigation";
 import { SESSION_EXPIRED_EVENT } from "@/lib/session-client";
 
-type Staff = { username: string; role: string };
-const Identity = createContext<{ staff: Staff | null; commissionAccess: boolean }>({
+
+type Staff =
+{ username: string; role: string; designation?: string };
+const Identity = createContext<
+{ staff: Staff | null; commissionAccess: boolean }>({
   staff: null, commissionAccess: false,
 });
 
-export function WorkspaceIdentity({ children }: { children: ReactNode })
+export function WorkspaceIdentity({ children }:
+{ children: ReactNode })
 {
   const pathname = usePathname();
   const router = useRouter();
-  const [identity, setIdentity] = useState<{ staff: Staff | null; commissionAccess: boolean }>({
+  const [identity, setIdentity] = useState<
+  { staff: Staff | null; commissionAccess: boolean }>({
     staff: null, commissionAccess: false,
   });
   const [error, setError] = useState("");
@@ -50,7 +55,8 @@ export function WorkspaceIdentity({ children }: { children: ReactNode })
         const access = await fetch("/api/costs/commissions/access", {
           cache: "no-store", signal: controller.signal,
         });
-        const data = access.ok ? await access.json() as { allowed?: boolean } : null;
+        const data = access.ok ? await access.json() as
+        { allowed?: boolean } : null;
         if (!controller.signal.aborted)
         {
           setIdentity({ staff, commissionAccess: data?.allowed === true });
