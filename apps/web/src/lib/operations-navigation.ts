@@ -1,9 +1,16 @@
-
-export type StaffRole = "ADMIN" | "MANAGEMENT" | "BD" | "SOURCING" | "LOGISTICS" | "FINANCE";
+/**
+ * Single source of truth for the Operations OS information architecture.
+ *
+ * Menu filtering is presentation only. API authorization remains authoritative.
+ * Add a module here once; the home sidebar, enterprise sidebar and command
+ * palette all use these same records. No hard-coded financial access override.
+ */
+export type StaffRole = "ADMIN" | "CEO" | "MD" | "IT" | "MANAGEMENT" | "BD" | "SOURCING" | "LOGISTICS" | "FINANCE";
 export type NavigationIcon =
   "grid" | "users" | "building" | "layers" | "package" |
   "ship" | "chart" | "check" | "lock";
-export type NavModule = {
+export type NavModule =
+{
   label: string;
   href: string;
   icon: NavigationIcon;
@@ -13,7 +20,8 @@ export type NavModule = {
   roles?: readonly StaffRole[];
   planned?: boolean;
 };
-export type NavGroup = { label: string; items: readonly NavModule[] };
+export type NavGroup =
+{ label: string; items: readonly NavModule[] };
 
 const exec: StaffRole[] = ["ADMIN","MANAGEMENT"];
 const sales: StaffRole[] = ["ADMIN","MANAGEMENT","BD"];
@@ -34,6 +42,7 @@ export const OPERATIONS_NAVIGATION: readonly NavGroup[] = [
       description:"Management exceptions and live KPIs",roles:exec,keywords:"ceo reports management"},
     {label:"Due dates & alerts",href:"/workspace/alerts",icon:"check",symbol:"◉",
       description:"Overdue work and reminders",keywords:"inbox notifications tasks"}
+
   ]},
   {label:"Growth & sourcing",items:[
     {label:"Lead pipeline",href:"/workspace/growth/leads",icon:"users",symbol:"✧",
@@ -64,7 +73,10 @@ export const OPERATIONS_NAVIGATION: readonly NavGroup[] = [
     {label:"Earlier shipments",href:"/workspace/enterprise/shipments",icon:"ship",symbol:"⇢",
       description:"Earlier shipment records and consignee assignments",roles:shipping},
     {label:"Consignees",href:"/workspace/consignees",icon:"users",symbol:"◎",
-      description:"Shipping recipient directory",roles:shipping}
+      description:"Shipping recipient directory",roles:shipping},
+    {label:"Document vault",href:"/workspace/enterprise/documents",icon:"layers",symbol:"🗂",
+      description:"Secure enterprise files, folder repository, signed tokens and audit logs",
+      keywords:"documents files attachments vault upload download"}
   ]},
   {label:"Finance & control",items:[
     {label:"Finance & invoices",href:"/workspace/enterprise/invoices",icon:"chart",symbol:"▥",
@@ -85,6 +97,12 @@ export const OPERATIONS_NAVIGATION: readonly NavGroup[] = [
       description:"Read-only duplicate-record review",roles:exec},
     {label:"Staff & access",href:"/workspace/enterprise/staff",icon:"users",symbol:"♧",
       description:"Administer named staff accounts",roles:["ADMIN"],keywords:"roles security"},
+    {label:"Access governance",href:"/workspace/enterprise/access-control",icon:"lock",symbol:"⊞",
+      description:"IT Root permission catalog, user overrides and access audit",roles:exec,keywords:"permissions security access control audit governance it root"},
+    {label:"Device Command Center",href:"/workspace/it/devices",icon:"lock",symbol:"⛨",
+      description:"IT approval of trusted devices, device policy and session control",roles:["ADMIN"],keywords:"sentinel device approval laptop mobile revoke sessions it security"},
+    {label:"Mail monitoring",href:"/workspace/mail-intelligence",icon:"lock",symbol:"✉",
+      description:"IT team monitoring of every company mailbox",roles:["ADMIN"],keywords:"email tencent it team monitoring"},
     {label:"Audit trail",href:"/workspace/enterprise/audit",icon:"lock",symbol:"⊞",
       description:"Review operational change evidence",roles:exec},
     {label:"My security",href:"/workspace/account",icon:"lock",symbol:"◌",

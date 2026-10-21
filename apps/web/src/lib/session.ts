@@ -23,9 +23,9 @@ export function sameOrigin(request: Request): boolean
   {
     const header = request.headers.get("origin");
     if (!header) return false;
-    
-    
-    
+
+
+    // spoofed Host or X-Forwarded-Host header as a CSRF authority.
     const expected = new URL(process.env.SHL_PUBLIC_ORIGIN || request.url);
     if (expected.protocol !== "https:" &&
         !(expected.protocol === "http:" &&
@@ -34,5 +34,27 @@ export function sameOrigin(request: Request): boolean
   } catch
   {
     return false;
+  }
+}
+
+/**
+ * Whether the session cookie must carry the Secure attribute.
+ * - HTTPS public origin: always.
+ * - Loopback HTTP (localhost/127.0.0.1/[::1]): yes; browsers treat loopback as a secure context.
+ * - Explicit plain-HTTP non-loopback origin (e.g. LAN development): no, or login would silently fail.
+ * - No configured origin: Secure in production. Never infer from request.url, which is plain HTTP
+ *   behind a TLS-terminating proxy and would drop the attribute in exactly the deployment that needs it.
+ */
+export function sessionCookieSecure(): boolean
+{
+  const configured = process.env.SHL_PUBLIC_ORIGIN;
+  if (!configured) return process.env.NODE_ENV === "production";
+  try
+  {
+    const origin = new URL(configured);
+    return origin.protocol === "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
+  } catch
+  {
+    return true;
   }
 }
