@@ -1,4 +1,4 @@
-
+/** RFC4180-style CSV parser; no formulas evaluated and no network/storage access. */
 export function parseContactCsv(source:string):string[][]
 {
  if(source.length>1_048_576)throw new Error("CSV must be at most 1 MB.");
