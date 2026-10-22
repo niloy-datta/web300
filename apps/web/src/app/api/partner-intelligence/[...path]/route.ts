@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { nullBody } from "@/lib/relay";
 import { sameOrigin, sessionAuthorization } from "@/lib/session";
 
-type Context = { params: Promise<{ path: string[] }> };
+type Context =
+{ params: Promise<
+{ path: string[] }> };
 const uuid = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
 
 const routes = {
@@ -76,10 +79,8 @@ async function relay(request: Request, context: Context)
       signal: AbortSignal.timeout(30_000)
     });
 
-    if (upstream.status === 204)
-    {
-      return new NextResponse(null, { status: 204, headers: { "cache-control": "no-store" } });
-    }
+    const empty = nullBody(upstream);
+    if (empty) return empty;
 
     return new NextResponse(await upstream.text(), {
       status: upstream.status,
@@ -93,4 +94,3 @@ async function relay(request: Request, context: Context)
 
 export const GET = relay;
 export const POST = relay;
-

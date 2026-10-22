@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { nullBody } from "@/lib/relay";
 import { sameOrigin, sessionAuthorization } from "@/lib/session";
 
 export async function GET(request: Request)
@@ -15,7 +16,7 @@ export async function GET(request: Request)
     const upstream = await fetch(`${process.env.API_INTERNAL_URL}/api/products?${query}`, {
       headers: { authorization }, cache: "no-store", signal: AbortSignal.timeout(15_000)
     });
-    return new NextResponse(await upstream.text(), { status: upstream.status,
+    return nullBody(upstream) ?? new NextResponse(await upstream.text(), { status: upstream.status,
       headers: { "content-type": "application/json", "cache-control": "no-store" } });
   } catch
   { return NextResponse.json({ error: "Service unavailable" }, { status: 503 }); }
@@ -32,7 +33,7 @@ export async function POST(request: Request)
     const upstream = await fetch(`${process.env.API_INTERNAL_URL}/api/products`, { method: "POST",
       headers: { authorization, "content-type": "application/json" }, body, cache: "no-store",
       signal: AbortSignal.timeout(15_000) });
-    return new NextResponse(await upstream.text(), { status: upstream.status,
+    return nullBody(upstream) ?? new NextResponse(await upstream.text(), { status: upstream.status,
       headers: { "content-type": "application/json", "cache-control": "no-store" } });
   } catch
   { return NextResponse.json({ error: "Service unavailable" }, { status: 503 }); }
