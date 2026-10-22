@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { sameOrigin, sessionAuthorization } from "@/lib/session";
 
-type Context = { params: Promise<{ id: string }> };
+type Context =
+{ params: Promise<
+{ id: string }> };
 export async function DELETE(request: Request, context: Context)
 {
   if (!sameOrigin(request))

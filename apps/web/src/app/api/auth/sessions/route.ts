@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { nullBody } from "@/lib/relay";
 import { sessionAuthorization } from "@/lib/session";
 
 export async function GET()
@@ -10,7 +11,7 @@ export async function GET()
     const upstream = await fetch(`${process.env.API_INTERNAL_URL}/api/auth/sessions`, {
       headers: { authorization }, cache: "no-store", signal: AbortSignal.timeout(10_000)
     });
-    return new NextResponse(await upstream.text(), {
+    return nullBody(upstream) ?? new NextResponse(await upstream.text(), {
       status: upstream.status,
       headers: { "content-type": "application/json", "cache-control": "no-store" }
     });

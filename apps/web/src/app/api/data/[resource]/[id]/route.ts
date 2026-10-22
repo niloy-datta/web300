@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { nullBody } from "@/lib/relay";
 import { sameOrigin, sessionAuthorization } from "@/lib/session";
 
-type Context = { params: Promise<{ resource: string; id: string }> };
+type Context =
+{ params: Promise<
+{ resource: string; id: string }> };
 const validResources = new Set(["customers", "suppliers"]);
 const uuidPattern = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
@@ -29,7 +32,7 @@ export async function PUT(request: Request, context: Context)
       body: payload,
       cache: "no-store", signal: AbortSignal.timeout(15_000)
     });
-    return new NextResponse(await upstream.text(), {
+    return nullBody(upstream) ?? new NextResponse(await upstream.text(), {
       status: upstream.status,
       headers: { "content-type": "application/json", "cache-control": "no-store" }
     });
@@ -49,7 +52,7 @@ export async function GET(_request: Request, context: Context)
   {
     const response=await fetch(process.env.API_INTERNAL_URL+"/api/suppliers/"+id,{
       headers:{authorization},cache:"no-store",signal:AbortSignal.timeout(15000)});
-    return new NextResponse(await response.text(),{status:response.status,headers:{"content-type":"application/json","cache-control":"no-store"}});
+    return nullBody(response) ?? new NextResponse(await response.text(),{status:response.status,headers:{"content-type":"application/json","cache-control":"no-store"}});
   }catch
   {return NextResponse.json({error:"Service unavailable"},{status:503});}
 }

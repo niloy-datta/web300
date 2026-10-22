@@ -1,6 +1,9 @@
 import {NextResponse} from "next/server";
+import { nullBody } from "@/lib/relay";
 import {sameOrigin,sessionAuthorization} from "@/lib/session";
-type Context={params:Promise<{path:string[]}>};
+type Context=
+{params:Promise<
+{path:string[]}>};
 const uuid="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
 const exact=(v:string)=>new RegExp("^"+v+"$");
 const allow:Record<string,RegExp[]>={
@@ -34,7 +37,7 @@ async function relay(request:Request,ctx:Context)
       (query.size?"?"+query:""),{method,
         headers:{authorization:auth,"content-type":"application/json"},
         body,cache:"no-store",signal:AbortSignal.timeout(15000)});
-    return new NextResponse(await up.text(),{status:up.status,
+    return nullBody(up) ?? new NextResponse(await up.text(),{status:up.status,
       headers:{"content-type":"application/json","cache-control":"no-store"}});
   }catch
   {return NextResponse.json({error:"Service unavailable"},{status:503});}

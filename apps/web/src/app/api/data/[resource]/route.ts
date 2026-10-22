@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { nullBody } from "@/lib/relay";
 import { sameOrigin, sessionAuthorization } from "@/lib/session";
 
-type Context = { params: Promise<{ resource: string }> };
+type Context =
+{ params: Promise<
+{ resource: string }> };
 const resources = new Set(["customers", "suppliers", "dashboard", "me"]);
 async function relay(request: Request, context: Context)
 {
@@ -29,7 +32,7 @@ async function relay(request: Request, context: Context)
       method: request.method, headers: { authorization, "content-type": "application/json" },
       body, cache: "no-store", signal: AbortSignal.timeout(15_000)
     });
-    return new NextResponse(await upstream.text(), {
+    return nullBody(upstream) ?? new NextResponse(await upstream.text(), {
       status: upstream.status, headers: { "content-type": "application/json", "cache-control": "no-store" }
     });
   } catch
@@ -37,4 +40,3 @@ async function relay(request: Request, context: Context)
 }
 export const GET = relay;
 export const POST = relay;
-
