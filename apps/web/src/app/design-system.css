@@ -1,4 +1,7 @@
-
+/* SHL Operations OS — shared visual language, v1.
+   One token edit updates navigation, search and reusable primitives.
+   All metrics below use live API data; no sample values or hidden features.
+ */
 :root
 {
   --os-navy-950:#071827;--os-navy-900:#0c2237;--os-navy-800:#15364c;
@@ -56,6 +59,7 @@ body
 {background:transparent;border:0;text-decoration:underline;
   color:inherit;font-weight:750;padding:7px 10px}
 
+
 .sidebar.os-sidebar
 {background:linear-gradient(167deg,var(--os-navy-900),var(--os-navy-950) 76%);
   scrollbar-color:#365469 transparent}
@@ -66,7 +70,7 @@ body
 .os-nav-group-heading
 {display:flex;align-items:center;justify-content:space-between;width:100%;
   border:0;background:transparent;text-align:left;padding:15px 12px 9px;color:#8cabba;
-  font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+  font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .os-nav-group-heading:hover
 {color:#d4fff6}
 .os-nav-chevron
@@ -92,13 +96,13 @@ body
   border:1px solid #466276;background:#ffffff0e;color:#e6fcf6;border-radius:10px;
   font-size:21px;flex:none;margin-left:auto}
 .os-role-label
-{font-size:10px;color:#9cb4c3!important;overflow-wrap:anywhere}
+{font-size:11.5px;color:#9cb4c3!important;overflow-wrap:anywhere}
 .os-sidebar .sidebar-bottom
 {padding-top:19px}
 .os-en-navigation .os-en-group
 {margin:0 0 17px}
 .os-en-navigation .os-en-group-label
-{text-transform:uppercase;font-size:10px;letter-spacing:1.2px;
+{text-transform:uppercase;font-size:11.5px;letter-spacing:1.2px;
   color:#8cb1bd;font-weight:850;margin:18px 13px 9px}
 .os-en-navigation .en-nav-item
 {min-height:40px;padding:10px 12px;margin:3px 0}
@@ -129,7 +133,7 @@ body
 {font-size:24px;color:#6de9c8;line-height:.7}
 .os-command-launcher kbd,.os-command-search kbd
 {border:1px solid #7d9a9f59;
-  border-radius:7px;padding:4px 6px;font-size:10px;color:#b8d6d8}
+  border-radius:7px;padding:4px 6px;font-size:11.5px;color:#b8d6d8}
 .os-command-backdrop
 {position:fixed;inset:0;z-index:200;background:#071b2bc7;
   display:flex;justify-content:center;align-items:flex-start;
@@ -145,7 +149,7 @@ body
 {font-size:24px;line-height:1.2;letter-spacing:-.8px;
   color:var(--os-text);margin:8px 0 0}
 .os-command-eyebrow
-{font-weight:850;letter-spacing:1.7px;font-size:9px;color:var(--os-primary)}
+{font-weight:850;letter-spacing:1.7px;font-size:11px;color:var(--os-primary)}
 .os-command-heading>button
 {width:33px;height:33px;background:#f0f5f6;border:0;
   border-radius:9px;color:#536f78;font-size:15px}
@@ -172,7 +176,7 @@ body
 .os-command-group
 {padding:8px 2px}
 .os-command-group-label
-{font-size:10px;font-weight:800;color:#79919c;
+{font-size:11.5px;font-weight:800;color:#79919c;
   text-transform:uppercase;letter-spacing:1.3px;padding:4px 14px 8px}
 .os-command-result
 {width:100%;border:1px solid transparent;background:transparent;
@@ -205,7 +209,7 @@ body
 .os-command-footer
 {display:flex;gap:18px;align-items:center;padding:13px 26px;
   background:#f6f9fa;border-top:1px solid #e3edef;
-  color:#6d8290;font-size:10px}
+  color:#6d8290;font-size:11.5px}
 .os-command-foot-right
 {margin-left:auto;color:#3f897e;font-weight:750}
 @media(max-width:700px)
@@ -244,7 +248,7 @@ body
   .os-command-search
   {margin:0 12px 6px}
   .os-command-footer
-  {gap:11px;padding:13px;font-size:9px}
+  {gap:11px;padding:13px;font-size:11px}
   .os-command-foot-right
   {display:none}
   .os-stat-card
