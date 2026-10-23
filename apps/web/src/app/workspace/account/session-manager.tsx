@@ -1,40 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { useApi } from "@/lib/api-client";
 import { useRouter } from "next/navigation";
 
-type Session = { id: string; created_at: string; expires_at: string; current: boolean };
+type Session =
+{ id: string; created_at: string; expires_at: string; current: boolean };
 
 export function SessionManager()
 {
   const router = useRouter();
-  const [sessions,setSessions] = useState<Session[]>([]);
-  const [loading,setLoading] = useState(true);
+  const list = useApi<Session[]>("/api/auth/sessions", { fallback:"Could not load active sessions." });
+  const { loading, reload:load } = list;
+  const [revoked,setRevoked] = useState<string[]>([]);
+  const sessions = (list.data ?? []).filter(item=>!revoked.includes(item.id));
   const [busy,setBusy] = useState<string|null>(null);
-  const [error,setError] = useState("");
-  const load = useCallback(async () =>
-  {
-    try
-    {
-      const response = await fetch("/api/auth/sessions", { cache:"no-store" });
-      if (response.status === 401)
-      { router.replace("/login"); return; }
-      if (!response.ok) throw new Error("Could not load active sessions.");
-      setSessions(await response.json() as Session[]);
-      setError("");
-    } catch
-    {
-      setError("Could not load active sessions.");
-    } finally
-    { setLoading(false); }
-  },[router]);
-  useEffect(() =>
-  {
-    const frame=requestAnimationFrame(() =>
-    { void load(); });
-    return () => cancelAnimationFrame(frame);
-  },[load]);
-
+  const [actionError,setError] = useState("");
+  const error = actionError || list.error;
   async function revoke(session:Session)
   {
     setBusy(session.id);setError("");
@@ -48,7 +30,7 @@ export function SessionManager()
         router.replace("/login");router.refresh();
       } else
       {
-        setSessions(existing=>existing.filter(item=>item.id!==session.id));
+        setRevoked(existing=>[...existing,session.id]);
       }
     } catch
     { setError("Could not revoke session. Please retry."); }

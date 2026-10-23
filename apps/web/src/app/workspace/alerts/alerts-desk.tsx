@@ -1,41 +1,22 @@
 "use client";
 import Link from "next/link";
-import {useCallback,useEffect,useState} from "react";
-import {useRouter} from "next/navigation";
+import {useState} from "react";
+import {useApi} from "@/lib/api-client";
 import {WorkspaceNavigation} from "@/components/workspace-navigation";
 import {useWorkspaceIdentity} from "@/components/workspace-identity";
 import {EmptyState,FeedbackNotice} from "@/components/ui/primitives";
 
-type Alert={source:string;reference:string;title:string;dueDate:string;urgency:string;url:string};
-type Feed={items:Alert[];overdue:number;dueToday:number;upcoming:number;timezone:string};
+type Alert=
+{source:string;reference:string;title:string;dueDate:string;urgency:string;url:string};
+type Feed=
+{items:Alert[];overdue:number;dueToday:number;upcoming:number;timezone:string};
 export function AlertsDesk()
 {
-  const router=useRouter();
   const {staff,commissionAccess}=useWorkspaceIdentity();
-  const [feed,setFeed]=useState<Feed|null>(null);
-  const [error,setError]=useState("");
-  const [loading,setLoading]=useState(true);
   const [filter,setFilter]=useState("ALL");
-  const load=useCallback(async()=>
-  {
-    setLoading(true);
-    try
-    {
-      const response=await fetch("/api/alerts",{cache:"no-store"});
-      if(response.status===401)
-      {router.replace("/login");return;}
-      if(response.status===403)throw new Error("Your account cannot access these alerts.");
-      if(!response.ok)throw new Error("Unable to load operational alerts.");
-      setFeed(await response.json() as Feed);setError("");
-    }catch(e)
-    {setFeed(null);setError(e instanceof Error?e.message:"Unable to load alerts.");}
-    finally
-    {setLoading(false);}
-  },[router]);
-  useEffect(()=>
-  {const frame=requestAnimationFrame(()=>
-  {void load();});
-    return()=>cancelAnimationFrame(frame);},[load]);
+  const {data:feed,error,loading,reload:load}=useApi<Feed>("/api/alerts",{
+    403:"Your account cannot access these alerts.",fallback:"Unable to load operational alerts."
+  });
   const filtered=(feed?.items??[]).filter(x=>filter==="ALL"||x.urgency===filter);
   return <div className="en-app">
     <aside className="en-sidebar">

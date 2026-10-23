@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
-type Status = { enabled: boolean; enrollmentPending: boolean; recoveryCodesRemaining: number; required: boolean };
-type Enrollment = { secret: string; otpAuthUrl: string };
+type Status =
+{ enabled: boolean; enrollmentPending: boolean; recoveryCodesRemaining: number; required: boolean };
+type Enrollment =
+{ secret: string; otpAuthUrl: string };
 
 async function send(path: string, data: Record<string,string>): Promise<Response>
 {
@@ -60,7 +62,8 @@ export function MfaSettings()
       const form=new FormData(event.currentTarget);
       const response=await send("confirm",{code:String(form.get("code")??"")});
       if(!response.ok)throw new Error("Invalid code or expired setup. Start again if necessary.");
-      const data=await response.json() as {recoveryCodes:string[]};
+      const data=await response.json() as
+      {recoveryCodes:string[]};
       setPending(null);
       setRecoveryCodes(data.recoveryCodes);
       setStatus(s=>s?{...s,enabled:true}:s);

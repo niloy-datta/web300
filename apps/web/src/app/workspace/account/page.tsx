@@ -4,6 +4,8 @@ import { sessionAuthorization } from "@/lib/session";
 import { PasswordForm } from "./password-form";
 import { SessionManager } from "./session-manager";
 import { MfaSettings } from "./mfa-settings";
+import { PasskeySettings } from "./passkey-settings";
+import { DeviceManager } from "./device-manager";
 import "../enterprise/enterprise.css";
 
 export default async function AccountSettings()
@@ -18,6 +20,8 @@ export default async function AccountSettings()
         <p>Rotate your password without administrator assistance.</p></div></div>
       <div className="en-panel"><PasswordForm /></div>
       <MfaSettings />
+      <PasskeySettings />
+      <DeviceManager />
       <SessionManager />
       <p className="en-disclaimer">Changing your password revokes all sessions. You can also revoke individual sessions above. Authenticator MFA is available. Organization policy may require it for all users.</p>
     </main>
