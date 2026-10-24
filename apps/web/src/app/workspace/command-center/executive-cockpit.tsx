@@ -5,10 +5,14 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 import Link from "next/link";
 import { DailyDesk } from "./daily-desk";
 import { useCallback, useEffect, useState } from "react";
-type InvoiceAging={currency:string;invoice_type:string;invoice_count:number;outstanding:number|string};
-type Shipment={reference:string;origin:string;destination:string;eta:string|null;status:string};
-type Task={id:string;title:string;priority:string;due_date:string|null;status:string;assignee:string};
-type Summary={
+type InvoiceAging=
+{currency:string;invoice_type:string;invoice_count:number;outstanding:number|string};
+type Shipment=
+{reference:string;origin:string;destination:string;eta:string|null;status:string};
+type Task=
+{id:string;title:string;priority:string;due_date:string|null;status:string;assignee:string};
+type Summary=
+{
   asOfUtc:string;customers:number;suppliers:number;leadsActive:number;leadsWon:number;
   rfqsOpen:number;salesOpen:number;projectsActive:number;projectsOverdue:number;
   shipmentsTransit:number;shipmentsLate:number;tasksOverdue:number;invoicesOverdue:number;

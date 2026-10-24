@@ -11,7 +11,7 @@
 .ax-card strong
 {font-size:39px;display:block;letter-spacing:-1.5px;margin:9px 0;font-variant-numeric:tabular-nums}
 .ax-card small
-{font-size:10px;color:#52667a}
+{font-size:11.5px;color:#52667a}
 .ax-items
 {border-top:1px solid #e6edf3}.ax-item
 {display:flex;align-items:center;gap:18px;border-bottom:1px solid #edf2f5;padding:20px 26px;color:#18364a;text-decoration:none;transition:background .2s}
@@ -25,12 +25,12 @@
 {min-width:0;flex:1}.ax-item strong
 {font-size:13px;display:block;overflow-wrap:anywhere}
 .ax-item p
-{font-size:10px;color:#52667a;margin:7px 0 0}.ax-item-date
+{font-size:11.5px;color:#52667a;margin:7px 0 0}.ax-item-date
 {text-align:right}
 .ax-item-date span
 {font-size:12px;font-variant-numeric:tabular-nums;display:block}
 .ax-item-date small
-{font-size:9px;color:#52667a;letter-spacing:1.2px;margin-top:4px;display:block}
+{font-size:11px;color:#52667a;letter-spacing:1.2px;margin-top:4px;display:block}
 .ax-item>span:last-child
 {font-size:17px;color:#30a991}
 @media(max-width:740px)

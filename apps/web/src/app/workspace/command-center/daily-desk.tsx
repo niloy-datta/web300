@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-type Shipment = {
+type Shipment =
+{
   reference: string;
   origin: string;
   destination: string;
   eta: string | null;
   status: string;
 };
-type Task = {
+type Task =
+{
   id: string;
   title: string;
   priority: string;
@@ -18,7 +20,8 @@ type Task = {
   status: string;
   assignee: string;
 };
-export type DailyDeskSnapshot = {
+export type DailyDeskSnapshot =
+{
   projectsOverdue: number;
   shipmentsLate: number;
   tasksOverdue: number;
@@ -53,7 +56,8 @@ function count(value: number)
   return new Intl.NumberFormat("en-US").format(value);
 }
 
-export function DailyDesk({ summary }: { summary: DailyDeskSnapshot })
+export function DailyDesk({ summary }:
+{ summary: DailyDeskSnapshot })
 {
   const [tab, setTab] = useState<FocusTab>("all");
   const [search, setSearch] = useState("");

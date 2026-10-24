@@ -4,18 +4,23 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
-type Page<T> = { content: T[]; totalElements: number; totalPages: number };
-type Consignee = {
+type Page<T> =
+{ content: T[]; totalElements: number; totalPages: number };
+type Consignee =
+{
   id: string; code: string; customer_id: string; customer_name: string;
   company_name: string; contact_name: string | null; email: string | null;
   phone: string | null; country_code: string; address: string; active: boolean;
 };
-type Customer = { id: string; name: string };
-type Shipment = {
+type Customer =
+{ id: string; name: string };
+type Shipment =
+{
   id: string; reference: string; customer_id: string; status: string;
   consignee_id: string | null; consignee_name: string | null;
 };
-type Draft = {
+type Draft =
+{
   customerId: string; companyName: string; contactName: string; email: string;
   phone: string; countryCode: string; address: string; active: boolean;
 };
