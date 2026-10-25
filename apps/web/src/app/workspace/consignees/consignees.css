@@ -15,7 +15,7 @@
 .cn-hero:after
 {content:"";position:absolute;right:-95px;bottom:-200px;width:410px;height:410px;border:1px solid #92ffe21c;border-radius:50%;box-shadow:0 0 0 48px #9fffee08,0 0 0 96px #9fffee07;pointer-events:none}
 .cn-eyebrow
-{font-size:10px;letter-spacing:2.2px;font-weight:850;color:#16ad95;margin:0 0 14px;text-transform:uppercase}
+{font-size:11.5px;letter-spacing:2.2px;font-weight:850;color:#16ad95;margin:0 0 14px;text-transform:uppercase}
 .cn-hero .cn-eyebrow
 {color:#79eed6}
 .cn-hero h1
@@ -37,7 +37,7 @@
 .cn-stats>div
 {padding:23px;background:white;border:1px solid var(--cn-line);border-radius:13px;display:grid;gap:11px}
 .cn-stats span
-{font-size:10px;font-weight:850;letter-spacing:1.4px;color:#7e92a5}
+{font-size:11.5px;font-weight:850;letter-spacing:1.4px;color:#7e92a5}
 .cn-stats strong
 {font-size:31px;color:var(--cn-navy);line-height:1.1;letter-spacing:-1px}
 .cn-stats small
@@ -63,7 +63,7 @@
 .cn-scroll table
 {width:100%;border-collapse:collapse;min-width:700px;font-size:12px;text-align:left}
 .cn-scroll th
-{background:#f8fafb;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:#8ca1af;padding:15px 25px}
+{background:#f8fafb;text-transform:uppercase;letter-spacing:1px;font-size:11.5px;color:#8ca1af;padding:15px 25px}
 .cn-scroll td
 {padding:17px 25px;border-top:1px solid #eff3f6;color:#446078}
 .cn-scroll td strong
@@ -71,7 +71,7 @@
 .cn-scroll td small
 {display:block;color:#8ca0b0}
 .cn-pill
-{display:inline-block;padding:6px 9px;background:#f2f3f5;color:#6b7883;border-radius:15px;font-weight:800;font-size:10px}
+{display:inline-block;padding:6px 9px;background:#f2f3f5;color:#6b7883;border-radius:15px;font-weight:800;font-size:11.5px}
 .cn-pill.cn-active
 {background:#e5f9ee;color:#078064}
 .cn-empty

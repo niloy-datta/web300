@@ -7,8 +7,10 @@ import {useRouter} from "next/navigation";
 
 type Module="expenses"|"commissions";
 type Row=Record<string,unknown>;
-type Page={content:Row[];totalElements:number;totalPages:number};
-type User={username:string;role:string};
+type Page=
+{content:Row[];totalElements:number;totalPages:number};
+type User=
+{username:string;role:string};
 const api="/api/costs/";
 const title={expenses:"Project expenses",commissions:"Commission vault"};
 const desc={expenses:"Approve traceable operational costs by project and currency.",
@@ -32,7 +34,8 @@ async function get<T>(url:string,opts?:RequestInit):Promise<T>
   }
   return response.json() as Promise<T>;
 }
-function Field({label,name,type="text",children,required=false}:{
+function Field({label,name,type="text",children,required=false}:
+{
   label:string;name:string;type?:string;children?:ReactNode;required?:boolean
 })
 {
@@ -41,7 +44,8 @@ function Field({label,name,type="text",children,required=false}:{
       step={type==="number"?"0.0001":undefined} min={type==="number"?"0.0001":undefined}/>}
   </label>;
 }
-export function CostDesk({module}:{module:Module})
+export function CostDesk({module}:
+{module:Module})
 {
   const router=useRouter();
   const [me,setMe]=useState<User|null>(null);
@@ -61,7 +65,8 @@ export function CostDesk({module}:{module:Module})
     let alive=true;
     Promise.all([
       get<User>("/api/data/me"),
-      get<{allowed:boolean}>(api+"commissions/access")
+      get<
+      {allowed:boolean}>(api+"commissions/access")
     ]).then(([u,a])=>
     {if(alive)
     {setMe(u);setAuthorized(a.allowed);}})

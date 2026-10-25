@@ -2,48 +2,31 @@
 import { WorkspaceNavigation } from "@/components/workspace-navigation";
 
 import Link from "next/link";
-import {useCallback,useEffect,useState} from "react";
-import {useRouter} from "next/navigation";
+import {useState} from "react";
+import {useApi} from "@/lib/api-client";
 type Row=Record<string,unknown>;
-type User={username:string;role:string};
-type Page={content:Row[];totalElements:number;totalPages:number};
+type User=
+{username:string;role:string};
+type Page=
+{content:Row[];totalElements:number;totalPages:number};
 const currency=(v:unknown)=>v===null||v===undefined?"—":new Intl.NumberFormat(
   "en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v));
+const FINANCE_ROLES=["ADMIN","MANAGEMENT","FINANCE"];
+const EMPTY_PAGE:Page={content:[],totalElements:0,totalPages:0};
 export function ProfitabilityDesk()
 {
-  const router=useRouter();
-  const [me,setMe]=useState<User|null>(null);
   const [page,setPage]=useState(0),[term,setTerm]=useState(""),[query,setQuery]=useState("");
-  const [result,setResult]=useState<Page>({content:[],totalElements:0,totalPages:0});
-  const [loading,setLoading]=useState(true),[error,setError]=useState("");
-  const load=useCallback(async()=>
-  {
-    setLoading(true);setError("");
-    try
-    {
-      const auth=await fetch("/api/data/me",{cache:"no-store"});
-      if(auth.status===401)
-      {router.replace("/login");return;}
-      if(!auth.ok)throw new Error("Unable to verify account.");
-      const profile=await auth.json() as User;setMe(profile);
-      if(!["ADMIN","MANAGEMENT","FINANCE"].includes(profile.role))
-      {
-        setError("Restricted to authorized financial users.");return;
-      }
-      const res=await fetch("/api/costs/profitability?"+new URLSearchParams({
-        page:String(page),size:"15",q:term
-      }),{cache:"no-store"});
-      if(!res.ok)throw new Error("Unable to load profitability estimates.");
-      setResult(await res.json() as Page);
-    }catch(e)
-    {setError(e instanceof Error?e.message:"Unable to load reports.");}
-    finally
-    {setLoading(false);}
-  },[page,term,router]);
-  useEffect(()=>
-  {const frame=requestAnimationFrame(()=>
-  {void load();});
-    return()=>cancelAnimationFrame(frame);},[load]);
+  const account=useApi<User>("/api/data/me",{fallback:"Unable to verify account."});
+  const me=account.data??null;
+  const allowed=!!me&&FINANCE_ROLES.includes(me.role);
+  const report=useApi<Page>(allowed?"/api/costs/profitability?"+new URLSearchParams({
+    page:String(page),size:"15",q:term
+  }):null,{fallback:"Unable to load profitability estimates."});
+  const result=report.data??EMPTY_PAGE;
+  const loading=account.loading||report.loading;
+  const error=account.error||(me&&!allowed?"Restricted to authorized financial users.":"")||report.error;
+  const load=()=>
+  {account.reload();report.reload();};
   return <div className="en-app">
     <aside className="en-sidebar"><Link className="en-brand" href="/workspace">
       <span className="en-logo">S</span><span><strong>SHL<span>.</span></strong><small>INTERNATIONAL</small></span>
@@ -65,7 +48,7 @@ export function ProfitabilityDesk()
           <p>Estimates appear only when issued purchase-order quantity matches the approved customer quote and no draft expense remains.</p>
         </div><div className="gx-metric"><strong>{result.totalElements}</strong><small>PROJECTS</small></div></section>
         {error&&<div className="en-alert" role="alert">{error}</div>}
-        {me&&["ADMIN","MANAGEMENT","FINANCE"].includes(me.role)&&<section className="en-panel gx-list">
+        {allowed&&<section className="en-panel gx-list">
           <div className="gx-toolbar"><div><strong>Project-level financial snapshots</strong>
             <span>Order contract value minus committed purchase cost and approved expenses</span></div>
             <form className="gx-search" onSubmit={e=>

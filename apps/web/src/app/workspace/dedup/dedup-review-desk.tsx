@@ -5,8 +5,10 @@ import Link from "next/link";
 import {useEffect,useState} from "react";
 
 type Kind="customers"|"suppliers"|"consignees";
-type Candidate={match_type:string;match_key:string;candidate_count:number;member_ids:string};
-type Page={content:Candidate[];totalElements:number;totalPages:number};
+type Candidate=
+{match_type:string;match_key:string;candidate_count:number;member_ids:string};
+type Page=
+{content:Candidate[];totalElements:number;totalPages:number};
 const destinations:Record<Kind,string>={
   customers:"/workspace?view=customers",
   suppliers:"/workspace?view=suppliers",
