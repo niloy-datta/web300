@@ -6,17 +6,24 @@ import {LineShipmentPanel} from "./line-shipment-panel";
 import {PoMatchPanel} from "./po-match-panel";
 import {PoProductionPanel} from "./po-production-panel";
 
-type Role={username:string;role:string};
-type LineOrder={id:string;reference:string;status:string;currency:string;
+type Role=
+{username:string;role:string};
+type LineOrder=
+{id:string;reference:string;status:string;currency:string;
   total_amount:number;created_by:string;confirmed_by:string|null};
-type OrderLine={id:string;product_name:string;unit:string;quantity:number;
+type OrderLine=
+{id:string;product_name:string;unit:string;quantity:number;
   supplier_id:string;supplier_name:string;sell_total:number;cost_total:number};
-type Purchase={id:string;reference:string;status:string;supplier_id:string;
+type Purchase=
+{id:string;reference:string;status:string;supplier_id:string;
   supplier_name:string;total_amount:number;currency:string;created_by:string;
   issued_by:string|null};
-type OrderDetail={order:LineOrder;lines:OrderLine[];purchaseOrders:Purchase[]};
-type Page={content:LineOrder[];totalElements:number};
-type Quote={id:string;status:string};
+type OrderDetail=
+{order:LineOrder;lines:OrderLine[];purchaseOrders:Purchase[]};
+type Page=
+{content:LineOrder[];totalElements:number};
+type Quote=
+{id:string;status:string};
 const prefix="/api/enterprise/commerce/line-orders";
 async function request<T>(path:string,init?:RequestInit):Promise<T>
 {
@@ -25,7 +32,8 @@ async function request<T>(path:string,init?:RequestInit):Promise<T>
   {expireWorkspaceSession();throw new Error("Session expired");}
   if(!response.ok)
   {
-    const payload=await response.json().catch(()=>({})) as {error?:string;detail?:string};
+    const payload=await response.json().catch(()=>({})) as
+    {error?:string;detail?:string};
     if(response.status===403)throw new Error("Your staff role cannot perform this operation.");
     if(response.status===409)throw new Error("Workflow blocked. Verify approvals, dates, allocated lines and duplicate POs.");
     throw new Error(payload.detail||payload.error||"Request failed ("+response.status+")");
@@ -36,7 +44,8 @@ const amount=(v:number,c:string)=>new Intl.NumberFormat("en-US",{
   minimumFractionDigits:2,maximumFractionDigits:2
 }).format(Number(v))+" "+c;
 
-export function LineOrderPanel({rfqId,quotes}:{rfqId:string;quotes:Quote[]})
+export function LineOrderPanel({rfqId,quotes}:
+{rfqId:string;quotes:Quote[]})
 {
   const approved=quotes.find(q=>q.status==="APPROVED");
   const [me,setMe]=useState<Role|null>(null);
@@ -90,7 +99,8 @@ export function LineOrderPanel({rfqId,quotes}:{rfqId:string;quotes:Quote[]})
     setBusy(true);setMessage("");setNotice("");
     try
     {
-      const result=await request<OrderDetail|{purchase:Purchase}>(prefix+path,{
+      const result=await request<OrderDetail|
+      {purchase:Purchase}>(prefix+path,{
         method,headers:{"content-type":"application/json"},body:JSON.stringify(payload)
       });
       if("order" in result)setActive(result);

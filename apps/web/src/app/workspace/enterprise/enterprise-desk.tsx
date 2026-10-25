@@ -10,9 +10,12 @@ import { useRouter } from "next/navigation";
 
 type Module = "quotes" | "orders" | "purchase-orders" | "shipments" | "invoices" | "tasks" | "staff" | "audit";
 type Row = Record<string, unknown>;
-type Page = { content: Row[]; totalElements: number; totalPages: number };
-type Config = { name: string; subtitle: string; endpoint: string; columns: { key: string; label: string }[]; roles: string[]; create: string; search?: boolean; };
-const allRoles = ["ADMIN", "MANAGEMENT", "BD", "SOURCING", "LOGISTICS", "FINANCE"];
+type Page =
+{ content: Row[]; totalElements: number; totalPages: number };
+type Config =
+{ name: string; subtitle: string; endpoint: string; columns:
+{ key: string; label: string }[]; roles: string[]; create: string; search?: boolean; };
+const allRoles = ["ADMIN", "CEO", "MD", "IT", "MANAGEMENT", "BD", "SOURCING", "LOGISTICS", "FINANCE"];
 const moduleConfig: Record<Module, Config> = {
   quotes: {
     name: "Customer quotations", subtitle: "Manage commercial quotes, revisions and approval decisions.",
@@ -47,7 +50,7 @@ const moduleConfig: Record<Module, Config> = {
   staff: {
     name:"Staff & access",subtitle:"Provision named accounts and change role or access status.",
     endpoint:"staff",roles:["ADMIN"],create:"Add staff member",
-    columns:[{key:"username",label:"USERNAME"},{key:"role",label:"ROLE"},{key:"enabled",label:"ENABLED"},{key:"created_at",label:"CREATED"}]
+    columns:[{key:"username",label:"USERNAME"},{key:"full_name",label:"NAME"},{key:"email",label:"EMAIL"},{key:"role",label:"ROLE"},{key:"enabled",label:"ENABLED"},{key:"created_at",label:"CREATED"}]
   },
   audit: {
     name:"Audit trail",subtitle:"Review append-only operational activity events and accountable actors.",
@@ -102,7 +105,8 @@ function statuses(currentModule:Module,row:Row,role:string,username:string): str
   const state=String(row.status??"");
   switch(currentModule)
   {
-    case "quotes": {
+    case "quotes":
+    {
       if (state==="DRAFT") return ["SUBMITTED"];
       if (state!=="SUBMITTED" || !["ADMIN","MANAGEMENT"].includes(role)) return [];
       const expires=row.valid_until && String(row.valid_until)<new Date().toISOString().slice(0,10);
@@ -121,12 +125,14 @@ function statuses(currentModule:Module,row:Row,role:string,username:string): str
     default:return [];
   }
 }
-function RowBadge({value}:{value:unknown})
+function RowBadge({value}:
+{value:unknown})
 {
   const state=String(value??"");
   return <span className={"en-badge en-state-"+state.toLowerCase()}>{titles[state]??asText(value)}</span>;
 }
-function FormField({name,label,type="text",required=false,children,placeholder,defaultValue}:{
+function FormField({name,label,type="text",required=false,children,placeholder,defaultValue}:
+{
   name:string;label:string;type?:string;required?:boolean;children?:ReactNode;placeholder?:string;defaultValue?:string;
 })
 {
@@ -135,18 +141,22 @@ function FormField({name,label,type="text",required=false,children,placeholder,d
       step={type==="number"?"any":undefined} min={type==="number"?"0.0001":undefined} />}
   </label>;
 }
-function Select({name,label,options,required=true,onChange,placeholder="Select record"}:{
-  name:string;label:string;options:{id:string;text:string}[];required?:boolean;
-  onChange?:(value:string)=>void;placeholder?:string;
+function Select({name,label,options,required=true,onChange,placeholder="Select record",emptyText="No records available yet"}:
+{
+  name:string;label:string;options:
+  {id:string;text:string}[];required?:boolean;
+  onChange?:(value:string)=>void;placeholder?:string;emptyText?:string;
 })
 {
+
   return <FormField name={name} label={label} required={required}>
     <select name={name} required={required} defaultValue="" onChange={e=>onChange?.(e.target.value)}>
-      <option value="">{placeholder}</option>
+      <option value="">{options.length===0?emptyText:placeholder}</option>
       {options.map(item=><option key={item.id} value={item.id}>{item.text}</option>)}
     </select></FormField>;
 }
-export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string})
+export function EnterpriseDesk({currentModule:moduleName}:
+{currentModule:string})
 {
   const currentModule = moduleName as Module;
   const config=moduleConfig[currentModule];
@@ -160,7 +170,10 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
-  const [modal,setModal]=useState<"create"|"payment"|"access"|"reset-password"|"details"|null>(null);
+  const [modal,setModal]=useState<"create"|"payment"|"access"|"reset-password"|"details"|"setup-code"|null>(null);
+  const [setupCode,setSetupCode]=useState<
+  {code:string;expiresAt:string;username:string}|null>(null);
+  const [photo,setPhoto]=useState<string|null>(null);
   const [active,setActive]=useState<Row|null>(null);
   const [refs,setRefs]=useState<Record<string,Row[]>>({});
   const [chosenOrder,setChosenOrder]=useState("");
@@ -208,7 +221,7 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
   }
   async function openCreate()
   {
-    setModal("create");setActive(null);setError("");setChosenOrder("");setInvoiceType("RECEIVABLE");
+    setModal("create");setPhoto(null);setActive(null);setError("");setChosenOrder("");setInvoiceType("RECEIVABLE");
     const requirements:Record<Module,string[]> = {
       quotes:["rfqs"],orders:["quotes"],"purchase-orders":["orders"],shipments:["orders","purchase-orders"],
       invoices:["orders","purchase-orders"],tasks:["staff","rfqs","orders","shipments"],staff:[],audit:[]
@@ -270,7 +283,8 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
     if(currentModule==="tasks") payload={title:val("title"),description:val("description")||null,assigneeId:val("assigneeId"),
       rfqId:val("rfqId")||null,salesOrderId:val("salesOrderId")||null,shipmentId:val("shipmentId")||null,
       dueDate:val("dueDate")||null,priority:val("priority")};
-    if(currentModule==="staff") payload={username:val("username"),password:val("password"),role:val("role")};
+    if(currentModule==="staff") payload={username:val("username"),password:val("password"),role:val("role"),
+      fullName:val("fullName")||null,email:val("email")||null,photo};
     try
     {
       await send<Row>(config.endpoint,"POST",payload);
@@ -328,6 +342,34 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
     finally
     {setBusy(false);}
   }
+  async function issueSetupCode(row:Row)
+  {
+    setActive(row);setBusy(true);setError("");setSetupCode(null);setModal("setup-code");
+    try
+    {
+      const res=await fetch("/api/security/staff/"+String(row.id)+"/device-setup-code",{method:"POST",
+        headers:{"content-type":"application/json"},body:"{}",cache:"no-store"});
+      const body=await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(body.error||body.message||"Could not issue a setup code");
+      setSetupCode(body);
+    }catch(e)
+    {setError(e instanceof Error?e.message:"Could not issue a setup code");}
+    finally
+    {setBusy(false);}
+  }
+  async function readPhoto(file:File|undefined)
+  {
+    setPhoto(null);if(!file)return;
+    if(!/^image\/(jpeg|png|webp)$/.test(file.type))
+    {setError("Photo must be JPEG, PNG or WebP.");return;}
+
+    const bitmap=await createImageBitmap(file);
+    const scale=Math.min(1,256/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+    canvas.getContext("2d")?.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    setPhoto(canvas.toDataURL("image/jpeg",0.85));
+  }
   async function resetStaffPassword(event:FormEvent<HTMLFormElement>)
   {
     event.preventDefault();
@@ -363,9 +405,11 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
     }
   }
   const allowed=user && config.roles.includes(user.role);
+  // Only the IT team (ADMIN or IT designation) opens accounts, resets passwords and issues device setup codes.
+  const accountAdmin=!!user && ["ADMIN","IT"].includes(String(user.designation??user.role).toUpperCase());
   const canCreate=!!user && (currentModule==="tasks" ? ["ADMIN","MANAGEMENT"].includes(user.role) :
     currentModule==="quotes" || currentModule==="orders" ? ["ADMIN","MANAGEMENT","BD"].includes(user.role) :
-    currentModule==="staff" ? user.role==="ADMIN" : !!allowed);
+    currentModule==="staff" ? accountAdmin : !!allowed);
   const total=list.totalElements;
   const orderChoices=(refs.orders??[]).filter(item=>!["DRAFT","CANCELLED"].includes(String(item.status)));
   const poChoices=(refs["purchase-orders"]??[]).filter(item=>item.sales_order_id===chosenOrder || currentModule==="invoices");
@@ -389,8 +433,10 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
       </>;
       case "purchase-orders":return <>
         <Select name="salesOrderId" label="Confirmed sales order" onChange={value=>void selectOrder(value)}
-          options={selectOptions(orderChoices.filter(r=>["CONFIRMED","IN_PROGRESS"].includes(String(r.status))))} />
+          emptyText="No confirmed sales orders yet. Confirm one under Sales orders first."
+          options={selectOptions(orderChoices.filter(r=>["CONFIRMED","IN_PROGRESS"].includes(String(r.status))),"reference","customer_name")} />
         <Select name="supplierOfferId" label="Supplier offer linked to this RFQ"
+          emptyText={chosenOrder?"This RFQ has no supplier offers yet":"Choose a sales order first"}
           options={(refs.offers??[]).map(o=>({id:String(o.id),text:String(o.supplierName??o.supplier_name??o.id)+" · "+o.unitPrice+" / "+o.moq+" MOQ"}))}/>
         <FormField name="quantity" label="Purchase quantity (must meet MOQ)" type="number" required />
         <p className="en-help">Supplier currency, unit price and total are captured from the offer.</p>
@@ -433,12 +479,19 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
         <Select name="shipmentId" label="Linked shipment" required={false} placeholder="None" options={selectOptions(refs.shipments??[])}/>
       </>;
       case "staff":return <>
+        <FormField name="fullName" label="Full name" required={false} placeholder="Jane Doe"/>
+        <FormField name="email" label="Email" type="email" required={false} placeholder="jane.doe@shlshl.com"/>
         <FormField name="username" label="Unique username" required placeholder="jane.doe"/>
         <FormField name="password" label="Initial password (16+ characters)" type="password" required/>
         <FormField name="role" label="Role" required><select name="role" defaultValue="BD">
           {allRoles.map(role=><option value={role} key={role}>{role}</option>)}
         </select></FormField>
-        <p className="en-help">Use a unique temporary password and require the staff member to change it. MFA is available in My security; enrollment is required when enforcement is enabled.</p>
+        <FormField name="photoFile" label="Photo (optional)" required={false}>
+          <input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp"
+            onChange={e=>void readPhoto(e.currentTarget.files?.[0])}/></FormField>
+        {/* eslint-disable-next-line @next/next/no-img-element -- inline data URL preview */}
+        {photo&&<img src={photo} alt="Selected staff photo" className="en-staff-photo"/>}
+        <p className="en-help">Give the staff member their username and password privately. On their first sign-in from a new device they also need a one-time device setup code: use “Device code” on their row. After that, that device signs in with the username and password only, until IT removes it.</p>
       </>;
       default:return null;
     }
@@ -503,10 +556,11 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
                   <RowBadge value={record[col.key]}/>:
                   <span className={["reference","title","username"].includes(col.key)?"en-strong":""}>{pretty(record[col.key],col.key)}</span>}</td>)}
                 <td className="en-action-cell"><div className="en-row-actions"><button className="en-action" onClick={()=>void showDetails(record)}>Details ↗</button>
-                  {currentModule==="staff"&&<button className="en-action" onClick={()=>
+                  {currentModule==="staff"&&accountAdmin&&<button className="en-action" onClick={()=>
                   {setActive(record);setModal("access");}}>Access</button>}
-                  {currentModule==="staff"&&record.username!==user?.username&&<button className="en-action" onClick={()=>
+                  {currentModule==="staff"&&accountAdmin&&record.username!==user?.username&&<button className="en-action" onClick={()=>
                   {setActive(record);setError("");setModal("reset-password");}}>Reset password</button>}
+                  {currentModule==="staff"&&accountAdmin&&record.username!==user?.username&&record.enabled===true&&<button className="en-action" disabled={busy} onClick={()=>void issueSetupCode(record)}>Device code</button>}
                   {currentModule==="invoices"&&record.status==="ISSUED"&&<button className="en-action" onClick={()=>
                   {setActive(record);setModal("payment");}}>Pay</button>}
                 </div></td></tr>)}</tbody></table>
@@ -526,9 +580,9 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
     {modal && <div className="en-modal-backdrop" onMouseDown={e=>
     {if(e.target===e.currentTarget&&!busy)setModal(null);}}>
       <WorkspaceDialog className="en-modal" aria-labelledby="en-modal-title" onClose={()=>setModal(null)} busy={busy}>
-        <header><div><p className="en-eyebrow">{modal==="details"?"RECORD DETAILS":modal==="payment"?"FINANCE ENTRY":modal==="access"?"STAFF ACCESS":modal==="reset-password"?"ADMINISTRATOR RECOVERY":"CREATE RECORD"}</p>
+        <header><div><p className="en-eyebrow">{modal==="details"?"RECORD DETAILS":modal==="payment"?"FINANCE ENTRY":modal==="access"?"STAFF ACCESS":modal==="reset-password"?"ADMINISTRATOR RECOVERY":modal==="setup-code"?"TRUSTED DEVICE":"CREATE RECORD"}</p>
           <h2 id="en-modal-title">{modal==="details" ? asText(active?.reference??active?.title??active?.username??"Record") :
-            modal==="payment"?"Record payment":modal==="access"?"Update staff access":modal==="reset-password"?"Reset staff password":config.create}</h2></div>
+            modal==="payment"?"Record payment":modal==="access"?"Update staff access":modal==="reset-password"?"Reset staff password":modal==="setup-code"?"Device setup code":config.create}</h2></div>
           <button className="en-modal-close" disabled={busy} aria-label="Close" onClick={()=>setModal(null)}>×</button></header>
         {modal==="create"&&<form className="en-form" onSubmit={e=>void createRecord(e)}>
           {renderFields()}<footer><button type="button" className="en-secondary" onClick={()=>setModal(null)}>Cancel</button>
@@ -564,8 +618,21 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
           <footer><button type="button" className="en-secondary" disabled={busy} onClick={()=>setModal(null)}>Cancel</button>
             <button className="en-primary" disabled={busy}>Confirm password reset →</button></footer>
         </form>}
+        {modal==="setup-code"&&active&&<div className="en-form">
+          {busy&&<p className="en-help">Creating a one-time code…</p>}
+          {error&&<p className="en-alert" role="alert">{error}</p>}
+          {setupCode&&<>
+            <p className="en-help">Give this code to {setupCode.username} in person or by phone. They enter it once, after their password, on the device they will use. It works once and expires {new Date(setupCode.expiresAt).toLocaleString()}.</p>
+            <p className="en-setup-code" aria-label="Device setup code"><code>{setupCode.code}</code></p>
+            <p className="en-help">Afterwards that device signs in with username and password only. To take access away, revoke the device in IT → Devices. A new code cancels this one.</p>
+          </>}
+          <footer><button type="button" className="en-primary" disabled={busy} onClick={()=>
+          {setSetupCode(null);setModal(null);}}>Done</button></footer>
+        </div>}
         {modal==="details"&&active&&<div className="en-details">
-          <dl>{Object.entries(active).filter(([key])=>key!=="password_hash").map(([key,value])=><div key={key}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- inline data URL photo */}
+          {typeof active.photo==="string"&&active.photo.startsWith("data:image/")&&<img src={active.photo} alt={"Photo of "+asText(active.username)} className="en-staff-photo"/>}
+          <dl>{Object.entries(active).filter(([key])=>key!=="password_hash"&&key!=="photo").map(([key,value])=><div key={key}>
             <dt>{key.replaceAll("_"," ")}</dt><dd>{pretty(value,key)}</dd></div>)}</dl>
           {detail.length>0&&<section className="en-timeline"><h3>{currentModule==="shipments"?"Shipment milestones":"Recorded payments"}</h3>
             {detail.map((item,i)=><div key={i}>{Object.entries(item).filter(([key])=>key!=="id").map(([key,value])=>
@@ -574,8 +641,8 @@ export function EnterpriseDesk({currentModule:moduleName}:{currentModule:string}
             {statuses(currentModule,active,user?.role??"",user?.username??"").map(status=><button key={status} disabled={busy}
               onClick={()=>void changeStatus(active,status)}>{titles[status]??status} →</button>)}</div>}
           {currentModule==="invoices"&&active.status==="ISSUED"&&<button className="en-primary" onClick={()=>setModal("payment")}>Record payment →</button>}
-          {currentModule==="staff"&&<button className="en-primary" onClick={()=>setModal("access")}>Edit staff access →</button>}
-          {currentModule==="staff"&&active.username!==user?.username&&<button className="en-secondary" onClick={()=>
+          {currentModule==="staff"&&accountAdmin&&<button className="en-primary" onClick={()=>setModal("access")}>Edit staff access →</button>}
+          {currentModule==="staff"&&accountAdmin&&active.username!==user?.username&&<button className="en-secondary" onClick={()=>
           {setError("");setModal("reset-password");}}>Reset password →</button>}
           <button className="en-secondary en-detail-close" onClick={()=>setModal(null)}>Close</button>
         </div>}

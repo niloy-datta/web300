@@ -60,6 +60,7 @@
 {.lo-shipment-fields
 {grid-template-columns:1fr}}
 
+
 .lo-docs
 {margin-top:24px;padding-top:18px;border-top:1px solid #cfdee4}
 .lo-docs-head
@@ -79,7 +80,7 @@
 .lo-doc-top strong
 {font-size:13px;color:#1f4454}
 .lo-doc-status
-{border-radius:99px;padding:5px 8px;font-size:10px;font-weight:800;background:#f1f5f9;color:#475569}
+{border-radius:99px;padding:5px 8px;font-size:11.5px;font-weight:800;background:#f1f5f9;color:#475569}
 .lo-doc-reported_received
 {background:#eaf7f3;color:#17694e}
 .lo-doc-requested
@@ -87,7 +88,7 @@
 .lo-doc p
 {font-size:11px;color:#486779;overflow-wrap:anywhere}
 .lo-doc small
-{display:block;margin-top:6px;font-size:10px;color:#657e8e}
+{display:block;margin-top:6px;font-size:11.5px;color:#657e8e}
 .lo-doc>button,.lo-doc-form button
 {border:1px solid #b6d4dd;border-radius:8px;background:#eff8f9;color:#075a63;padding:8px 10px;margin-top:10px;font-size:11px;font-weight:750;cursor:pointer}
 .lo-doc-form
@@ -105,6 +106,7 @@
 @media(max-width:700px)
 {.lo-docs-grid
 {grid-template-columns:1fr}}
+
 
 .lx-exceptions
 {margin-top:24px;border-top:1px solid #dce7ed;padding-top:24px}
