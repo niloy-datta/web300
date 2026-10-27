@@ -4,7 +4,9 @@ import { GrowthDesk } from "../growth-desk";
 import "../../enterprise/enterprise.css";
 import "../growth.css";
 
-export default async function GrowthModule({params}:{params:Promise<{module:string}>})
+export default async function GrowthModule({params}:
+{params:Promise<
+{module:string}>})
 {
   if(!await sessionAuthorization())redirect("/login");
   const {module}=await params;

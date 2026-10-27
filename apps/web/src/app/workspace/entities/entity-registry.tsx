@@ -4,22 +4,28 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
-type Page<T>={content:T[];totalElements:number;totalPages:number};
-type Owner={id:string;name:string};
+type Page<T>=
+{content:T[];totalElements:number;totalPages:number};
+type Owner=
+{id:string;name:string};
 type Kind="CUSTOMER"|"SUPPLIER"|"PARTNER"|"OFFICE";
-type Entity={
+type Entity=
+{
   id:string;reference:string;kind:Kind;customer_id:string|null;supplier_id:string|null;
   legal_name:string;branch_name:string|null;country_code:string;city:string|null;
   website:string|null;registration_number:string|null;status:"ACTIVE"|"INACTIVE";
   customer_name:string|null;supplier_name:string|null;
 };
-type Person={id:string;full_name:string;position_title:string|null;contact_role:string;
+type Person=
+{id:string;full_name:string;position_title:string|null;contact_role:string;
   email:string|null;phone:string|null;is_primary:boolean;active:boolean};
-type Entry={
+type Entry=
+{
   kind:Kind;customerId:string;supplierId:string;legalName:string;branchName:string;
   countryCode:string;city:string;website:string;registrationNumber:string;status:"ACTIVE"|"INACTIVE";
 };
-type ContactDraft={fullName:string;positionTitle:string;contactRole:string;email:string;
+type ContactDraft=
+{fullName:string;positionTitle:string;contactRole:string;email:string;
   phone:string;primary:boolean;active:boolean};
 const emptyEntry:Entry={kind:"CUSTOMER",customerId:"",supplierId:"",legalName:"",
   branchName:"",countryCode:"",city:"",website:"",registrationNumber:"",status:"ACTIVE"};
@@ -47,7 +53,8 @@ function save<T>(path:string,method:"POST"|"PATCH",input:object):Promise<T>
 }
 export function EntityRegistry()
 {
-  const [user,setUser]=useState<{role:string;username:string}|null>(null);
+  const [user,setUser]=useState<
+  {role:string;username:string}|null>(null);
   const [entities,setEntities]=useState<Page<Entity>>({content:[],totalElements:0,totalPages:0});
   const [customerChoices,setCustomerChoices]=useState<Owner[]>([]);
   const [supplierChoices,setSupplierChoices]=useState<Owner[]>([]);
@@ -74,7 +81,8 @@ export function EntityRegistry()
   {
     let alive=true;
     Promise.all([
-      api<{role:string;username:string}>("/api/data/me"),
+      api<
+      {role:string;username:string}>("/api/data/me"),
       api<Page<Owner>>("/api/data/customers?page=0&size=100"),
       api<Page<Owner>>("/api/data/suppliers?page=0&size=100")
     ]).then(([person,customers,suppliers])=>

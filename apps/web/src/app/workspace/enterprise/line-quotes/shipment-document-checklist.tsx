@@ -3,7 +3,8 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 
 import {useEffect,useState,type FormEvent} from "react";
 
-type Item={kind:string;label:string;status:"MISSING"|"REQUESTED"|"REPORTED_RECEIVED";
+type Item=
+{kind:string;label:string;status:"MISSING"|"REQUESTED"|"REPORTED_RECEIVED";
   documentReference:string|null;note:string|null;updatedBy:string|null;updatedAt:string|null};
 type Status=Item["status"];
 const base="/api/enterprise/logistics/line-shipments/";
@@ -11,7 +12,8 @@ const statusLabels:Record<Status,string>={
   MISSING:"Missing",REQUESTED:"Requested",REPORTED_RECEIVED:"Reported received · unverified"
 };
 
-export function ShipmentDocumentChecklist({shipmentId,canWrite}:{
+export function ShipmentDocumentChecklist({shipmentId,canWrite}:
+{
   shipmentId:string;canWrite:boolean
 })
 {
@@ -70,7 +72,8 @@ export function ShipmentDocumentChecklist({shipmentId,canWrite}:{
       {expireWorkspaceSession();return;}
       if(!response.ok)
       {
-        const body=await response.json().catch(()=>({})) as {detail?:string};
+        const body=await response.json().catch(()=>({})) as
+        {detail?:string};
         throw new Error(body.detail||"Document update rejected ("+response.status+").");
       }
       setEditing(null);setRevision(value=>value+1);

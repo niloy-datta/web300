@@ -2,7 +2,8 @@
 
 import {useEffect, useState, type FormEvent} from "react";
 
-type Case = {
+type Case =
+{
   id:string;
   type:string;
   status:string;
@@ -13,11 +14,13 @@ type Case = {
   reviewed_by:string|null;
   resolution:string|null;
 };
-type Event = {id:string;event:string;notes:string;actor:string;created_at:string};
+type Event =
+{id:string;event:string;notes:string;actor:string;created_at:string};
 
 const TYPES = ["CUSTOMS_HOLD","TRANSSHIPMENT","DAMAGE","DISPUTE"];
 
-export function ShipmentExceptionsPanel({shipmentId,shipmentStatus,role}:{
+export function ShipmentExceptionsPanel({shipmentId,shipmentStatus,role}:
+{
   shipmentId:string;
   shipmentStatus:string;
   role:string;

@@ -4,14 +4,20 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 
-type Eligible={id:string;reference:string;customer_name:string;currency:string;total_amount:number};
-type Candidate={id:string;reference:string;customer_name:string;order_reference:string;
+type Eligible=
+{id:string;reference:string;customer_name:string;currency:string;total_amount:number};
+type Candidate=
+{id:string;reference:string;customer_name:string;order_reference:string;
   status:string;currency:string;amount:number;due_date:string|null;
   created_by:string;reviewed_by:string|null;review_notes:string|null};
-type Line={id:string;product_name:string;unit:string;quantity:number;line_total:number;sell_unit_price:number};
-type Details={billing:Candidate;lines:Line[]};
-type Page={content:Candidate[];totalPages:number;totalElements:number};
-type Me={role:string;username:string};
+type Line=
+{id:string;product_name:string;unit:string;quantity:number;line_total:number;sell_unit_price:number};
+type Details=
+{billing:Candidate;lines:Line[]};
+type Page=
+{content:Candidate[];totalPages:number;totalElements:number};
+type Me=
+{role:string;username:string};
 const base="/api/enterprise/finance/line-billing";
 const money=(value:number,unit:string)=>new Intl.NumberFormat("en-US",{
   minimumFractionDigits:2,maximumFractionDigits:2
