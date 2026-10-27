@@ -3,7 +3,8 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 
 import {useState} from "react";
 
-type Match={
+type Match=
+{
   purchaseOrderId:string;
   salesOrderId:string;
   matched:boolean;
@@ -13,7 +14,8 @@ type Match={
   discrepancies:string[];
 };
 
-export function PoMatchPanel({poId}:{poId:string})
+export function PoMatchPanel({poId}:
+{poId:string})
 {
   const [result,setResult]=useState<Match|null>(null);
   const [busy,setBusy]=useState(false);

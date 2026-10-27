@@ -6,14 +6,21 @@ import {useCallback,useEffect,useState,type FormEvent} from "react";
 import {ShipmentDocumentChecklist} from "./shipment-document-checklist";
 import {ShipmentExceptionsPanel} from "./shipment-exceptions-panel";
 
-type Purchase={id:string;reference:string;status:string;supplier_name:string};
-type Shipment={id:string;reference:string;purchase_order_id:string;po_reference:string;
+type Purchase=
+{id:string;reference:string;status:string;supplier_name:string};
+type Shipment=
+{id:string;reference:string;purchase_order_id:string;po_reference:string;
   supplier_name:string;origin:string;destination:string;status:string;etd:string|null;eta:string|null};
-type Page={content:Shipment[];totalElements:number;totalPages:number};
-type Milestone={id:string;event:string;actor:string;notes:string|null;occurred_at:string};
-type Details={shipment:Shipment;lines:{id:string;product_name:string;quantity:number;unit:string}[];
+type Page=
+{content:Shipment[];totalElements:number;totalPages:number};
+type Milestone=
+{id:string;event:string;actor:string;notes:string|null;occurred_at:string};
+type Details=
+{shipment:Shipment;lines:
+{id:string;product_name:string;quantity:number;unit:string}[];
   milestones:Milestone[]};
-type Role={username:string;role:string};
+type Role=
+{username:string;role:string};
 const route="/api/enterprise/logistics/line-shipments";
 
 async function req<T>(url:string,init?:RequestInit):Promise<T>
@@ -30,7 +37,8 @@ async function req<T>(url:string,init?:RequestInit):Promise<T>
   return response.json() as Promise<T>;
 }
 
-export function LineShipmentPanel({orderId,purchaseOrders,me,initialShipmentId,onBooked}:{
+export function LineShipmentPanel({orderId,purchaseOrders,me,initialShipmentId,onBooked}:
+{
   orderId?:string;purchaseOrders:Purchase[];me:Role|null;initialShipmentId?:string;onBooked?:()=>void
 })
 {

@@ -6,7 +6,9 @@ import "./line-orders.css";
 
 export default async function LineQuotesPage({
   searchParams
-}: { searchParams: Promise<{ rfqId?: string }> })
+}:
+{ searchParams: Promise<
+{ rfqId?: string }> })
 {
   if (!await sessionAuthorization()) redirect("/login");
   const params=await searchParams;

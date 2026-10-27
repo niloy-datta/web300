@@ -6,19 +6,25 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {LineOrderPanel} from "./line-order-panel";
 import {useWorkspaceIdentity} from "@/components/workspace-identity";
 
-type Rfq={ id:string;reference:string;subject:string;currency:string;status:string;customerName:string };
-type Requirement={id:string;lineNumber:number;productName:string;specifications:string|null;
+type Rfq=
+{ id:string;reference:string;subject:string;currency:string;status:string;customerName:string };
+type Requirement=
+{id:string;lineNumber:number;productName:string;specifications:string|null;
   quantity:number;unit:string;targetDestination:string|null};
-type SupplierPrice={id:string;itemId:string;supplierId:string;supplierName:string;
+type SupplierPrice=
+{id:string;itemId:string;supplierId:string;supplierName:string;
   revisionNumber:number;unitPrice:number;moq:number;incoterm:string|null;port:string|null;
   leadDays:number};
-type Quote={id:string;rfq_id:string;version:number;status:string;currency:string;
+type Quote=
+{id:string;rfq_id:string;version:number;status:string;currency:string;
   total_cost:number;total_sell:number;gross_contribution:number;created_by:string;
   reviewed_by:string|null;valid_until:string|null;review_notes:string|null};
-type QuoteLine={id:string;product_name:string;quantity:number;unit:string;
+type QuoteLine=
+{id:string;product_name:string;quantity:number;unit:string;
   supplier_name:string;source_unit_cost:number;sell_unit_price:number;
   cost_total:number;sell_total:number};
-type Details={quote:Quote;lines:QuoteLine[]};
+type Details=
+{quote:Quote;lines:QuoteLine[]};
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const money=(n:number,c:string)=>new Intl.NumberFormat("en-US",{
   minimumFractionDigits:2,maximumFractionDigits:2
@@ -28,7 +34,8 @@ async function json<T>(path:string,init?:RequestInit):Promise<T>
   const response=await fetch(path,{cache:"no-store",...init});
   if(response.status===401)
   {expireWorkspaceSession();throw new Error("Session expired");}
-  const value=await response.json().catch(()=>({})) as {detail?:string;message?:string;error?:string};
+  const value=await response.json().catch(()=>({})) as
+  {detail?:string;message?:string;error?:string};
   if(!response.ok)throw new Error(
     (response.status===403?"Not authorized for this action. ":
       response.status===409?"Workflow restriction: ":"")+
@@ -37,7 +44,8 @@ async function json<T>(path:string,init?:RequestInit):Promise<T>
 }
 const api=(path:string)=>"/api/enterprise/commerce/line-quotes"+path;
 
-export function LineQuoteDesk({rfqId}:{rfqId:string})
+export function LineQuoteDesk({rfqId}:
+{rfqId:string})
 {
   const {staff}=useWorkspaceIdentity();
   const canDraft=!!staff&&["ADMIN","MANAGEMENT","BD"].includes(staff.role);
@@ -185,7 +193,6 @@ export function LineQuoteDesk({rfqId}:{rfqId:string})
           <h1>Customer Quotations<span>.</span></h1>
           <p>Turn verified supplier line prices into a versioned, independently reviewed
             customer quotation. No auto-order or payment execution.</p></div>
-        <div className="lq-hero-icon" aria-hidden="true">CQ<span>V14</span></div>
       </section>
       {!valid?<section className="lq-panel"><h2>Open a saved RFQ</h2>
         <p>Open the RFQ Trading Desk and select “Prepare line quotation” from an inquiry.</p>

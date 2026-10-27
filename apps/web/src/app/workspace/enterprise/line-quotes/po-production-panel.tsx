@@ -3,7 +3,8 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 
 import {useState,type FormEvent} from "react";
 
-type Milestone={
+type Milestone=
+{
   id:string;
   kind:string;
   status:string;
@@ -12,10 +13,12 @@ type Milestone={
   created_by:string;
   completed_by:string|null;
 };
-type Event={id:string;event:string;note:string;actor:string;created_at:string};
+type Event=
+{id:string;event:string;note:string;actor:string;created_at:string};
 const kinds=["PRODUCTION_START","FACTORY_READY","QUALITY_CHECK"];
 
-export function PoProductionPanel({poId,role}:{poId:string;role:string})
+export function PoProductionPanel({poId,role}:
+{poId:string;role:string})
 {
   const [expanded,setExpanded]=useState(false);
   const [items,setItems]=useState<Milestone[]>([]);
