@@ -2,7 +2,8 @@
 
 import {useEffect, useState, type FormEvent} from "react";
 
-type ConsentEvent = {
+type ConsentEvent =
+{
   id:string;
   channel:string;
   purpose:string;
@@ -11,7 +12,8 @@ type ConsentEvent = {
   actor:string;
   created_at:string;
 };
-type Snapshot = {
+type Snapshot =
+{
   current:ConsentEvent[];
   history:ConsentEvent[];
 };
@@ -20,7 +22,8 @@ const channels = ["EMAIL", "PHONE", "WECHAT"];
 const purposes = ["FOLLOW_UP", "MARKETING"];
 const formatDate = (value:string) => new Date(value).toLocaleString("en-GB");
 
-export function LeadConsentPanel({leadId,closed=false}:{leadId:string;closed?:boolean})
+export function LeadConsentPanel({leadId,closed=false}:
+{leadId:string;closed?:boolean})
 {
   const [snapshot, setSnapshot] = useState<Snapshot|null>(null);
   const [error, setError] = useState("");

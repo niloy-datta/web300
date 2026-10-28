@@ -12,10 +12,14 @@ import {LeadConversionPanel} from "./lead-conversion-panel";
 
 type Module="leads"|"projects";
 type Item=Record<string,unknown>;
-type User={username:string;role:string};
-type Qualification={leadId:string;score:number|null;band:string;signals:string[];nextActions:string[];disclaimer:string};
-type Page={content:Item[];totalElements:number;totalPages:number};
-type Lookup={id:string;text:string;extra?:string};
+type User=
+{username:string;role:string};
+type Qualification=
+{leadId:string;score:number|null;band:string;signals:string[];nextActions:string[];disclaimer:string};
+type Page=
+{content:Item[];totalElements:number;totalPages:number};
+type Lookup=
+{id:string;text:string;extra?:string};
 const roles=["ADMIN","MANAGEMENT","BD"];
 const stages:Record<Module,Record<string,string[]>>={
   leads:{NEW:["CONTACTED","QUALIFIED","LOST"],CONTACTED:["QUALIFIED","LOST"],
@@ -48,7 +52,8 @@ async function fetchJson<T>(path:string,init?:RequestInit):Promise<T>
 const post=<T,>(path:string,payload:unknown,method:"POST"|"PATCH"="POST")=>
   fetchJson<T>(path,{method,headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
 const api="/api/growth/";
-function Field({label,name,type="text",required=false,children,placeholder}:{
+function Field({label,name,type="text",required=false,children,placeholder}:
+{
   label:string;name:string;type?:string;required?:boolean;children?:ReactNode;placeholder?:string
 })
 {
@@ -56,7 +61,8 @@ function Field({label,name,type="text",required=false,children,placeholder}:{
     {children??<input name={name} type={type} placeholder={placeholder} required={required} maxLength={240}/>}
   </label>;
 }
-function Pick({name,label,items,optional=false}:{
+function Pick({name,label,items,optional=false}:
+{
   name:string;label:string;items:Lookup[];optional?:boolean
 })
 {
@@ -67,7 +73,8 @@ function Pick({name,label,items,optional=false}:{
     </select>
   </Field>;
 }
-export function GrowthDesk({module}:{module:Module})
+export function GrowthDesk({module}:
+{module:Module})
 {
   const router=useRouter();
   const meta=moduleInfo[module];
@@ -79,7 +86,8 @@ export function GrowthDesk({module}:{module:Module})
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
   const [dialog,setDialog]=useState<"create"|"details"|null>(null);
   const [active,setActive]=useState<Item|null>(null);
-  const [refs,setRefs]=useState<{customers:Lookup[];staff:Lookup[];leads:Lookup[];orders:Lookup[]}>({
+  const [refs,setRefs]=useState<
+  {customers:Lookup[];staff:Lookup[];leads:Lookup[];orders:Lookup[]}>({
     customers:[],staff:[],leads:[],orders:[]
   });
   const [notes,setNotes]=useState<Item[]>([]);

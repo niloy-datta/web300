@@ -3,7 +3,8 @@
 import Link from "next/link";
 import {useCallback, useEffect, useState, type FormEvent} from "react";
 
-type Conversion = {
+type Conversion =
+{
   leadId:string;
   customerId:string;
   rfqId:string;
@@ -11,11 +12,15 @@ type Conversion = {
   reviewedBy:string;
   createdAt:string;
 };
-type Customer = {id:string;name:string};
-type Staff = {id:string;username:string;role:string};
-type CustomerPage = {content:Customer[]};
+type Customer =
+{id:string;name:string};
+type Staff =
+{id:string;username:string;role:string};
+type CustomerPage =
+{content:Customer[]};
 
-export function LeadConversionPanel({leadId,companyName,customerId,ownerId}:{
+export function LeadConversionPanel({leadId,companyName,customerId,ownerId}:
+{
   leadId:string;
   companyName:string;
   customerId:string|null;

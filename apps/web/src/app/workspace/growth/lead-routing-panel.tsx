@@ -3,10 +3,14 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 
 import {useEffect,useState} from "react";
 
-type Lead={id:string;reference:string;company_name:string;subject:string;source:string};
-type Queue={content:Lead[];totalElements:number};
-type Staff={id:string;username:string;role:string;active_leads:number};
-type Event={id:string;previous_owner_name:string|null;new_owner_name:string;
+type Lead=
+{id:string;reference:string;company_name:string;subject:string;source:string};
+type Queue=
+{content:Lead[];totalElements:number};
+type Staff=
+{id:string;username:string;role:string;active_leads:number};
+type Event=
+{id:string;previous_owner_name:string|null;new_owner_name:string;
   assigned_by:string;reason:string;created_at:string};
 
 async function requestJson<T>(path:string,init?:RequestInit):Promise<T>
@@ -25,7 +29,8 @@ async function requestJson<T>(path:string,init?:RequestInit):Promise<T>
 }
 const root="/api/growth/leads/";
 
-export function LeadRoutingPanel({onAssigned}:{onAssigned:()=>void})
+export function LeadRoutingPanel({onAssigned}:
+{onAssigned:()=>void})
 {
   const [queue,setQueue]=useState<Queue>({content:[],totalElements:0});
   const [staff,setStaff]=useState<Staff[]>([]);
@@ -126,7 +131,8 @@ export function LeadRoutingPanel({onAssigned}:{onAssigned:()=>void})
   </section>;
 }
 
-export function LeadAssignmentHistory({leadId}:{leadId:string})
+export function LeadAssignmentHistory({leadId}:
+{leadId:string})
 {
   const [events,setEvents]=useState<Event[]>([]);
   const [error,setError]=useState("");
