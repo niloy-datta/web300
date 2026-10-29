@@ -7,4 +7,3 @@ export default async function PartnersPage()
   if (!await sessionAuthorization()) redirect("/login");
   return <PartnerIntelligenceDesk />;
 }
-

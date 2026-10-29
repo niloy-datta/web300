@@ -6,14 +6,25 @@ import {useCallback,useEffect,useMemo,useState,type FormEvent} from "react";
 import {useWorkspaceIdentity} from "@/components/workspace-identity";
 import "./products.css";
 
-type Category={id:string;parentId:string|null;name:string;slug:string};
-type Spec={fieldKey:string;label:string;value:string;unit:string|null};
-type Product={id:string;categoryId:string;category:string;manufacturerId:string|null;manufacturer:string|null;modelCode:string|null;modelName:string;brand:string|null;description:string|null;status:"DRAFT"|"ACTIVE"|"ARCHIVED";createdBy:string;approvedBy:string|null;approvedAt:string|null;createdAt:string;updatedAt:string};
-type Detail={product:Product;specifications:Spec[];applications:string[];configurations:string[];marketNotes:{country:string;note:string}[];documents:{id:string;label:string;reference:string;mediaType:string|null}[];suppliers:{id:string;name:string;country:string|null}[]};
-type Page={content:Product[];totalElements:number;totalPages:number};
-type Template={fieldKey:string;label:string;unit:string|null};
-type Supplier={id:string;name:string;country:string|null};
-type Manufacturer={id:string;name:string;country:string|null;website:string|null};
+type Category=
+{id:string;parentId:string|null;name:string;slug:string};
+type Spec=
+{fieldKey:string;label:string;value:string;unit:string|null};
+type Product=
+{id:string;categoryId:string;category:string;manufacturerId:string|null;manufacturer:string|null;modelCode:string|null;modelName:string;brand:string|null;description:string|null;status:"DRAFT"|"ACTIVE"|"ARCHIVED";createdBy:string;approvedBy:string|null;approvedAt:string|null;createdAt:string;updatedAt:string};
+type Detail=
+{product:Product;specifications:Spec[];applications:string[];configurations:string[];marketNotes:
+{country:string;note:string}[];documents:
+{id:string;label:string;reference:string;mediaType:string|null}[];suppliers:
+{id:string;name:string;country:string|null}[]};
+type Page=
+{content:Product[];totalElements:number;totalPages:number};
+type Template=
+{fieldKey:string;label:string;unit:string|null};
+type Supplier=
+{id:string;name:string;country:string|null};
+type Manufacturer=
+{id:string;name:string;country:string|null;website:string|null};
 async function api<T>(path:string,options?:RequestInit):Promise<T>
 {const r=await fetch(path,{cache:"no-store",...options});if(r.status===401)throw Error("Your session expired.");if(!r.ok)
 {let body="";try
@@ -49,7 +60,8 @@ export function ProductCatalog()
  </main>;
 }
 
-export function ProductDetailPage({id}:{id:string})
+export function ProductDetailPage({id}:
+{id:string})
 {
  const {staff}=useWorkspaceIdentity();const [detail,setDetail]=useState<Detail|null>(null);const [quotes,setQuotes]=useState<Record<string,unknown>[]>([]);const [history,setHistory]=useState<Record<string,unknown>[]>([]);const [error,setError]=useState("");const [busy,setBusy]=useState(false);const [tick,setTick]=useState(0);
  useEffect(()=>
@@ -75,14 +87,17 @@ export function ProductDetailPage({id}:{id:string})
   <section className="prd-card"><h2>Change history</h2>{history.length?<ol className="prd-history">{history.map((h,i)=><li key={i}><b>{String(h.action)}</b><span>{String(h.actor)} · {String(h.createdAt)}</span></li>)}</ol>:<p className="prd-muted">No history available.</p>}<p className="prd-muted">Created by {p.createdBy}{p.approvedBy?` · approved by ${p.approvedBy}`:""}</p></section>
  </main>;
 }
-function TagList({items}:{items:string[]})
+function TagList({items}:
+{items:string[]})
 {return items.length?<ul>{items.map(x=><li key={x}>{x}</li>)}</ul>:<p className="prd-muted">Not recorded.</p>}
 
-export function ProductForm({id}:{id?:string})
+export function ProductForm({id}:
+{id?:string})
 {
  const router=useRouter();const {staff}=useWorkspaceIdentity();const [categories,setCategories]=useState<Category[]>([]);const [templates,setTemplates]=useState<Template[]>([]);const [suppliers,setSuppliers]=useState<Supplier[]>([]);const [manufacturers,setManufacturers]=useState<Manufacturer[]>([]);const [newManufacturer,setNewManufacturer]=useState("");const [manufacturerCountry,setManufacturerCountry]=useState("");const [selectedManufacturer,setSelectedManufacturer]=useState("");const [categoryName,setCategoryName]=useState("");const [categoryParent,setCategoryParent]=useState("");const [initial,setInitial]=useState<Detail|null>(null);const [error,setError]=useState("");const [busy,setBusy]=useState(false);const [category,setCategory]=useState("");
  useEffect(()=>
- {let live=true;Promise.all([api<Category[]>("/api/products/categories"),api<{content:Supplier[]}>("/api/data/suppliers?size=100"),api<Manufacturer[]>("/api/products/manufacturers")]).then(([c,s,m])=>
+ {let live=true;Promise.all([api<Category[]>("/api/products/categories"),api<
+ {content:Supplier[]}>("/api/data/suppliers?size=100"),api<Manufacturer[]>("/api/products/manufacturers")]).then(([c,s,m])=>
  {if(live)
  {setCategories(c);setSuppliers(s.content);setManufacturers(m);const first=c.find(x=>!x.parentId);if(first)setCategory(first.id);}}).catch(e=>live&&setError(e.message));return()=>
  {live=false;};},[]);
@@ -142,7 +157,8 @@ export function ProductCompare()
   {live=false;};
  },[ids,idQuery]);
  const keys=[...new Set(products.flatMap(p=>p.specifications.map(s=>s.fieldKey)))];
- const rows:{label:string;value:(product:Detail)=>string}[]=[
+ const rows:
+ {label:string;value:(product:Detail)=>string}[]=[
   {label:"Category",value:p=>p.product.category},
   {label:"Brand",value:p=>p.product.brand||"Not recorded"},
   {label:"Model code",value:p=>p.product.modelCode||"Not recorded"},
