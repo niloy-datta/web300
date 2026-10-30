@@ -1,49 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useWorkspaceIdentity } from "@/components/workspace-identity";
 import { WorkspaceNavigation } from "@/components/workspace-navigation";
-import { expireWorkspaceSession } from "@/lib/session-client";
+import { useApi } from "@/lib/api-client";
 import { LineShipmentPanel } from "../../enterprise/line-quotes/line-shipment-panel";
 
-type Purchase = { id: string; reference: string; status: string; supplier_name: string };
+type Purchase =
+{ id: string; reference: string; status: string; supplier_name: string };
 export function LineShippingDesk()
 {
   const { staff } = useWorkspaceIdentity();
   const params = useSearchParams();
-  const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [chosen, setChosen] = useState("");
   const [query, setQuery] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
   const canRead = !!staff && ["ADMIN", "MANAGEMENT", "LOGISTICS", "SOURCING"].includes(staff.role);
   const canBook = !!staff && ["ADMIN", "MANAGEMENT", "LOGISTICS"].includes(staff.role);
-  const load = useCallback(async (search = "") =>
-  {
-    setLoading(true);
-    try
-    {
-      const response = await fetch("/api/enterprise/logistics/line-shipments/eligible-purchase-orders?" +
-        new URLSearchParams({ q: search, size: "100" }), { cache: "no-store" });
-      if (response.status === 401)
-      { expireWorkspaceSession(); return; }
-      if (!response.ok) throw new Error("Eligible purchase orders are unavailable. Please retry.");
-      const data = await response.json() as { content: Purchase[] };
-      setPurchases(data.content); setChosen(""); setError("");
-    } catch (cause)
-    { setError(cause instanceof Error ? cause.message : "Booking choices unavailable."); }
-    finally
-    { setLoading(false); }
-  }, []);
-  useEffect(() =>
-  {
-    if (!canBook) return;
-    const frame = requestAnimationFrame(() =>
-    { void load(); });
-    return () => cancelAnimationFrame(frame);
-  }, [canBook, load]);
+  const eligible = useApi<
+  { content: Purchase[] }>(canBook
+    ? "/api/enterprise/logistics/line-shipments/eligible-purchase-orders?" + new URLSearchParams({ q: search, size: "100" })
+    : null, { fallback: "Eligible purchase orders are unavailable. Please retry." });
+  const purchases = eligible.data?.content ?? [];
+  const { error, loading } = eligible;
+  const load = (term: string) =>
+  { setChosen(""); if (term === search) eligible.reload(); else setSearch(term); };
   const shipmentId = params.get("shipmentId") || "";
   return <div className="en-app">
     <aside className="en-sidebar"><Link href="/workspace" className="en-brand">SHL Operations</Link>

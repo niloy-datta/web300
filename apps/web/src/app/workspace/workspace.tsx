@@ -12,7 +12,8 @@ import { StatCard } from "@/components/ui/primitives";
 import Link from "next/link";
 import { visibleNavigation } from "@/lib/operations-navigation";
 
-type Contact = {
+type Contact =
+{
   id: string;
   name: string;
   email: string | null;
@@ -20,14 +21,17 @@ type Contact = {
   country: string | null;
   createdAt: string;
 };
-type ContactPage = { content: Contact[]; totalElements: number; totalPages: number };
-type Totals = { customers: number; suppliers: number; rfqs: number };
+type ContactPage =
+{ content: Contact[]; totalElements: number; totalPages: number };
+type Totals =
+{ customers: number; suppliers: number; rfqs: number };
 type View = "overview" | "customers" | "suppliers";
 type IconName = "grid" | "users" | "building" | "arrow" | "plus" | "search" | "refresh" |
   "logout" | "edit" | "download" | "check" | "lock" | "layers" | "package" | "ship" | "chart" | "close";
 const emptyPage: ContactPage = { content: [], totalElements: 0, totalPages: 0 };
 
-function Icon({ name, size = 18 }: { name: IconName; size?: number })
+function Icon({ name, size = 18 }:
+{ name: IconName; size?: number })
 {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   switch (name)
@@ -218,7 +222,7 @@ function DirectoryWorkspace()
     const fields = ["name", "email", "phone", "country", "createdAt"] as const;
     const escape = (value: string) =>
     {
-      
+
       const safe = /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
       return '"' + safe.replace(/"/g, '""') + '"';
     };
@@ -246,7 +250,7 @@ function DirectoryWorkspace()
       <WorkspaceNavigation role={staff?.role} commissionAccess={commissionAccess} variant="workspace" />
       <div className="sidebar-bottom">
         <div className="side-status"><Icon name="lock" size={15} /><span>Private operations workspace</span></div>
-        <div className="account-row"><div className="user-avatar">{staff?.username.charAt(0).toUpperCase() || "S"}</div><div className="account-info"><strong>{staff?.username ?? "Loading account…"}</strong><small>{staff?.role ?? "SHL workspace"}</small></div>
+        <div className="account-row"><div className="user-avatar">{staff?.username.charAt(0).toUpperCase() || "S"}</div><div className="account-info"><strong>{staff?.username ?? "Loading account…"}</strong><small>{staff?.designation ?? staff?.role ?? "SHL workspace"}</small></div>
           <button className="icon-button signout" type="button" aria-label="Sign out" title="Sign out" onClick={() => void logout()}><Icon name="logout" /></button></div>
       </div>
     </aside>
@@ -361,11 +365,13 @@ function DirectoryWorkspace()
   </div>;
 }
 
-function Metric({ label, value, icon, detail, loading }: { label: string; value: number | null; icon: IconName; detail: string; loading: boolean })
+function Metric({ label, value, icon, detail, loading }:
+{ label: string; value: number | null; icon: IconName; detail: string; loading: boolean })
 {
   return <StatCard label={label} value={value} icon={<Icon name={icon} size={20} />} detail={detail} loading={loading} />;
 }
-function ErrorNotice({ message, retry }: { message: string; retry: () => void })
+function ErrorNotice({ message, retry }:
+{ message: string; retry: () => void })
 {
   return <div className="notice error" role="alert">{message}<button onClick={retry}>Retry</button></div>;
 }

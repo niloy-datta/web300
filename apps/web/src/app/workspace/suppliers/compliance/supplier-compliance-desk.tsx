@@ -5,9 +5,12 @@ import Link from "next/link";
 import {useSearchParams} from "next/navigation";
 import {useCallback,useEffect,useState,type FormEvent} from "react";
 
-type Supplier={id:string;name:string;country:string|null};
-type Staff={role:string;username:string};
-type Evidence={
+type Supplier=
+{id:string;name:string;country:string|null};
+type Staff=
+{role:string;username:string};
+type Evidence=
+{
   id:string;
   kind:string;
   document_reference:string;
@@ -20,7 +23,8 @@ type Evidence={
   review_reason:string|null;
   reviewed_by:string|null;
 };
-type Page<T>={content:T[];totalElements:number;totalPages:number};
+type Page<T>=
+{content:T[];totalElements:number;totalPages:number};
 const kinds=["TRADE_LICENSE","TAX_CERTIFICATE","EXPORT_LICENSE","QUALITY_CERTIFICATE","INSURANCE","OTHER"];
 
 async function json<T>(path:string,init?:RequestInit):Promise<T>

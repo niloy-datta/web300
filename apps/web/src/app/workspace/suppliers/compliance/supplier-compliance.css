@@ -31,7 +31,7 @@
 .sc-suppliers button[aria-pressed=true]
 {background:#dcf7ef;border-color:#229b81}
 .sc-suppliers small
-{display:block;font-size:10px;color:#687e8c;margin-top:6px}
+{display:block;font-size:11.5px;color:#687e8c;margin-top:6px}
 .sc-evidence
 {display:grid;gap:12px}
 .sc-evidence article

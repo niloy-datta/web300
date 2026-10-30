@@ -7,24 +7,34 @@ import Link from "next/link";
 import {useSearchParams} from "next/navigation";
 import {LandedCostPanel} from "./landed-cost-panel";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useConfirmDialog } from "@/components/confirm-dialog";
 
-type Contact = { id: string; name: string; country: string | null };
-type ContactPage = { content: Contact[] };
-type Rfq = {
+type Contact =
+{ id: string; name: string; country: string | null };
+type ContactPage =
+{ content: Contact[] };
+type Rfq =
+{
   id: string; reference: string; customerId: string; customerName: string;
   subject: string; details: string | null; quantity: number; unit: string;
   currency: string; deadline: string | null; status: Stage;
   offerCount: number; createdAt: string;
 };
-type RfqItem = {
+type RfqItem =
+{
   id: string; rfqId: string; lineNumber: number; productName: string;
   specifications: string | null; hsCode: string | null;
   quantity: number; unit: string; toleranceNotes: string | null;
   originCountry: string | null; targetDestination: string | null; truckProductId: string | null;
 };
-type CatalogProduct = { id:string; modelName:string; category:string; manufacturer:string|null; modelCode:string|null; status:string };
-type CatalogProductDetail = {product:CatalogProduct&{description:string|null};specifications:{label:string;value:string;unit:string|null}[]};
-type LineOffer = {
+type CatalogProduct =
+{ id:string; modelName:string; category:string; manufacturer:string|null; modelCode:string|null; status:string };
+type CatalogProductDetail =
+{product:CatalogProduct&
+{description:string|null};specifications:
+{label:string;value:string;unit:string|null}[]};
+type LineOffer =
+{
   id: string; rfqId: string; itemId: string; lineNumber: number;
   productName: string; unit: string; requestedQuantity: number;
   supplierId: string; supplierName: string; revisionNumber: number;
@@ -33,13 +43,18 @@ type LineOffer = {
   createdBy: string; createdAt: string;
 };
 type Stage = "NEW" | "SOURCING" | "READY_FOR_QUOTE" | "CLOSED";
-type RfqPage = { content: Rfq[]; totalElements: number; totalPages: number };
-type Offer = { id: string; supplierId: string; supplierName: string; unitPrice: number;
+type RfqPage =
+{ content: Rfq[]; totalElements: number; totalPages: number };
+type Offer =
+{ id: string; supplierId: string; supplierName: string; unitPrice: number;
   moq: number; leadDays: number; notes: string | null; updatedAt: string };
-type RfqEvent = { actor: string; action: string; detail: string | null; createdAt: string };
-type Stats = { total: number; NEW: number; SOURCING: number; READY_FOR_QUOTE: number; CLOSED: number };
+type RfqEvent =
+{ actor: string; action: string; detail: string | null; createdAt: string };
+type Stats =
+{ total: number; NEW: number; SOURCING: number; READY_FOR_QUOTE: number; CLOSED: number };
 const blankPage: RfqPage = { content: [], totalElements: 0, totalPages: 0 };
-const stages: Record<Stage, { label: string; next?: Stage; action?: string }> = {
+const stages: Record<Stage,
+{ label: string; next?: Stage; action?: string }> = {
   NEW: { label: "New inquiry", next: "SOURCING", action: "Start sourcing" },
   SOURCING: { label: "Sourcing", next: "READY_FOR_QUOTE", action: "Mark ready for quote" },
   READY_FOR_QUOTE: { label: "Ready for quote", next: "CLOSED", action: "Close RFQ" },
@@ -68,6 +83,7 @@ const date = (value: string | null) => value ? new Date(value + (value.includes(
 
 export function RfqWorkspace()
 {
+  const [confirmDialog, askConfirm] = useConfirmDialog();
   const params=useSearchParams();
   const deepRfq=params.get("rfqId"), quickCreate=params.get("create");
 
@@ -120,7 +136,8 @@ export function RfqWorkspace()
   {
     if (!showItem) return;
     let live=true;
-    json<{content:CatalogProduct[]}>('/api/products?status=ACTIVE&size=100&sort=modelName')
+    json<
+    {content:CatalogProduct[]}>('/api/products?status=ACTIVE&size=100&sort=modelName')
       .then(result=>
       {if(live)setCatalogProducts(result.content);})
       .catch(e=>
@@ -289,7 +306,7 @@ export function RfqWorkspace()
 
   async function removeItem(item: RfqItem)
   {
-    if (!selectedId || !window.confirm("Remove requirement line " + item.lineNumber + "?")) return;
+    if (!selectedId || !(await askConfirm({ title: "Remove requirement line " + item.lineNumber + "?", confirmLabel: "Remove line", tone: "danger" }))) return;
     setSaving(true); setMessage("");
     try
     {
@@ -368,7 +385,7 @@ export function RfqWorkspace()
     { setSaving(false); }
   }
 
-  return <div className="desk">
+  return <div className="desk">{confirmDialog}
     <aside className="desk-side">
       <Link className="desk-brand" href="/workspace" aria-label="SHL Operations home">
         <span className="desk-monogram">S</span><span><strong>SHL<span className="desk-mark">.</span></strong><small>INTERNATIONAL</small></span>
@@ -663,9 +680,11 @@ export function RfqWorkspace()
       </form></WorkspaceDialog></div>}
   </div>;
 }
-function Status({ stage }: { stage: Stage })
+function Status({ stage }:
+{ stage: Stage })
 { return <span className={"desk-stage stage-" + stage.toLowerCase()}><i />{stages[stage].label}</span>; }
-function Stat({ label, value, tint, icon }: { label: string; value?: number; tint: string; icon: string })
+function Stat({ label, value, tint, icon }:
+{ label: string; value?: number; tint: string; icon: string })
 {
   return <article className="desk-stat"><div><span>{label}</span><i className={"desk-stat-icon " + tint}>{icon}</i></div>
     <strong>{value === undefined ? "—" : value.toLocaleString()}</strong><small>Saved records</small></article>;

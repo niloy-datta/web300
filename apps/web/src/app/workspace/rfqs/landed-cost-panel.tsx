@@ -3,7 +3,8 @@ import { expireWorkspaceSession } from "@/lib/session-client";
 
 import {useCallback,useEffect,useState,type FormEvent} from "react";
 
-type Offer={
+type Offer=
+{
   id:string;
   itemId:string;
   productName:string;
@@ -13,7 +14,8 @@ type Offer={
   unit:string;
   unitPrice:number;
 };
-type Scenario={
+type Scenario=
+{
   id:string;
   source_revision_id:string;
   source_revision_number:number;
@@ -33,7 +35,8 @@ type Scenario={
   assumption_source:string;
   created_at:string;
 };
-type User={role:string};
+type User=
+{role:string};
 const root="/api/trading/rfqs/";
 
 async function load<T>(path:string,init?:RequestInit):Promise<T>
@@ -51,7 +54,8 @@ async function load<T>(path:string,init?:RequestInit):Promise<T>
   return response.json() as Promise<T>;
 }
 
-export function LandedCostPanel({rfqId,currency,offers}:{
+export function LandedCostPanel({rfqId,currency,offers}:
+{
   rfqId:string;
   currency:string;
   offers:Offer[];
