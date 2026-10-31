@@ -30,7 +30,7 @@ test("real browser login, mandatory MFA enrollment, recovery login and logout", 
   await page.getByLabel("Username", { exact: true }).fill(username);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.getByLabel("Authenticator or recovery code").fill(recovery[0]);
+  await page.getByLabel("Authenticator, recovery or IT setup code").fill(recovery[0]);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/workspace$/);
   await expect(page.getByRole("button", { name: "Jump to anything" })).toBeVisible();
@@ -176,8 +176,9 @@ for (const role of ["ADMIN", "MANAGEMENT", "BD", "SOURCING", "LOGISTICS", "FINAN
     if (["ADMIN","MANAGEMENT","BD","SOURCING"].includes(role))
     {
       const categories=await page.request.get("/api/products/categories");
-      const category=(await categories.json() as {id:string}[])[0];
-      const write=await page.request.post("/api/products",{data:{categoryId:category.id,modelName:unique(`${role} denied product`),specifications:[{fieldKey:"test_field",label:"Test field",value:"synthetic test value"}],applications:[],configurations:[],marketNotes:[],documents:[],supplierIds:[]},headers:{origin:"http://127.0.0.1:3107"}});
+      const category=(await categories.json() as
+      {id:string}[])[0];
+      const write=await page.request.post("/api/products",{data:{categoryId:category.id,modelName:unique(`${role} denied product`),specifications:[{fieldKey:"test_field",label:"Test field",value:"synthetic test value"}],applications:[],configurations:[],marketNotes:[],documents:[],supplierIds:[]},headers:{origin:new URL(page.url()).origin}});
       expect(write.status()).toBe(["ADMIN","MANAGEMENT","SOURCING"].includes(role)?201:403);
     }
   });

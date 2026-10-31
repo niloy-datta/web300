@@ -5,8 +5,10 @@ test("CRM registers a lead, records consent and independently converts the won o
 {
   const api = await apiFor();
   const company = unique("CRM buyer"), subject = unique("opportunity");
-  const customer = await json<{id: string}>(api, "/api/data/customers", "POST", { name: company });
-  const staff = await json<{id: string; username: string}[]>(api, "/api/enterprise/staff/options");
+  const customer = await json<
+  {id: string}>(api, "/api/data/customers", "POST", { name: company });
+  const staff = await json<
+  {id: string; username: string}[]>(api, "/api/enterprise/staff/options");
   const owner = staff.find(person => person.username === accounts().BD.username)!;
   await useRole(page);
   await page.goto("/workspace/growth/leads");
@@ -44,8 +46,11 @@ test("CRM registers a lead, records consent and independently converts the won o
   await conversion.getByLabel("Independent review decision/reason").fill("Synthetic independent reviewer checked customer and ownership");
   await conversion.getByRole("button", { name: "Approve and link records" }).click();
   await expect(conversion.getByText("Converted and linked", { exact: true })).toBeVisible();
-  const leads = await json<{content: {id: string}[]}>(api, "/api/growth/leads?q=" + encodeURIComponent(subject));
-  const result = await json<{rfqId: string; projectId: string}>(api, `/api/growth/leads/${leads.content[0].id}/conversion`);
+  const leads = await json<
+  {content:
+  {id: string}[]}>(api, "/api/growth/leads?q=" + encodeURIComponent(subject));
+  const result = await json<
+  {rfqId: string; projectId: string}>(api, `/api/growth/leads/${leads.content[0].id}/conversion`);
   expect(result.rfqId).toMatch(/^[0-9a-f-]{36}$/);
   expect(result.projectId).toMatch(/^[0-9a-f-]{36}$/);
   await api.dispose();
@@ -55,7 +60,8 @@ test("supplier references require an independent review and persist the decision
 {
   const api = await apiFor();
   const name = unique("compliance supplier");
-  const supplier = await json<{id: string}>(api, "/api/data/suppliers", "POST", { name, country: "CN" });
+  const supplier = await json<
+  {id: string}>(api, "/api/data/suppliers", "POST", { name, country: "CN" });
   await useRole(page, "SOURCING");
   await page.goto("/workspace/suppliers/compliance");
   await page.getByRole("textbox", { name: "Search suppliers" }).fill(name);
@@ -73,7 +79,9 @@ test("supplier references require an independent review and persist the decision
   await card.getByLabel("Review evidence and reason").fill("Synthetic independent review of supplied reference");
   await card.getByRole("button", { name: "Submit independent review" }).click();
   await expect(card.getByText("APPROVED", { exact: true })).toBeVisible();
-  const evidence = await json<{content: {reviewed_by: string}[]}>(api, `/api/supplier-compliance/suppliers/${supplier.id}/evidence`);
+  const evidence = await json<
+  {content:
+  {reviewed_by: string}[]}>(api, `/api/supplier-compliance/suppliers/${supplier.id}/evidence`);
   expect(evidence.content[0].reviewed_by).toBe(accounts().REVIEWER.username);
   await api.dispose();
 });
@@ -124,8 +132,12 @@ test("quote approval, PO matching, factory progress, logistics exceptions and fi
   await factory.getByLabel("Observed evidence / progress note").fill("Synthetic production progress observed");
   await factory.getByRole("button", { name: "Save status" }).click();
   await expect(factory.getByText("PRODUCTION START · IN_PROGRESS", { exact: true })).toBeVisible();
-  const orders = await json<{content: {id: string; reference: string}[]}>(api, `/api/enterprise/commerce/line-orders?rfqId=${fixture.rfq.id}`);
-  const order = await json<{purchaseOrders: {id: string}[]}>(api, `/api/enterprise/commerce/line-orders/${orders.content[0].id}`);
+  const orders = await json<
+  {content:
+  {id: string; reference: string}[]}>(api, `/api/enterprise/commerce/line-orders?rfqId=${fixture.rfq.id}`);
+  const order = await json<
+  {purchaseOrders:
+  {id: string}[]}>(api, `/api/enterprise/commerce/line-orders/${orders.content[0].id}`);
   const poId = order.purchaseOrders[0].id;
 
   await useRole(page, "LOGISTICS");
@@ -146,7 +158,9 @@ test("quote approval, PO matching, factory progress, logistics exceptions and fi
   await cases.getByRole("button", { name: "Open exception case" }).click();
   await expect(cases.getByRole("status")).toContainText("Exception case opened");
   await page.getByRole("button", { name: "Record departure", exact: true }).click();
-  const shipments = await json<{content: {id: string}[]}>(api, `/api/enterprise/logistics/line-shipments?salesOrderId=${orders.content[0].id}`);
+  const shipments = await json<
+  {content:
+  {id: string}[]}>(api, `/api/enterprise/logistics/line-shipments?salesOrderId=${orders.content[0].id}`);
   const shipmentId = shipments.content[0].id;
   await page.goto("/workspace/alerts");
   const alert = page.locator(".ax-item").filter({ hasText: "case requires operational review" });
@@ -169,8 +183,10 @@ test("quote approval, PO matching, factory progress, logistics exceptions and fi
 test("RFQ form creates a real inquiry and sourced landed-cost assumptions persist", async ({ page },testInfo) =>
 {
   const api = await apiFor();
-  const customer = await json<{id: string}>(api, "/api/data/customers", "POST", { name: unique("RFQ customer") });
-  const supplier = await json<{id: string}>(api, "/api/data/suppliers", "POST", { name: unique("RFQ source") });
+  const customer = await json<
+  {id: string}>(api, "/api/data/customers", "POST", { name: unique("RFQ customer") });
+  const supplier = await json<
+  {id: string}>(api, "/api/data/suppliers", "POST", { name: unique("RFQ source") });
   const subject = unique("browser inquiry");
   await useRole(page);
   await page.goto("/workspace/rfqs");
@@ -182,16 +198,19 @@ test("RFQ form creates a real inquiry and sourced landed-cost assumptions persis
   await form.getByLabel("Unit *", { exact: true }).fill("PCS");
   const saved = page.waitForResponse(response => response.request().method() === "POST" && response.url().endsWith("/api/trading/rfqs"));
   await form.getByRole("button", { name: "Create RFQ" }).click();
-  const rfq = await (await saved).json() as {id: string};
+  const rfq = await (await saved).json() as
+  {id: string};
   await expect(form).toHaveCount(0);
-  const item = await json<{id: string}>(api, `/api/trading/rfqs/${rfq.id}/items`, "POST", {
+  const item = await json<
+  {id: string}>(api, `/api/trading/rfqs/${rfq.id}/items`, "POST", {
     productName: "Synthetic RFQ plate", quantity: 10, unit: "PCS", hsCode: "7208",
   });
   await json(api, `/api/trading/rfqs/${rfq.id}/status`, "PATCH", { status: "SOURCING" });
   await json(api, `/api/trading/rfqs/${rfq.id}/line-offers`, "POST", {
     itemId: item.id, supplierId: supplier.id, unitPrice: 100, moq: 1, leadDays: 10, incoterm: "FOB",
   });
-  const alternative=await json<{id:string}>(api,"/api/data/suppliers","POST",{name:unique("comparison supplier"),country:"CN"});
+  const alternative=await json<
+  {id:string}>(api,"/api/data/suppliers","POST",{name:unique("comparison supplier"),country:"CN"});
   await json(api,`/api/trading/rfqs/${rfq.id}/line-offers`,"POST",{itemId:item.id,supplierId:alternative.id,unitPrice:115,moq:1,leadDays:7,incoterm:"FOB"});
   await page.reload();
   await page.getByPlaceholder("Search RFQ, product, customer…").fill(subject);
@@ -206,7 +225,8 @@ test("RFQ form creates a real inquiry and sourced landed-cost assumptions persis
   await expect(landed.getByRole("status")).toContainText("Cost assumption saved");
   await expect(page.locator(".nx-comparison tbody tr")).toHaveCount(2);
   await testInfo.attach("rfq-comparison.png",{body:await page.screenshot({fullPage:true}),contentType:"image/png"});
-  const scenarios = await json<{estimated_total: number}[]>(api, `/api/trading/rfqs/${rfq.id}/landed-cost`);
+  const scenarios = await json<
+  {estimated_total: number}[]>(api, `/api/trading/rfqs/${rfq.id}/landed-cost`);
   expect(Number(scenarios[0].estimated_total)).toBe(1017);
   await api.dispose();
 });

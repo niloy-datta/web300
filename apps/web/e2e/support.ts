@@ -4,7 +4,8 @@ import { resolve } from "node:path";
 import { expect, request, type APIRequestContext, type Page } from "@playwright/test";
 
 export type Role = "ADMIN" | "MANAGEMENT" | "BD" | "SOURCING" | "LOGISTICS" | "FINANCE";
-export type Account = { username: string; password: string; cookie: string; state: string };
+export type Account =
+{ username: string; password: string; cookie: string; state: string };
 export type Accounts = Record<Role | "REVIEWER", Account>;
 export const authDir = resolve(process.cwd(), "e2e/.auth");
 export const baseURL = process.env.SHL_TEST_BASE_URL || "http://127.0.0.1:3107";
@@ -60,20 +61,27 @@ export async function noPageOverflow(page: Page)
 
 export async function seedQuote(api: APIRequestContext)
 {
-  const customer = await json<{id: string}>(api, "/api/data/customers", "POST", { name: unique("buyer"), country: "BD" });
-  const supplier = await json<{id: string; name: string}>(api, "/api/data/suppliers", "POST", { name: unique("supplier"), country: "CN" });
-  const rfq = await json<{id: string}>(api, "/api/trading/rfqs", "POST", {
+  const customer = await json<
+  {id: string}>(api, "/api/data/customers", "POST", { name: unique("buyer"), country: "BD" });
+  const supplier = await json<
+  {id: string; name: string}>(api, "/api/data/suppliers", "POST", { name: unique("supplier"), country: "CN" });
+  const rfq = await json<
+  {id: string}>(api, "/api/trading/rfqs", "POST", {
     customerId: customer.id, subject: unique("RFQ"), details: "Synthetic browser workflow", quantity: 10, unit: "PCS", currency: "USD",
   });
-  const item = await json<{id: string}>(api, `/api/trading/rfqs/${rfq.id}/items`, "POST", {
+  const item = await json<
+  {id: string}>(api, `/api/trading/rfqs/${rfq.id}/items`, "POST", {
     productName: "Synthetic steel plate", specifications: "Test-only specification", hsCode: "7208", quantity: 10,
     unit: "PCS", targetUnitPrice: null, originCountry: "CN", targetDestination: "BD",
   });
   await json(api, `/api/trading/rfqs/${rfq.id}/status`, "PATCH", { status: "SOURCING" });
-  const source = await json<{id: string}>(api, `/api/trading/rfqs/${rfq.id}/line-offers`, "POST", {
+  const source = await json<
+  {id: string}>(api, `/api/trading/rfqs/${rfq.id}/line-offers`, "POST", {
     itemId: item.id, supplierId: supplier.id, unitPrice: 100, moq: 1, leadDays: 10, incoterm: "FOB", port: "Shanghai", notes: "Synthetic supplier price",
   });
-  const draft = await json<{quote: {id: string}}>(api, "/api/enterprise/commerce/line-quotes", "POST", {
+  const draft = await json<
+  {quote:
+  {id: string}}>(api, "/api/enterprise/commerce/line-quotes", "POST", {
     rfqId: rfq.id, items: [{ itemId: item.id, sourceRevisionId: source.id, sellUnitPrice: 125 }],
   });
   return { customer, supplier, rfq, item, quote: draft.quote };
