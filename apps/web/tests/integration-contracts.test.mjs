@@ -26,6 +26,7 @@ function load(relative, { cookie, fetch = () =>
     {
       if (name === "next/headers") return { cookies: async () => ({ get: () => ({ value: cookie }) }) };
       if (name === "@/lib/session") return load("lib/session.ts", { cookie, fetch });
+      if (name === "@/lib/relay") return load("lib/relay.ts", { cookie, fetch });
       return require(name);
     },
   };
@@ -44,6 +45,19 @@ const routes = [
   ["trading", `rfqs/${uuid}/landed-cost`, "POST"],
   ["enterprise", `commerce/line-quotes/${uuid}/documents/quotation.pdf`, "GET"],
   ["enterprise", `commerce/line-quotes/${uuid}/documents/preview.pdf`, "GET"],
+  ["enterprise", "access-control/permissions", "GET"],
+  ["enterprise", "access-control/users", "GET"],
+  ["enterprise", `access-control/users/${uuid}/overrides`, "POST"],
+  ["enterprise", "access-control/audit", "GET"],
+  ["enterprise", "documents/folders", "GET"],
+  ["enterprise", "documents", "GET"],
+  ["enterprise", "documents/metrics", "GET"],
+  ["enterprise", `documents/${uuid}/versions`, "GET"],
+  ["enterprise", "documents/upload", "POST"],
+  ["enterprise", `documents/${uuid}/token`, "POST"],
+  ["enterprise", `documents/${uuid}/restore`, "POST"],
+  ["enterprise", `documents/${uuid}`, "DELETE"],
+  ["enterprise", `documents/${uuid}/permanent`, "DELETE"],
 ];
 
 for (const [area, path, method] of routes)
@@ -81,6 +95,69 @@ for (const [area, path, method] of routes)
     assert.deepEqual(await response.json(), { error: "Role denied" });
   });
 }
+
+test("document vault no-content responses (delete, purge, share) are relayed as 204, not 503", async () =>
+{
+  const file = "app/api/enterprise/[...path]/route.ts";
+  for (const [path, method] of [[`documents/${uuid}`, "DELETE"], [`documents/${uuid}/permanent`, "DELETE"],
+    [`documents/${uuid}/share`, "POST"], [`documents/${uuid}/shares/${uuid}`, "DELETE"]])
+    {
+    const handler = load(file, { cookie: token, fetch: async () => new Response(null, { status: 204 }) });
+    const response = await handler[method](new Request(`http://localhost:3000/api/enterprise/${path}`, {
+      method, headers: { origin: "http://localhost:3000", "content-type": "application/json" },
+      ...(method === "POST" ? { body: "{}" } : {}),
+    }), { params: Promise.resolve({ path: path.split("/") }) });
+    assert.equal(response.status, 204, `${method} ${path}`);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(await response.text(), "");
+  }
+});
+
+test("every proxied route relays null-body, client-error, server-error and outage responses faithfully", async () =>
+{
+  const request = (area, path, method) => new Request(`http://localhost:3000/api/${area}/${path}`, {
+    method, headers: { origin: "http://localhost:3000", "content-type": "application/json" },
+    ...(method === "GET" ? {} : { body: "{}" }),
+  });
+  for (const [area, path, method] of routes)
+  {
+    const file = `app/api/${area}/[...path]/route.ts`;
+    const context = { params: Promise.resolve({ path: path.split("/") }) };
+    const label = `${method} ${area}/${path}`;
+    for (const status of [204, 205])
+    {
+      const response = await load(file, { cookie: token, fetch: async () => new Response(null, { status }) })[method](
+        request(area, path, method), context);
+      assert.equal(response.status, status, `${label}: ${status} must not become 503`);
+      assert.equal(await response.text(), "");
+    }
+    for (const status of [400, 401, 403, 404, 409, 410, 413, 429, 500, 502, 504])
+    {
+      const response = await load(file, { cookie: token, fetch: async () =>
+        new Response(JSON.stringify({ error: "upstream " + status }), { status, headers: { "content-type": "application/json" } }),
+      })[method](request(area, path, method), context);
+      assert.equal(response.status, status, `${label}: upstream ${status}`);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+    }
+    const outage = await load(file, { cookie: token, fetch: async () =>
+    { throw new TypeError("fetch failed"); } })[method](
+      request(area, path, method), context);
+    assert.equal(outage.status, 503, `${label}: unreachable upstream`);
+  }
+});
+
+test("single-resource BFF routes relay 204 without a body instead of 503", async () =>
+{
+  const empty = async () => new Response(null, { status: 204 });
+  const plain = [["app/api/alerts/route.ts", () => undefined], ["app/api/command-center/route.ts", () => undefined],
+    ["app/api/workspace-overview/route.ts", () => new Request("http://localhost:3000/api/workspace-overview")],
+    ["app/api/products/route.ts", () => new Request("http://localhost:3000/api/products")]];
+  for (const [file, request] of plain)
+  {
+    const response = await load(file, { cookie: token, fetch: empty }).GET(request());
+    assert.equal(response.status, 204, file);
+  }
+});
 
 test("session tokens and CSRF authority reject malformed values and forged hosts", async () =>
 {
@@ -120,6 +197,40 @@ test("login distinguishes unavailable service from rejected credentials and keep
   assert.equal((await response.json()).token, undefined);
   assert.match(response.headers.get("set-cookie"), /HttpOnly/);
   assert.match(response.headers.get("set-cookie"), /SameSite=strict/i);
+});
+
+test("login forwards only a well-formed device proof and relays known device states without a session", async () =>
+{
+  let forwarded;
+  const proof = { publicKey: "A".repeat(120), challengeId: "0b4f7a52-7a3e-4f43-9b7e-2f6a3c1d9e10",
+    signature: "B".repeat(86), name: "Windows · Chrome", browser: "Chrome", os: "Windows", mobile: false,
+    injected: "dropped" };
+  const request = (device) => new Request("http://localhost:3000/api/auth/login", {
+    method: "POST", headers: { origin: "http://localhost:3000", "content-type": "application/json" },
+    body: JSON.stringify({ username: "synthetic_admin", password: "synthetic-test-password", device }),
+  });
+  const pending = await load("app/api/auth/login/route.ts", { fetch: async (_url, init) =>
+  {
+    forwarded = JSON.parse(init.body);
+    return new Response(JSON.stringify({ deviceState: "PENDING_APPROVAL" }),
+      { status: 403, headers: { "X-SHL-Device-State": "PENDING_APPROVAL" } });
+  } }).POST(request(proof));
+  assert.equal(pending.status, 403);
+  assert.deepEqual(await pending.json(), { deviceState: "PENDING_APPROVAL" });
+  assert.equal(pending.headers.get("set-cookie"), null);
+  assert.equal(forwarded.device.injected, undefined);
+  assert.equal(forwarded.device.challengeId, proof.challengeId);
+
+  await load("app/api/auth/login/route.ts", { fetch: async (_url, init) =>
+  {
+    forwarded = JSON.parse(init.body); return new Response("{}", { status: 401 });
+  } }).POST(request({ publicKey: "x".repeat(500), challengeId: "c", signature: "s" }));
+  assert.equal(forwarded.device, undefined);
+
+  const unknown = await load("app/api/auth/login/route.ts", { fetch: async () =>
+    new Response("{}", { status: 403, headers: { "X-SHL-Device-State": "SOMETHING_ELSE" } }),
+  }).POST(request(undefined));
+  assert.equal(unknown.status, 503);
 });
 
 test("failed server-side revocation leaves the browser session available for retry", async () =>
@@ -222,7 +333,7 @@ test("enterprise proxy forwards commercial PDF binary buffer with appropriate he
    headers: { origin: "http://localhost:3000" }
  });
 
- const dummyPdfBytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34]); 
+ const dummyPdfBytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34]);
  const handler = load(file, {
    cookie: token,
    fetch: async (url, options) =>
@@ -278,12 +389,12 @@ test("partner-intelligence proxy forwards directory queries, overview, and impor
   assert.equal(data.totalSourceRows, 39916);
   assert.equal(data.countryCoverageCount, 42);
 
-  
+  // Test unauthenticated rejection
   const unauthHandler = load(file, { cookie: null });
   const unauthResp = await unauthHandler.GET(req, context);
   assert.equal(unauthResp.status, 401);
 
-  
+
   const badContext = { params: Promise.resolve({ path: ["invalid", "path"] }) };
   const badResp = await handler.GET(req, badContext);
   assert.equal(badResp.status, 404);
