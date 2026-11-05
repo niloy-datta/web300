@@ -1,0 +1,14 @@
+.page
+{ min-height: 100vh; background: #0a0f1c; color: #f8fafc; padding: 64px 24px; }
+.page article
+{ max-width: 780px; margin: 0 auto; }
+.page h1
+{ color: #d4af37; font-size: clamp(2.3rem, 6vw, 4rem); margin: 32px 0 12px; }
+.page h2
+{ color: #f4d03f; font-size: 1.35rem; margin: 34px 0 10px; }
+.page p
+{ color: rgba(255,255,255,.78); margin-bottom: 14px; }
+.page a
+{ color: #f4d03f; }
+.back
+{ display: inline-block; padding: 10px 0; }
