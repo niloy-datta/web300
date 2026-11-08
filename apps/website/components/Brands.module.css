@@ -1,0 +1,207 @@
+.brandsSection
+{
+  --cyan: #55e6ff;
+  --gold: #e8c35a;
+  position: relative;
+  overflow: hidden;
+  padding: 44px 0 48px;
+  border-top: 1px solid rgba(85, 230, 255, 0.12);
+  border-bottom: 1px solid rgba(232, 195, 90, 0.12);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(85,230,255,.055), transparent 38%),
+    linear-gradient(180deg, #07101b 0%, #060c15 100%);
+}
+
+.brandsSection::before,
+.brandsSection::after
+{
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(12px, 2vw, 26px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.brandsSection::before
+{
+  left: 0;
+  background: linear-gradient(90deg, #07101b 14%, transparent);
+}
+
+.brandsSection::after
+{
+  right: 0;
+  background: linear-gradient(-90deg, #07101b 14%, transparent);
+}
+
+.topLine
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto 24px;
+}
+
+.label
+{
+  margin: 0;
+  color: rgba(255,255,255,.88);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+
+.labelSpark
+{
+  margin-left: .75rem;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(232, 195, 90, .7);
+}
+
+.signal
+{
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.signal:last-child
+{
+  transform: rotate(180deg);
+}
+
+.marquee
+{
+  overflow: hidden;
+  width: min(1000px, calc(100% - 36px));
+  margin-inline: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent);
+}
+
+.track
+{
+  display: flex;
+  width: max-content;
+  animation: partnerFlow 32s linear infinite;
+  will-change: transform;
+}
+
+.group
+{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.brandCard
+{
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 104px;
+  padding: 12px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8fafc, #e9eff4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 12px 30px rgba(0,0,0,.22);
+  transition: transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.brandCard::after
+{
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 25%, rgba(85,230,255,.1), transparent 62%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+}
+
+.brandCard:hover
+{
+  transform: translateY(-4px);
+  border-color: rgba(85,230,255,.28);
+  background: linear-gradient(145deg, #ffffff, #eef7fb);
+  box-shadow: 0 16px 42px rgba(0,0,0,.26);
+}
+
+.brandCard:hover::after
+{
+  transform: translateX(120%);
+}
+
+.brandLogo
+{
+  position: relative;
+  z-index: 1;
+  max-width: 184px;
+  max-height: 70px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: saturate(1.04);
+  opacity: 1;
+  transition: filter .3s ease, opacity .3s ease, transform .3s ease;
+}
+
+.brandCard:hover .brandLogo
+{
+  filter: saturate(1.05) brightness(1.08);
+  opacity: 1;
+  transform: scale(1.035);
+}
+
+@keyframes partnerFlow {
+  from
+  { transform: translateX(0); }
+  to
+  { transform: translateX(-50%); }
+}
+
+@media (max-width: 720px)
+{
+  .brandsSection
+  { padding: 34px 0 38px; }
+  .topLine
+  { margin-bottom: 19px; gap: 10px; }
+  .signal
+  { width: 20px; }
+  .label
+  { font-size: .78rem; letter-spacing: .07em; }
+  .marquee
+  { width: min(640px, calc(100% - 24px)); }
+  .group
+  { gap: 12px; padding-right: 12px; }
+  .brandCard
+  { width: 176px; height: 84px; padding: 8px 12px; border-radius: 14px; }
+  .brandLogo
+  { max-width: 150px; max-height: 56px; }
+  .track
+  { animation-duration: 25s; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+  .track
+  { animation: partnerFlow 32s linear infinite !important; }
+}
+
+
+:global(html[data-theme='light']) .brandsSection
+{ background: linear-gradient(180deg, #fff, #f0f5f8); border-top-color: #dbe5e9; border-bottom-color: #dbe5e9; }
+:global(html[data-theme='light']) .label
+{ color: #5c6e81; }
+:global(html[data-theme='light']) .brandCard
+{ background: linear-gradient(145deg, #fff, #f3f7f9); border-color: #dbe4eb; box-shadow: 0 7px 21px rgba(18,42,62,.07); }
