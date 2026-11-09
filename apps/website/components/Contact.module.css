@@ -1,0 +1,440 @@
+
+.contact
+{
+  padding: var(--section-padding);
+  background: var(--navy-dark);
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.contact::before
+{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 15, 28, 0.85);
+}
+
+.container
+{
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.title
+{
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.subtitle
+{
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+
+.frameContainer
+{
+  position: relative;
+  padding: 60px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+
+.frameContainer::before,
+.frameContainer::after,
+.frameContainer .cornerTopRight,
+.frameCont.cornerBottomLeft
+{
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--gold-primary);
+}
+
+.frameContainer::before
+{
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.frameContainer::after
+{
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+
+.decorativeCorners
+{
+  pointer-events: none;
+}
+
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR
+{
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 3px solid;
+  border-image: linear-gradient(135deg, #d4af37, #ffd700) 1;
+}
+
+.cornerTL
+{
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.cornerTR
+{
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.cornerBL
+{
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.cornerBR
+{
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+.contentWrapper
+{
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-top: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.formContainer
+{
+  flex: none;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 45px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.formTitle
+{
+  font-size: 1.6rem;
+  color: var(--gold-primary);
+  margin-bottom: 30px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.inputGroup
+{
+  margin-bottom: 20px;
+}
+
+.formGrid
+{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.inputGroup label
+{
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  margin-bottom: 7px;
+}
+
+.input,
+.textarea
+{
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+  color: var(--white);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder,
+.textarea::placeholder
+{
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input:focus,
+.textarea:focus
+{
+  outline: none;
+  border-color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.textarea
+{
+  min-height: 140px;
+  resize: vertical;
+}
+
+.submitBtn
+{
+  width: 100%;
+  padding: 16px;
+  background: var(--gradient-gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-gold);
+}
+
+.submitBtn:hover
+{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+}
+
+.submitBtn:disabled
+{
+  cursor: wait;
+  opacity: 0.75;
+  transform: none;
+}
+
+.consent
+{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  margin: 0 0 20px;
+}
+
+.consent input
+{ margin-top: 5px; }
+.consent a, .formMessage a, .infoContent a
+{ color: var(--gold-primary); }
+.formMessage
+{ min-height: 28px; margin-top: 14px; color: #86efac; }
+.formMessage.error
+{ color: #fca5a5; }
+.honeypot
+{ position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+
+.infoContainer
+{
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.infoCard
+{
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 25px 30px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+.infoCard:hover
+{
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.iconWrapper
+{
+  width: 55px;
+  height: 55px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.infoContent h4
+{
+  color: var(--white);
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.infoContent p
+{
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mapCard
+{
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 0;
+  background: rgba(255, 255, 255, .05);
+}
+
+.mapHeading
+{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.mapHeading h3
+{ color: var(--white); font-size: .9rem; margin: 0; }
+.mapHeading a
+{ flex-shrink: 0; color: var(--gold-primary); font-size: .8rem; font-weight: 700; text-decoration: none; }
+.mapHeading a:hover
+{ text-decoration: underline; }
+.officeMap
+{ display: block; width: 100%; height: 205px; border: 0; filter: saturate(.8); }
+
+.supportNote
+{
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+
+@media (max-width: 900px)
+{
+  .frameContainer
+  {
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 600px)
+{
+  .formGrid
+  { grid-template-columns: 1fr; }
+  .formContainer
+  { padding: 28px 20px; }
+}
+
+@media (max-width: 520px)
+{ .officeMap
+{ height: 230px; } }
+
+
+:global(html[data-theme='light']) .contact
+{ background-color: #f4f8fa; }
+:global(html[data-theme='light']) .frameContainer
+{ background: rgba(244,248,251,.94); border-color: #dfc993; }
+:global(html[data-theme='light']) .formContainer
+{ background: #fff; border-color: #dce7ed; box-shadow: 0 12px 29px rgba(17,39,56,.09); }
+:global(html[data-theme='light']) .formTitle
+{ color: #8c6620; }
+:global(html[data-theme='light']) .inputGroup
+{ color: #2b4556; }
+:global(html[data-theme='light']) .input
+{ background: #f8fbfd; border-color: #cbdbe4; color: #1e3549; }
+:global(html[data-theme='light']) .textarea
+{ background: #f8fbfd; border-color: #cbdbe4; color: #1e3549; }
+:global(html[data-theme='light']) .consent
+{ color: #4d6575; }
+:global(html[data-theme='light']) .infoCard
+{ background: #fff; border-color: #dee8ed; box-shadow: 0 9px 25px rgba(18,42,61,.07); }
+:global(html[data-theme='light']) .infoContent
+{ color: #2b4254; }
+:global(html[data-theme='light']) .supportNote
+{ color: #597084; }
+:global(html[data-theme='light']) .subtitle
+{ color: #d7e3ed; }
+:global(html[data-theme='light']) .formMessage
+{ color: #17653e; }
+
+
+
+:global(html[data-theme='light']) .inputGroup label
+{ color: #2b4658; }
+:global(html[data-theme='light']) .input::placeholder,
+:global(html[data-theme='light']) .textarea::placeholder
+{ color: #697c8a; }
+:global(html[data-theme='light']) .infoContent h3
+{ color: #234155; }
+:global(html[data-theme='light']) .infoContent p
+{ color: #506979; }
+:global(html[data-theme='light']) .infoContent a
+{ color: #176c7b; }
+:global(html[data-theme='light']) .mapCard
+{ background: #fff; border-color: #dee8ed; }
+:global(html[data-theme='light']) .mapHeading h3
+{ color: #234155; }
+:global(html[data-theme='light']) .mapHeading p
+{ color: #506979; }
+:global(html[data-theme='light']) .mapHeading a
+{ color: #176c7b; }
