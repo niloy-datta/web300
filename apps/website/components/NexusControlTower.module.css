@@ -1,0 +1,693 @@
+.section
+{
+  --cyan: #55e6ff;
+  --gold: #e8c35a;
+  position: relative;
+  padding: 120px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(85,230,255,.08), transparent 22%),
+    radial-gradient(circle at 15% 80%, rgba(232,195,90,.06), transparent 24%),
+    #070c15;
+}
+
+.section::before
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 58px 58px;
+}
+
+.shell
+{
+  position: relative;
+  width: min(1400px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.heading
+{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 50px;
+}
+
+.eyebrow
+{
+  margin: 0 0 14px;
+}
+
+.heading h2
+{
+  margin: 0;
+}
+
+.lede
+{
+  margin: 0;
+  color: rgba(255,255,255,.58);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.tower
+{
+  display: grid;
+  grid-template-columns: 1.18fr .82fr;
+  min-height: 680px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 28px;
+  background: #08111d;
+  box-shadow: 0 42px 120px rgba(0,0,0,.34);
+}
+
+.mapPanel
+{
+  position: relative;
+  min-height: 680px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(85,230,255,.08), transparent 45%),
+    var(--map-image) center / contain no-repeat,
+    #06101b;
+}
+
+.mapShade
+{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6,16,27,.2), rgba(6,16,27,.02)),
+    linear-gradient(180deg, rgba(6,16,27,.18), rgba(6,16,27,.82));
+}
+
+.crosshair
+{
+  position: absolute;
+  left: 48%;
+  top: 45%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(85,230,255,.11);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.crosshair::before,
+.crosshair::after
+{
+  content: '';
+  position: absolute;
+  background: rgba(85,230,255,.11);
+}
+
+.crosshair::before
+{ width: 1px; height: 240px; left: 50%; top: -30px; }
+.crosshair::after
+{ height: 1px; width: 240px; top: 50%; left: -30px; }
+
+.nodeChina,
+.nodeEurope,
+.nodeMiddleEast,
+.nodeAfrica
+{
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  color: rgba(255,255,255,.76);
+  background: rgba(5,12,20,.72);
+  backdrop-filter: blur(10px);
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.nodeChina
+{ left: 69%; top: 43%; color: #061019; background: var(--cyan); border-color: transparent; }
+.nodeEurope
+{ left: 45%; top: 27%; }
+.nodeMiddleEast
+{ left: 49%; top: 48%; }
+.nodeAfrica
+{ left: 42%; top: 61%; }
+
+.nodeChina span,
+.nodeEurope span,
+.nodeMiddleEast span,
+.nodeAfrica span
+{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.signalOne,
+.signalTwo
+{
+  position: absolute;
+  z-index: 2;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--cyan), var(--gold), transparent);
+  box-shadow: 0 0 18px rgba(85,230,255,.25);
+  animation: signal 2.6s ease-in-out infinite;
+}
+
+.signalOne
+{ left: 53%; top: 48%; width: 210px; transform: rotate(-12deg); }
+.signalTwo
+{ left: 49%; top: 55%; width: 250px; transform: rotate(12deg); animation-delay: .8s; }
+
+.mapHud
+{
+  position: absolute;
+  z-index: 4;
+  left: 24px;
+  top: 24px;
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid rgba(85,230,255,.18);
+  border-radius: 12px;
+  background: rgba(4,10,18,.64);
+  backdrop-filter: blur(16px);
+}
+
+.mapHud span
+{
+  color: rgba(255,255,255,.37);
+  font-size: .59rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+
+.mapHud strong
+{
+  color: var(--cyan);
+  font-size: .8rem;
+  letter-spacing: .1em;
+}
+
+.mapLegend
+{
+  position: absolute;
+  z-index: 4;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 18px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  color: rgba(255,255,255,.48);
+  background: rgba(4,10,18,.68);
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.mapLegend span
+{ display: flex; align-items: center; gap: 7px; }
+
+.legendOrigin,
+.legendRoute
+{
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(85,230,255,.4);
+}
+
+.legendRoute
+{ background: var(--gold); }
+
+.controlPanel
+{
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: linear-gradient(180deg, #0a1421, #080f19);
+  border-left: 1px solid rgba(255,255,255,.08);
+}
+
+.tabs
+{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.tab,
+.activeTab
+{
+  min-width: 0;
+  padding: 13px 8px;
+  text-align: left;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.tab
+{
+  color: rgba(255,255,255,.58);
+  border: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.025);
+}
+
+.activeTab
+{
+  color: #061019;
+  border: 1px solid transparent;
+  background: var(--cyan);
+  box-shadow: 0 10px 28px rgba(85,230,255,.13);
+}
+
+.tab span,
+.activeTab span,
+.tab small,
+.activeTab small
+{ display: block; }
+
+.tab span,
+.activeTab span
+{ font-weight: 900; font-size: .76rem; }
+.tab small,
+.activeTab small
+{ margin-top: 4px; opacity: .62; font-size: .55rem; }
+
+.routeCard
+{
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(232,195,90,.16);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(232,195,90,.08), rgba(255,255,255,.02));
+}
+
+.routeMeta span
+{
+  color: var(--gold);
+  font-size: .6rem;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.routeMeta strong
+{
+  display: block;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 1.04rem;
+}
+
+.routeCard p
+{
+  margin: 13px 0 0;
+  color: rgba(255,255,255,.5);
+  font-size: .82rem;
+  line-height: 1.65;
+}
+
+.milestones
+{
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.milestone
+{
+  display: grid;
+  grid-template-columns: 34px 1fr 24px;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 11px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  background: rgba(255,255,255,.02);
+}
+
+.stepIndex
+{
+  color: rgba(85,230,255,.62);
+  font-size: .66rem;
+  font-weight: 900;
+}
+
+.milestone small
+{
+  display: block;
+  color: rgba(255,255,255,.28);
+  font-size: .53rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.milestone strong
+{
+  display: block;
+  margin-top: 3px;
+  color: rgba(255,255,255,.78);
+  font-size: .76rem;
+}
+
+.stepState
+{ color: var(--cyan); opacity: .55; }
+
+.quoteAction
+{
+  margin-top: auto;
+  padding: 15px 16px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #061019;
+  background: linear-gradient(135deg, #fff2b0, var(--gold));
+  font-size: .82rem;
+  font-weight: 900;
+  transition: transform .22s ease;
+}
+
+.quoteAction:hover
+{ transform: translateY(-2px); }
+
+@keyframes signal { 0%, 100%
+{ opacity: .2; } 50%
+{ opacity: 1; } }
+
+.radarSvg
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.radarRing
+{
+  fill: none;
+  stroke: rgba(85, 230, 255, .09);
+  stroke-width: 1;
+}
+
+.radarRingOuter
+{
+  fill: none;
+  stroke: rgba(85, 230, 255, .06);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.radarAxis
+{
+  stroke: rgba(85, 230, 255, .08);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.corridorTrack
+{
+  fill: none;
+  stroke: rgba(255, 255, 255, .15);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.corridorTrackSecondary
+{
+  fill: none;
+  stroke: rgba(255, 255, 255, .1);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.corridorBeamOcean
+{
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 80 180;
+  animation: radarBeamFlow 4s linear infinite;
+}
+
+.corridorBeamAir
+{
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 50 140;
+  animation: radarBeamFlow 3s linear infinite;
+}
+
+.corridorBeamRail
+{
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 40 120;
+  animation: radarBeamFlow 5s linear infinite;
+}
+
+.corridorBeamRoad
+{
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 30 90;
+  animation: radarBeamFlow 4.5s linear infinite;
+}
+
+@keyframes radarBeamFlow {
+  from
+  { stroke-dashoffset: 260; }
+  to
+  { stroke-dashoffset: 0; }
+}
+
+.originBeacon
+{
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 8px rgba(85, 230, 255, .8));
+}
+
+.waypointBeacon
+{
+  fill: rgba(255, 255, 255, .7);
+}
+
+.destBeacon
+{
+  fill: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(232, 195, 90, .8));
+}
+
+.telemetryBar
+{
+  position: absolute;
+  z-index: 4;
+  left: 24px;
+  right: 24px;
+  bottom: 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(85, 230, 255, .14);
+  border-radius: 12px;
+  background: rgba(4, 10, 18, .76);
+  backdrop-filter: blur(16px);
+}
+
+.telemetryItem small
+{
+  display: block;
+  color: rgba(85, 230, 255, .7);
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.telemetryItem span
+{
+  display: block;
+  margin-top: 3px;
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px)
+{
+  .heading
+  { grid-template-columns: 1fr; gap: 22px; }
+  .tower
+  { grid-template-columns: 1fr; }
+  .mapPanel
+  { min-height: 560px; }
+  .controlPanel
+  { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+  .quoteAction
+  { margin-top: 22px; }
+}
+
+@media (max-width: 680px)
+{
+  .section
+  { padding: 86px 0; }
+  .shell
+  { width: min(100% - 30px, 1400px); }
+  .tower
+  { border-radius: 20px; }
+  .mapPanel
+  { min-height: 430px; }
+  .tabs
+  { grid-template-columns: repeat(2, 1fr); }
+  .mapLegend
+  { flex-direction: column; gap: 7px; }
+  .nodeEurope
+  { left: 34%; top: 25%; }
+  .nodeMiddleEast
+  { left: 38%; top: 48%; }
+  .nodeAfrica
+  { left: 31%; top: 63%; }
+  .nodeChina
+  { left: 65%; top: 43%; }
+  .telemetryBar
+  { grid-template-columns: 1fr; bottom: 74px; padding: 10px 12px; gap: 8px; }
+}
+
+
+:global(html[data-theme='light']) .section
+{ background: radial-gradient(circle at 80% 15%, #e9f5f5, transparent 36%), #f6f9fc; }
+:global(html[data-theme='light']) .heading
+{ color: #192f42; }
+:global(html[data-theme='light']) .lede
+{ color: #5d7386; }
+:global(html[data-theme='light']) .tower
+{ background: #fff; border-color: #dce6ec; box-shadow: 0 18px 48px rgba(20,46,65,.11); }
+:global(html[data-theme='light']) .mapPanel
+{ background: #e5eff3; }
+:global(html[data-theme='light']) .mapShade
+{ background: linear-gradient(180deg, transparent, rgba(238,244,248,.6)); }
+:global(html[data-theme='light']) .mapHud
+{ background: rgba(255,255,255,.88); color: #233e50; border-color: #dce5eb; }
+:global(html[data-theme='light']) .mapLegend
+{ color: #435b6b; }
+:global(html[data-theme='light']) .controlPanel
+{ background: #fff; }
+:global(html[data-theme='light']) .tab
+{ background: #f1f5f7; color: #3a5767; border-color: #dee6ec; }
+:global(html[data-theme='light']) .activeTab
+{ background: #0d6172; color: #fff; border-color: #0d6172; }
+:global(html[data-theme='light']) .routeCard
+{ background: #f8fafb; border-color: #dfe6eb; }
+:global(html[data-theme='light']) .routeMeta
+{ color: #5b7182; }
+:global(html[data-theme='light']) .milestone
+{ color: #364d60; }
+:global(html[data-theme='light']) .stepIndex
+{ color: #8d6c28; }
+:global(html[data-theme='light']) .stepState
+{ color: #3d6271; }
+
+
+
+:global(html[data-theme='light']) .heading h2
+{ color: #162f42; }
+:global(html[data-theme='light']) .mapHud span
+{ color: #526a7c; }
+:global(html[data-theme='light']) .routeMeta strong
+{ color: #223c4f; }
+:global(html[data-theme='light']) .routeCard p
+{ color: #526c7d; }
+:global(html[data-theme='light']) .milestone small
+{ color: #627789; }
+:global(html[data-theme='light']) .milestone strong
+{ color: #2b4659; }
+:global(html[data-theme='light']) .nodeEurope,
+:global(html[data-theme='light']) .nodeMiddleEast,
+:global(html[data-theme='light']) .nodeAfrica
+{ color: #173b4a; background: #f7fafae8; border-color: #d7e4e8; }
+:global(html[data-theme='light']) .telemetryBar
+{ background: rgba(255, 255, 255, .92); border-color: #dce5eb; }
+:global(html[data-theme='light']) .telemetryItem small
+{ color: #0d6172; }
+:global(html[data-theme='light']) .telemetryItem span
+{ color: #1a3348; }
+:global(html[data-theme='light']) .corridorTrack
+{ stroke: rgba(0, 0, 0, .15); }
+:global(html[data-theme='light']) .radarRing,
+:global(html[data-theme='light']) .radarRingOuter,
+:global(html[data-theme='light']) .radarAxis
+{ stroke: rgba(13, 97, 114, .12); }
+
+
+
+.tower
+{
+  position: relative;
+  isolation: isolate;
+  --shl-beam-core: rgba(102, 213, 228, .88);
+  --shl-beam-trail: rgba(102, 213, 228, .12);
+}
+.tower::after
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--shl-border-angle),
+    transparent 0deg 255deg,
+    var(--shl-beam-trail) 282deg,
+    var(--shl-beam-core) 306deg,
+    var(--shl-beam-trail) 330deg,
+    transparent 354deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  z-index: 2;
+}
+.tower:hover::after, .tower:focus-within::after
+{
+  opacity: .8;
+  animation: shl-border-orbit 10s linear infinite;
+}
+:global(html[data-theme='light']) .tower
+{
+  --shl-beam-core: rgba(24, 117, 135, .88);
+  --shl-beam-trail: rgba(24, 117, 135, .14);
+}
+@media (prefers-reduced-motion: reduce)
+{
+  .tower:hover::after, .tower:focus-within::after
+  { animation: none; opacity: .4; }
+}
