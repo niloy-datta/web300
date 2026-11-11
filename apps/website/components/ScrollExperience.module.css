@@ -1,0 +1,24 @@
+.progressTrack
+{
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1200;
+  height: 3px;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .08);
+}
+
+.progressBar
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #55e6ff, #e8c35a 72%, #fff0a5);
+  box-shadow: 0 0 12px rgba(85, 230, 255, .48);
+  will-change: transform;
+}
+
+:global(html[data-theme='light']) .progressTrack
+{ background: rgba(14, 40, 60, .1); }

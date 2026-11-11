@@ -1,0 +1,652 @@
+.wrapper
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scale(1.25);
+  transform-origin: center center;
+  isolation: isolate;
+  z-index: 6;
+}
+
+.overlay
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+
+.radarSweep
+{
+  animation: radarScan 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  opacity: 0.65;
+  mix-blend-mode: screen;
+}
+
+@keyframes radarScan {
+  0%
+  {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+  15%
+  {
+    opacity: 0.7;
+  }
+  85%
+  {
+    opacity: 0.7;
+  }
+  100%
+  {
+    transform: translateX(1120px);
+    opacity: 0;
+  }
+}
+
+
+.routeGroup
+{
+  transition: opacity 0.4s ease;
+}
+
+.routeActive
+{
+  opacity: 1;
+}
+
+.routeDimmed
+{
+  opacity: 0.16;
+}
+
+
+.routeAirGlow
+{
+  stroke: rgba(245, 215, 110, 0.28);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 6px rgba(245, 215, 110, 0.5));
+}
+
+.routeAirDash
+{
+  stroke: rgba(255, 248, 220, 0.85);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 9;
+  animation: routeDashFlow 2.2s linear infinite;
+}
+
+
+.routeOceanGlow
+{
+  stroke: rgba(103, 212, 226, 0.24);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 5px rgba(103, 212, 226, 0.45));
+}
+
+.routeOceanDash
+{
+  stroke: rgba(103, 212, 226, 0.8);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 8;
+  animation: routeDashFlow 2.8s linear infinite;
+}
+
+@keyframes routeDashFlow {
+  to
+  {
+    stroke-dashoffset: -26;
+  }
+}
+
+
+.planeIcon
+{
+  fill: #ffffff;
+  stroke: #f5d76e;
+  stroke-width: 0.75;
+  filter: drop-shadow(0 0 6px rgba(255, 245, 180, 0.9));
+}
+
+.shipIcon
+{
+  fill: #e0faff;
+  stroke: #67d4e2;
+  stroke-width: 0.75;
+  filter: drop-shadow(0 0 6px rgba(103, 212, 226, 0.9));
+}
+
+
+.hubGroup
+{
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.25s ease;
+}
+
+.hubActive
+{
+  opacity: 1;
+}
+
+.hubDimmed
+{
+  opacity: 0.3;
+}
+
+.hubSelected,
+.hubGroup:hover
+{
+  opacity: 1 !important;
+}
+
+.hitArea
+{
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+
+.beaconCore
+{
+  fill: #f5d76e;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconBreathe 2.4s ease-in-out infinite;
+  transition: r 0.2s ease, fill 0.2s ease;
+}
+
+.hqCore
+{
+  fill: #fff2b2;
+  animation: hqBreathe 2.0s ease-in-out infinite;
+}
+
+.beaconCenter
+{
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+@keyframes beaconBreathe {
+  0%, 100%
+  {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50%
+  {
+    transform: scale(1.35);
+    opacity: 0.8;
+  }
+}
+
+@keyframes hqBreathe {
+  0%, 100%
+  {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50%
+  {
+    transform: scale(1.45);
+    opacity: 0.85;
+  }
+}
+
+
+.beaconWave1
+{
+  fill: none;
+  stroke: #f4d03f;
+  animation: ripplePing1 2.6s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.beaconWave2
+{
+  fill: none;
+  stroke: #f5d76e;
+  animation: ripplePing2 2.6s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.beaconWave3
+{
+  fill: none;
+  stroke: #67d4e2;
+  animation: ripplePing3 2.6s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.hqWave
+{
+  stroke-width: 1.8;
+}
+
+@keyframes ripplePing1 {
+  0%
+  {
+    r: 4px;
+    opacity: 0.95;
+    stroke-width: 2px;
+  }
+  60%
+  {
+    opacity: 0.45;
+  }
+  100%
+  {
+    r: 22px;
+    opacity: 0;
+    stroke-width: 0.4px;
+  }
+}
+
+@keyframes ripplePing2 {
+  0%
+  {
+    r: 4px;
+    opacity: 0.85;
+    stroke-width: 1.6px;
+  }
+  65%
+  {
+    opacity: 0.35;
+  }
+  100%
+  {
+    r: 32px;
+    opacity: 0;
+    stroke-width: 0.3px;
+  }
+}
+
+@keyframes ripplePing3 {
+  0%
+  {
+    r: 5px;
+    opacity: 0.9;
+    stroke-width: 2px;
+  }
+  70%
+  {
+    opacity: 0.3;
+  }
+  100%
+  {
+    r: 44px;
+    opacity: 0;
+    stroke-width: 0.3px;
+  }
+}
+
+
+.sparkleGlint
+{
+  pointer-events: none;
+  animation: flareSpin 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.starFlare
+{
+  fill: #fff9db;
+  filter: drop-shadow(0 0 6px rgba(245, 215, 110, 0.95));
+}
+
+@keyframes flareSpin {
+  0%, 100%
+  {
+    transform: rotate(0deg) scale(0.65);
+    opacity: 0.35;
+  }
+  50%
+  {
+    transform: rotate(45deg) scale(1.3);
+    opacity: 1;
+  }
+}
+
+
+.labelGroup
+{
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.labelBackground
+{
+  fill: rgba(10, 15, 28, 0.82);
+  stroke: rgba(212, 175, 55, 0.45);
+  stroke-width: 0.75;
+  backdrop-filter: blur(4px);
+}
+
+.labelText
+{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  fill: #f5d76e;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.hqLabelText
+{
+  fill: #ffffff;
+  font-weight: 800;
+}
+
+.hubGroup:hover .labelGroup,
+.hubSelected .labelGroup
+{
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.hubGroup:hover .labelBackground,
+.hubSelected .labelBackground
+{
+  fill: rgba(15, 25, 45, 0.95);
+  stroke: #f5d76e;
+  stroke-width: 1.2;
+}
+
+
+.hubTelemetryCard
+{
+  position: absolute;
+  transform: translate(-50%, -115%);
+  width: 290px;
+  padding: 18px 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(14, 22, 38, 0.95),
+    rgba(10, 15, 28, 0.98)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 16px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.75),
+    0 0 30px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: auto;
+  z-index: 30;
+  animation: cardFadeIn 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+  color: #ffffff;
+}
+
+@keyframes cardFadeIn {
+  from
+  {
+    opacity: 0;
+    transform: translate(-50%, -105%) scale(0.95);
+  }
+  to
+  {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+}
+
+.telemetryHeader
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.telemetryCode
+{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #f5d76e;
+  background: rgba(212, 175, 55, 0.15);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.telemetryStatus
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #4ade80;
+}
+
+.liveIndicator
+{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: dotBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100%
+  { opacity: 1; }
+  50%
+  { opacity: 0.35; }
+}
+
+.telemetryTitle
+{
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.telemetryRole
+{
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 14px 0;
+  line-height: 1.4;
+}
+
+.telemetryStatsGrid
+{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  margin-bottom: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.telemetryStat
+{
+  display: flex;
+  flex-direction: column;
+}
+
+.statLabel
+{
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 3px;
+}
+
+.statValue
+{
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #f5d76e;
+}
+
+.telemetryConnections
+{
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.connLabel
+{
+  color: #d4af37;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.connList
+{
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.telemetryActions
+{
+  display: flex;
+}
+
+.telemetryQuoteBtn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #f5d76e, #d4af37);
+  color: #0a0f1c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+.telemetryQuoteBtn:hover
+{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.55);
+}
+
+
+:global(html[data-theme='light']) .hubTelemetryCard
+{
+  background: linear-gradient(145deg, #ffffff, #f7f9fc);
+  border-color: rgba(180, 140, 45, 0.4);
+  box-shadow: 0 16px 40px rgba(17, 42, 61, 0.18), 0 0 25px rgba(212, 175, 55, 0.2);
+  color: #0d1e2e;
+}
+
+:global(html[data-theme='light']) .telemetryTitle
+{
+  color: #0d1e2e;
+}
+
+:global(html[data-theme='light']) .telemetryRole
+{
+  color: #496378;
+}
+
+:global(html[data-theme='light']) .telemetryStatsGrid
+{
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+:global(html[data-theme='light']) .statLabel
+{
+  color: #647b8e;
+}
+
+:global(html[data-theme='light']) .statValue
+{
+  color: #946e1e;
+}
+
+:global(html[data-theme='light']) .connList
+{
+  color: #334e63;
+}
+
+:global(html[data-theme='light']) .labelBackground
+{
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: #b38e35;
+}
+
+:global(html[data-theme='light']) .labelText
+{
+  fill: #785a1a;
+  text-shadow: none;
+}
+
+:global(html[data-theme='light']) .hqLabelText
+{
+  fill: #543e0e;
+}
+
+
+@media (prefers-reduced-motion: reduce)
+{
+  .radarSweep,
+  .routeAirDash,
+  .routeOceanDash,
+  .beaconCore,
+  .hqCore,
+  .beaconWave1,
+  .beaconWave2,
+  .beaconWave3,
+  .sparkleGlint,
+  .liveIndicator
+  {
+    animation: none !important;
+  }
+}
+
+
+@media (max-width: 768px)
+{
+  .wrapper
+  {
+    transform: scale(1.15);
+  }
+
+  .labelText
+  {
+    font-size: 9.5px;
+  }
+
+  .hubTelemetryCard
+  {
+    width: 250px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+  }
+
+  .telemetryStatsGrid
+  {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
