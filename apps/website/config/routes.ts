@@ -1,0 +1,51 @@
+
+export const majorTradeRoutes = [
+  {
+    slug: 'china-to-bangladesh',
+    origin: 'China (Shanghai / Ningbo / Guangzhou)',
+    destination: 'Bangladesh (Chittagong / Dhaka)',
+    transitDays: '12 - 16 Days',
+    modes: ['Ocean FCL/LCL', 'Air Cargo'],
+    description: 'Specialized garment machinery, chemical dyes, electronics, and construction supplies.',
+  },
+  {
+    slug: 'china-to-uae-dubai',
+    origin: 'China (Shenzhen / Qingdao / Shanghai)',
+    destination: 'UAE (Jebel Ali / Dubai DWC)',
+    transitDays: '14 - 18 Days',
+    modes: ['Ocean FCL', 'Air Express', 'Sea-Air Transshipment'],
+    description: 'Consumer goods, industrial equipment, auto parts, and high-frequency trade consolidation.',
+  },
+  {
+    slug: 'china-to-venezuela',
+    origin: 'China (Shanghai / Shenzhen)',
+    destination: 'Venezuela (Puerto Cabello / La Guaira)',
+    transitDays: '32 - 40 Days',
+    modes: ['Ocean FCL', 'Breakbulk OOG'],
+    description: 'Heavy industrial machinery, spare parts, telecommunications, and government infrastructure projects.',
+  },
+  {
+    slug: 'china-to-south-africa',
+    origin: 'China (Tianjin / Shanghai / Yantian)',
+    destination: 'South Africa (Durban / Cape Town / Johannesburg)',
+    transitDays: '22 - 28 Days',
+    modes: ['Ocean FCL', 'Air Freight'],
+    description: 'Mining equipment, solar energy equipment, tires, and raw materials.',
+  },
+  {
+    slug: 'china-to-singapore',
+    origin: 'China (Major Coastal Ports)',
+    destination: 'Singapore (PSA / Changi)',
+    transitDays: '4 - 7 Days',
+    modes: ['Ocean Direct', 'Air Direct', 'Courier'],
+    description: 'High-precision lab equipment, government project materials, and fast electronics transport.',
+  },
+  {
+    slug: 'china-to-morocco',
+    origin: 'China (Ningbo / Shanghai / Guangzhou)',
+    destination: 'Morocco (Casablanca / Tanger Med)',
+    transitDays: '26 - 32 Days',
+    modes: ['Ocean FCL', 'Consolidated LCL'],
+    description: 'Automotive components, textiles, electrical equipment, and packaging materials.',
+  },
+] as const;

@@ -1,0 +1,1323 @@
+{
+  "version": 1,
+  "settings": {
+    "tagline": "Connecting the World. Delivering Possibilities.",
+    "metaDescription": "SHL International provides global freight forwarding, supply chain management, sourcing, warehousing and logistics solutions for businesses worldwide.",
+    "announcement": "",
+    "contactEmail": "shl@shlshl.com",
+    "contactPhone": "+86 188 1653 3167",
+    "whatsapp": "+86 18816533167",
+    "contactAddress": "Building E1, 938 Jinshajiang Road, Putuo District, Shanghai, China",
+    "officeHours": "Contact our team for business hours.",
+    "timezone": "China Standard Time (UTC+8)",
+    "facebook": "https://www.facebook.com/shlworldwide",
+    "linkedin": "https://www.linkedin.com/company/shlworldwide",
+    "instagram": "https://www.instagram.com/shl.international",
+    "footerDescription": "Your worldwide partner for multimodal freight, supply chains and integrated logistics solutions."
+  },
+  "hero": {
+    "eyebrow": "GLOBAL LOGISTICS • END-TO-END SOLUTIONS",
+    "title": "Connecting the world.",
+    "highlight": "Delivering possibilities.",
+    "description": "Seamless ocean, air, road and rail freight, sourcing, customs and supply chain solutions for businesses across the globe.",
+    "primaryLabel": "Request a Quote",
+    "secondaryLabel": "Explore Our Services",
+    "interval": 6000,
+    "autoplay": true,
+    "slides": [
+      {
+        "id": "ocean",
+        "title": "Global ocean freight",
+        "image": "/hero-bg.webp",
+        "alt": "International container port",
+        "enabled": true
+      },
+      {
+        "id": "air",
+        "title": "International air cargo",
+        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85",
+        "alt": "Aircraft in flight",
+        "enabled": true
+      },
+      {
+        "id": "logistics",
+        "title": "Worldwide supply chains",
+        "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85",
+        "alt": "Modern global logistics warehouse",
+        "enabled": true
+      }
+    ],
+    "video": "",
+    "highlights": [
+      "Delivering possibilities.",
+      "Moving your cargo forward.",
+      "Ocean, air and rail, connected.",
+      "Customs and supply chain, handled.",
+      "Trade across borders, simplified."
+    ]
+  },
+  "services": [
+    {
+      "id": "air",
+      "title": "Air Freight",
+      "description": "Time-sensitive freight coordination for business cargo moving by air globally.",
+      "enabled": true
+    },
+    {
+      "id": "ocean",
+      "title": "Ocean Freight",
+      "description": "Flexible ocean freight support for FCL, LCL, containerized, and general cargo.",
+      "enabled": true
+    },
+    {
+      "id": "road",
+      "title": "Road Freight",
+      "description": "Cross-border and domestic road transport coordination for regional cargo movement.",
+      "enabled": true
+    },
+    {
+      "id": "rail",
+      "title": "Railway Freight",
+      "description": "Multimodal rail freight coordination across international trade routes.",
+      "enabled": true
+    },
+    {
+      "id": "warehouse",
+      "title": "Warehousing & Distribution",
+      "description": "Storage, consolidation, fulfillment and cargo-handling for global supply chains.",
+      "enabled": true
+    },
+    {
+      "id": "customs",
+      "title": "Customs Brokerage",
+      "description": "Import/export customs clearance, documentation, and compliance support.",
+      "enabled": true
+    },
+    {
+      "id": "special",
+      "title": "Specialized Freight",
+      "description": "Dangerous goods, ISO tanks, project cargo and specialized cargo solutions.",
+      "enabled": true
+    },
+    {
+      "id": "supply",
+      "title": "Supply Chain Solutions",
+      "description": "End-to-end planning, multi-vendor consolidation, and delivery coordination.",
+      "enabled": true
+    }
+  ],
+  "sections": {
+    "brands": true,
+    "nexus": true,
+    "about": true,
+    "services": true,
+    "trading": true,
+    "valueAdded": true,
+    "coverage": true,
+    "journey": true,
+    "responsibility": true,
+    "testimonials": true,
+    "team": true,
+    "careers": true,
+    "calculator": true,
+    "contact": true,
+    "memberships": true
+  },
+  "about": {
+    "headline": "Practical Support for Complex Supply Chains",
+    "paragraphOne": "SHL International coordinates worldwide freight, sourcing, warehousing and supply chain management across international trade routes.",
+    "paragraphTwo": "Our team supports air, ocean, road, and rail movement alongside procurement, customs documentation, cargo handling and delivery coordination.",
+    "features": [
+      "Air, ocean, road and rail freight forwarding",
+      "International sourcing and supplier coordination",
+      "Warehousing, consolidation and cargo handling",
+      "Customs documentation, quality control and cargo insurance"
+    ],
+    "networkIntro": "Our corporate entities and partners support customers across key international trade corridors."
+  },
+  "coverage": {
+    "headline": "An International Logistics Network",
+    "description": "Global coverage depends on the route, transport mode, cargo, and local requirements. Share your shipment details and our team will confirm available service.",
+    "capabilities": [
+      {
+        "id": "route",
+        "title": "Route assessment",
+        "description": "We review origin, destination, cargo and timing before proposing a transport approach."
+      },
+      {
+        "id": "multimodal",
+        "title": "Multimodal coordination",
+        "description": "Air, ocean, rail and road options coordinated around the shipment."
+      },
+      {
+        "id": "docs",
+        "title": "Documentation support",
+        "description": "Practical support for transport and customs documentation."
+      },
+      {
+        "id": "partners",
+        "title": "Partner communication",
+        "description": "Coordination of shipment milestones with relevant parties across the route."
+      }
+    ]
+  },
+  "nexus": {
+    "eyebrow": "SHL NEXUS // CONTROL TOWER",
+    "headline": "See the move before it moves.",
+    "description": "A product-style view of how SHL connects origin, freight mode, milestones, and destination into one coordinated shipment workflow.",
+    "actionLabel": "Build this shipment",
+    "modes": [
+      {
+        "id": "ocean",
+        "label": "Ocean",
+        "code": "FCL / LCL",
+        "route": "Shanghai / Ningbo → Global Ports",
+        "focus": "Containerized, OOG, breakbulk and project cargo coordination.",
+        "steps": [
+          "Origin pickup",
+          "Export documentation",
+          "Port coordination",
+          "Destination handoff"
+        ]
+      },
+      {
+        "id": "air",
+        "label": "Air",
+        "code": "Priority",
+        "route": "China Airports → International Hubs",
+        "focus": "Time-sensitive cargo with coordinated documentation and handoff.",
+        "steps": [
+          "Cargo acceptance",
+          "Security review",
+          "Flight coordination",
+          "Destination handoff"
+        ]
+      },
+      {
+        "id": "rail",
+        "label": "Rail",
+        "code": "China–Europe",
+        "route": "China → Eurasian Rail Corridors",
+        "focus": "A multimodal option for selected China–Europe trade lanes.",
+        "steps": [
+          "Origin staging",
+          "Rail booking",
+          "Border coordination",
+          "Final-mile planning"
+        ]
+      },
+      {
+        "id": "road",
+        "label": "Road",
+        "code": "Regional",
+        "route": "Factory / Warehouse → Port / Hub",
+        "focus": "Flexible first-mile and regional trucking coordination.",
+        "steps": [
+          "Pickup planning",
+          "Cargo check",
+          "Hub transfer",
+          "Delivery coordination"
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "eyebrow": "FROM FACTORY TO FINAL HANDOFF",
+    "headline": "One shipment. Every move connected.",
+    "description": "Instead of handing a customer from one disconnected provider to another, SHL coordinates the critical stages around the cargo journey.",
+    "statementTop": "CHINA IS COMPLEX.",
+    "statementBottom": "WE MAKE THE MOVEMENT SIMPLE.",
+    "actionLabel": "Plan your shipment",
+    "steps": [
+      {
+        "title": "SOURCE",
+        "description": "Factory discovery & commercial coordination"
+      },
+      {
+        "title": "VERIFY",
+        "description": "Supplier checks, QC and inspection support"
+      },
+      {
+        "title": "STAGE",
+        "description": "Warehouse, consolidation and cargo preparation"
+      },
+      {
+        "title": "LOAD",
+        "description": "Container loading and export documentation"
+      },
+      {
+        "title": "MOVE",
+        "description": "Ocean, air, rail or road freight coordination"
+      },
+      {
+        "title": "CLEAR",
+        "description": "Customs and destination documentation support"
+      },
+      {
+        "title": "HANDOFF",
+        "description": "Partner communication and final delivery"
+      }
+    ]
+  },
+  "responsibility": {
+    "eyebrow": "Why Choose SHL",
+    "headline": "Business-Focused Logistics Support",
+    "description": "A practical approach centered on shipment requirements, clear coordination, and dependable communication.",
+    "reasons": [
+      {
+        "title": "International freight coordination",
+        "description": "Support for organizing business shipments across multiple transport modes."
+      },
+      {
+        "title": "Customs and documentation assistance",
+        "description": "Practical help with the information and documents required for cargo movement."
+      },
+      {
+        "title": "Responsive client communication",
+        "description": "Clear contact points for questions and shipment coordination."
+      },
+      {
+        "title": "Flexible transport solutions",
+        "description": "Shipment planning based on route, cargo, timing, and handling requirements."
+      },
+      {
+        "title": "End-to-end coordination",
+        "description": "Support across planning, booking, cargo movement, and delivery documentation."
+      }
+    ]
+  },
+  "forms": {
+    "quoteHeading": "Request a Freight Quote",
+    "quoteDescription": "Tell us about your shipment and our logistics team will prepare a tailored quotation.",
+    "quoteButton": "Request a Quote",
+    "contactHeading": "Contact SHL",
+    "contactDescription": "Tell us how we can support your business.",
+    "contactFormHeading": "Send a Message",
+    "contactButton": "Send Message",
+    "inquiryTypes": [
+      {
+        "value": "freight_quote",
+        "label": "Freight quote"
+      },
+      {
+        "value": "shipment_support",
+        "label": "Shipment support"
+      },
+      {
+        "value": "customs_documentation",
+        "label": "Customs and documentation"
+      },
+      {
+        "value": "steel_product",
+        "label": "Steel product enquiry"
+      },
+      {
+        "value": "chemical_product",
+        "label": "Chemical product enquiry"
+      },
+      {
+        "value": "truck_product",
+        "label": "Truck product enquiry"
+      },
+      {
+        "value": "business_partnership",
+        "label": "Business partnership"
+      },
+      {
+        "value": "general_inquiry",
+        "label": "General inquiry"
+      }
+    ]
+  },
+  "navigation": {
+    "about": "About",
+    "services": "Services",
+    "trading": "Trading Products",
+    "coverage": "Coverage",
+    "journey": "How It Works",
+    "testimonials": "Testimonials",
+    "team": "Team",
+    "careers": "Careers",
+    "contact": "Contact",
+    "insights": "Insights",
+    "quote": "Request a Quote"
+  },
+  "valueAddedIntro": {
+    "eyebrow": "SPECIALIZED GLOBAL SOLUTIONS",
+    "headline": "Value-Added Services",
+    "description": "From sourcing and inspections to special cargo, cargo insurance and supply chain consulting, we support international trade."
+  },
+  "careersIntro": {
+    "headline": "Build the Future of Global Logistics",
+    "description": "Join a team coordinating worldwide logistics, sourcing and international supply chains."
+  },
+  "articles": [
+    {
+      "id": "freight-quote-checklist",
+      "slug": "freight-quote-checklist",
+      "title": "A Practical Checklist Before You Request a Freight Quote",
+      "excerpt": "Organize the key cargo, route, timing, and handling details so your logistics team can review the shipment clearly.",
+      "body": "Start with a clear cargo description and the number of packages. Include dimensions and gross weight when available, along with any handling or temperature requirements you already know.\n\nShare the pickup origin and delivery destination, including city or postcode where possible. Add the cargo-ready date, preferred delivery timing, and a preferred transport mode if you have one. These are planning details, not delivery guarantees.\n\nAttach product sheets, packing details, or documents already available. Required paperwork varies by goods, route, and destination, so confirm the requirements for the specific shipment.\n\nInclude a contact name and business email or phone number so the team can clarify missing details before preparing options.",
+      "cover": "/cargo-ship.webp",
+      "published": true,
+      "date": "2026-10-09"
+    },
+    {
+      "id": "choosing-freight-mode",
+      "slug": "choosing-a-freight-mode",
+      "title": "Air, Ocean, Rail or Road? Start With the Shipment",
+      "excerpt": "Compare transport options against your cargo, route, handling needs, timing, and total service scope—not a single headline rate.",
+      "body": "Different transport modes involve different trade-offs in transit planning, capacity, routing, handling, and cost. Air may suit some time-sensitive shipments; ocean is often considered for larger loads when the schedule allows. Rail and road may fit particular corridors and network connections.\n\nThese are starting points rather than fixed rules. The cargo itself, route availability, handling needs, booking conditions, and destination requirements can change which options are practical.\n\nWhen comparing quotes, check what each service includes. Pickup, origin handling, main carriage, destination handling, customs support, insurance, and final delivery may be treated separately. Ask for assumptions and exclusions to be clear before you compare totals.",
+      "cover": "/hero-bg.webp",
+      "published": true,
+      "date": "2026-10-09"
+    },
+    {
+      "id": "shipment-milestones",
+      "slug": "keeping-shipment-milestones-clear",
+      "title": "Keep International Shipment Milestones Clear",
+      "excerpt": "A shared reference, clear update points, and named contacts make it easier to coordinate the steps in a shipment.",
+      "body": "Before movement begins, agree on the shipment reference, the main contacts, and how updates will be shared. A consistent reference helps the people involved connect documents, status messages, and questions to the same cargo.\n\nConfirm which milestones matter for your service. Depending on the shipment, updates might cover cargo readiness, pickup, export handling, departure, arrival, customs progress, handoff, or delivery confirmation. The exact sequence varies by route and service.\n\nSeparate confirmed events from estimates, and note who will communicate a delay or change. If documents or approvals are still pending, record the owner and next follow-up point so that responsibilities remain visible.",
+      "cover": "/warehouse.webp",
+      "published": true,
+      "date": "2026-10-09"
+    }
+  ],
+  "trading": {
+    "eyebrow": "SHL GROUP · INTERNATIONAL TRADING",
+    "headline": "Focused product sourcing.",
+    "highlight": "Backed by strong factory relationships.",
+    "description": "Our current core trading portfolio focuses on steel, industrial chemicals and special-purpose trucks, supported by established relationships with manufacturers and international logistics coordination.",
+    "categories": [
+      {
+        "id": "steel",
+        "name": "Steel Products",
+        "tagline": "Industrial steel & metal solutions",
+        "description": "Explore steel pipes and tubes, plates, structural sections, coils and processing options from our steel product portfolio.",
+        "highlights": [
+          "Pipes & precision tubes",
+          "Steel plates & structural sections",
+          "Coils, fittings & metal processing"
+        ]
+      },
+      {
+        "id": "chemicals",
+        "name": "Chemical Products",
+        "tagline": "Industrial chemicals & raw materials",
+        "description": "Browse industrial chemicals, chemical raw materials, fertilizer/feed products and micronutrients with product-specific CAS references.",
+        "highlights": [
+          "Industrial & raw-material chemicals",
+          "Fertilizer / feed products",
+          "Chelates & micronutrients"
+        ]
+      },
+      {
+        "id": "trucks",
+        "name": "Truck Products",
+        "tagline": "Commercial & special-purpose vehicles",
+        "description": "Review municipal service trucks, construction vehicles, tankers, cargo trailers, lifting equipment and special-purpose vehicle categories.",
+        "highlights": [
+          "Municipal & utility vehicles",
+          "Heavy-duty transport & construction",
+          "Emergency & specialty trucks"
+        ]
+      }
+    ],
+    "catalog": {
+      "steel": {
+        "source": "Steel Product brochure 2026",
+        "groups": [
+          {
+            "title": "Steel Pipes & Tubes",
+            "products": [
+              {
+                "name": "Seamless Steel Pipe"
+              },
+              {
+                "name": "Alloy Steel"
+              },
+              {
+                "name": "Stainless Steel Pipe"
+              },
+              {
+                "name": "Precision Tube"
+              },
+              {
+                "name": "Pipeline Tube"
+              },
+              {
+                "name": "Galvanized Steel Pipe"
+              },
+              {
+                "name": "Honed Tube"
+              },
+              {
+                "name": "Shaped Tube"
+              },
+              {
+                "name": "Square Tube"
+              }
+            ]
+          },
+          {
+            "title": "Steel Plates & Sheets",
+            "products": [
+              {
+                "name": "Steel Plate"
+              },
+              {
+                "name": "Stainless Steel Plate"
+              },
+              {
+                "name": "Wear-Resistant Steel Plate"
+              },
+              {
+                "name": "Medium and Heavy Plate"
+              },
+              {
+                "name": "Checkered Plate"
+              }
+            ]
+          },
+          {
+            "title": "Structural Sections",
+            "products": [
+              {
+                "name": "Round Steel"
+              },
+              {
+                "name": "Half Round Steel"
+              },
+              {
+                "name": "I-Beam Steel"
+              },
+              {
+                "name": "Steel Angle Bar"
+              },
+              {
+                "name": "Channel Steel"
+              },
+              {
+                "name": "H-Beam Steel"
+              }
+            ]
+          },
+          {
+            "title": "Steel Coils & Metals",
+            "products": [
+              {
+                "name": "Steel Coil"
+              },
+              {
+                "name": "Stainless Steel Coil"
+              },
+              {
+                "name": "Color Coated Steel Coil"
+              },
+              {
+                "name": "Galvanized Steel Coil"
+              },
+              {
+                "name": "Copper"
+              },
+              {
+                "name": "Aluminium"
+              }
+            ]
+          },
+          {
+            "title": "Fabrication & Processing",
+            "products": [
+              {
+                "name": "Seamless Pipe Processing"
+              },
+              {
+                "name": "Pipe Fitting"
+              },
+              {
+                "name": "Steel Plate Welding"
+              },
+              {
+                "name": "Steel Plate Cutting"
+              },
+              {
+                "name": "Seamless Pipe Cutting"
+              }
+            ]
+          }
+        ]
+      },
+      "chemicals": {
+        "source": "SHL GROUP Export Product chemical List 2026",
+        "groups": [
+          {
+            "title": "Chemical Raw Material",
+            "products": [
+              {
+                "name": "Ammonium Molybdate Tetrahydrate",
+                "cas": "12054-85-2"
+              },
+              {
+                "name": "DEA (Diethylamine)",
+                "cas": "109-89-7"
+              },
+              {
+                "name": "Dolomite",
+                "cas": "16389-88-1"
+              },
+              {
+                "name": "HEDP",
+                "cas": "2809-21-4"
+              },
+              {
+                "name": "IAA (Indole-3-acetic acid)",
+                "cas": "87-51-4"
+              },
+              {
+                "name": "IBA (3-indolebutyric acid)",
+                "cas": "133-32-4"
+              },
+              {
+                "name": "Kieserite",
+                "cas": "14567-64-7"
+              },
+              {
+                "name": "6-KT (Kinetin)",
+                "cas": "525-79-1"
+              },
+              {
+                "name": "Magnesium Oxide",
+                "cas": "1309-48-4"
+              },
+              {
+                "name": "MEA (Monoethanolamine)",
+                "cas": "141-43-5"
+              },
+              {
+                "name": "Potassium Bicarbonate",
+                "cas": "298-14-6"
+              },
+              {
+                "name": "Potassium Carbonate",
+                "cas": "584-08-7"
+              },
+              {
+                "name": "Sodium Bicarbonate",
+                "cas": "144-55-8"
+              },
+              {
+                "name": "Sodium Carbonate",
+                "cas": "497-19-8"
+              },
+              {
+                "name": "Sodium Molybdate Dihydrate",
+                "cas": "10102-40-6"
+              },
+              {
+                "name": "STPP (Sodium Tripolyphosphate)",
+                "cas": "7758-29-4"
+              },
+              {
+                "name": "TKPP (Tetra Potassium Pyrophosphate)",
+                "cas": "7320-34-5"
+              },
+              {
+                "name": "TNBA (Tri-N-Butylamine)",
+                "cas": "102-82-9"
+              },
+              {
+                "name": "TSPP (Tetra Sodium Pyrophosphate)",
+                "cas": "7722-88-5"
+              }
+            ]
+          },
+          {
+            "title": "Fertilizer / Feed",
+            "products": [
+              {
+                "name": "Ammonium Sulphate",
+                "cas": "7783-20-2"
+              },
+              {
+                "name": "Calcium Chloride Dihydrate",
+                "cas": "10035-04-8"
+              },
+              {
+                "name": "DCP (Dicalcium Phosphate)",
+                "cas": "7789-77-7"
+              },
+              {
+                "name": "DKP (Dipotassium Phosphate)",
+                "cas": "7758-11-4"
+              },
+              {
+                "name": "DSP (Disodium Phosphate Anhydrous)",
+                "cas": "7558-79-4"
+              },
+              {
+                "name": "Ferrous Sulphate Monohydrate",
+                "cas": "17375-41-6"
+              },
+              {
+                "name": "Magnesium Chloride",
+                "cas": "7791-18-6"
+              },
+              {
+                "name": "Magnesium Sulphate Anhydrous",
+                "cas": "7487-88-9"
+              },
+              {
+                "name": "MCP (Mono Calcium Phosphate)",
+                "cas": "7758-23-8"
+              },
+              {
+                "name": "MKP (Monopotassium Phosphate)",
+                "cas": "7778-77-0"
+              },
+              {
+                "name": "MSP (Mono Sodium Phosphate Anhydrous)",
+                "cas": "7758-80-7"
+              },
+              {
+                "name": "Sodium Sulphate Anhydrous",
+                "cas": "7757-83-7"
+              },
+              {
+                "name": "TCP (Tricalcium Phosphate)",
+                "cas": "7758-87-4"
+              },
+              {
+                "name": "TSP (Trisodium Phosphate Dodecahydrate)",
+                "cas": "10101-89-0"
+              },
+              {
+                "name": "Zinc Chloride",
+                "cas": "7646-85-7"
+              },
+              {
+                "name": "Zinc Sulphate Heptahydrate",
+                "cas": "7446-20-0"
+              },
+              {
+                "name": "Zinc Sulphate Monohydrate",
+                "cas": "7446-19-7"
+              }
+            ]
+          },
+          {
+            "title": "Industrial Chemical",
+            "products": [
+              {
+                "name": "Compound Amino Acid Powder 80%",
+                "cas": "65072-01-7"
+              },
+              {
+                "name": "Formic Acid",
+                "cas": "64-18-6"
+              },
+              {
+                "name": "GA3 (Gibberellic Acid)",
+                "cas": "77-06-5"
+              },
+              {
+                "name": "GABA (γ-Aminobutyric Acid)",
+                "cas": "56-12-2"
+              },
+              {
+                "name": "Glacial Acetic Acid",
+                "cas": "64-19-7"
+              },
+              {
+                "name": "Phosphorous Acid",
+                "cas": "10294-56-1"
+              },
+              {
+                "name": "Potassium Hydroxide",
+                "cas": "1310-58-3"
+              },
+              {
+                "name": "SAPP (Sodium Acid Pyrophosphate)",
+                "cas": "7758-16-9"
+              },
+              {
+                "name": "Sodium Hydroxide",
+                "cas": "1310-73-2"
+              }
+            ]
+          },
+          {
+            "title": "Micronutrient",
+            "products": [
+              {
+                "name": "DTPA-Fe",
+                "cas": "12389-75-2"
+              },
+              {
+                "name": "EDDHA-Fe",
+                "cas": "16455-61-2"
+              },
+              {
+                "name": "EDTA-Ca",
+                "cas": "19709-85-4"
+              },
+              {
+                "name": "EDTA-Cu",
+                "cas": "14025-15-1"
+              },
+              {
+                "name": "EDTA-Fe",
+                "cas": "15708-41-5"
+              },
+              {
+                "name": "EDTA-Mg",
+                "cas": "14402-88-1"
+              },
+              {
+                "name": "EDTA-Mn",
+                "cas": "15375-84-5"
+              },
+              {
+                "name": "EDTA-2Na.2H2O",
+                "cas": "6381-92-6"
+              },
+              {
+                "name": "EDTA-4Na.4H2O",
+                "cas": "13235-36-4"
+              },
+              {
+                "name": "EDTA-Zn",
+                "cas": "14025-21-9"
+              }
+            ]
+          }
+        ]
+      },
+      "trucks": {
+        "source": "SHL Catalog 2025",
+        "groups": [
+          {
+            "title": "Municipal & Environmental",
+            "products": [
+              {
+                "name": "Garbage Trucks"
+              },
+              {
+                "name": "Water Sprinkler Trucks"
+              },
+              {
+                "name": "Road Cleaning Trucks"
+              },
+              {
+                "name": "Road Maintenance Trucks"
+              },
+              {
+                "name": "Sewage & Vacuum Trucks"
+              }
+            ]
+          },
+          {
+            "title": "Construction & Lifting",
+            "products": [
+              {
+                "name": "Dump Trucks"
+              },
+              {
+                "name": "Concrete Mixer Trucks"
+              },
+              {
+                "name": "Truck-Mounted Cranes"
+              },
+              {
+                "name": "Bucket & Aerial Work Trucks"
+              },
+              {
+                "name": "Bulk Cement Trucks"
+              }
+            ]
+          },
+          {
+            "title": "Logistics & Transport",
+            "products": [
+              {
+                "name": "Tank Trucks"
+              },
+              {
+                "name": "Trailers"
+              },
+              {
+                "name": "Refrigerated Trucks"
+              },
+              {
+                "name": "Tow & Recovery Trucks"
+              },
+              {
+                "name": "Livestock Transport Trucks"
+              }
+            ]
+          },
+          {
+            "title": "Emergency & Specialty",
+            "products": [
+              {
+                "name": "Fire Trucks"
+              },
+              {
+                "name": "Emergency Rescue Trucks"
+              },
+              {
+                "name": "Ambulance Trucks"
+              },
+              {
+                "name": "RV & Motorhomes"
+              },
+              {
+                "name": "Explosion-Proof Police Vehicles"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "team": [
+    {
+      "id": "sukanta-sen",
+      "name": "SUKANTA SEN",
+      "role": "GROUP CEO",
+      "email": "shl@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/sukanta-sen.png",
+      "linkedin": "https://www.linkedin.com/in/sukanta-sen-48155296/",
+      "facebook": "https://www.facebook.com/sen.sukanto",
+      "isExecutive": true,
+      "visible": true
+    },
+    {
+      "id": "cris-hui",
+      "name": "CRIS HUI",
+      "role": "Group Managing Director",
+      "email": "cs@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/cris-hui.png",
+      "linkedin": "https://www.linkedin.com/in/cris-hui-17a03793/",
+      "facebook": "https://www.facebook.com/profile.php?id=100006237276149",
+      "isExecutive": true,
+      "visible": true
+    },
+    {
+      "id": "most-jakea",
+      "name": "MOST JAKEA",
+      "role": "Overseas Manager",
+      "email": "bdm@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/most-jakea.png",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "cloud-gu",
+      "name": "CLOUD GU",
+      "role": "Partner",
+      "email": "claud.gu@dgscm.net",
+      "whatsapp": "",
+      "image": "/team/cloud-gu.png",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "iris-jiang",
+      "name": "IRIS JIANG",
+      "role": "Operation Manager",
+      "email": "iris.jiang@dgscm.net",
+      "whatsapp": "",
+      "image": "/team/iris-jiang.jpg",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "luna-liu",
+      "name": "LUNA LIU",
+      "role": "Customer Service",
+      "email": "luna.liu@dgscm.net",
+      "whatsapp": "",
+      "image": "/team/luna-liu.jpg",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "sifatul-alam",
+      "name": "SIFATUL ALAM",
+      "role": "Regional Manager",
+      "email": "shl1@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/sifatul-alam.png",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "tahshin-azad",
+      "name": "TAHSHIN AZAD",
+      "role": "Business Development",
+      "email": "purchase@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/tahshin-azad.png",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "mahajabin-nur-miso",
+      "name": "MAHAJABIN NUR MISO",
+      "role": "CS Overseas",
+      "email": "operation@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/mahajabin-nur-miso.png",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "zhao-shuang",
+      "name": "ZHAO SHUANG",
+      "role": "CS & PRICING SPECIALIST",
+      "email": "pricing@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/zhao-shuang.jpg",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "sara-huang",
+      "name": "SARA HUANG",
+      "role": "Supply Chain Manager",
+      "email": "scm@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/sara-huang.jpg",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "niloy-chandra-datta",
+      "name": "NILOY CHANDRA DATTA",
+      "role": "Business Development",
+      "email": "overseas1@shlshl.com",
+      "whatsapp": "",
+      "image": "/team/niloy-datta.png",
+      "linkedin": "https://www.linkedin.com/in/niloy-d-9897473a8/",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    },
+    {
+      "id": "md-harunur-rasid",
+      "name": "MD. HARUNUR RASID",
+      "role": "Country Representative",
+      "email": "diuharun@gmail.com",
+      "whatsapp": "",
+      "image": "/team/md-harunur-rasid.jpg",
+      "linkedin": "",
+      "facebook": "",
+      "isExecutive": false,
+      "visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "mr-sam",
+      "client": "Mr Sam",
+      "role": "Project Manager",
+      "project": "Singapore Government Project",
+      "image": "/testimonials/mr-sam.jpg",
+      "quote": "First of all, I want to give a big thanks to SHL Team to support us with a complete supply chain package when we had a tight deadline for our Singapore Government Project. From manufacturing, quality control, and logistics till final delivery to our door, SHL did every step with utmost care.",
+      "visible": true
+    },
+    {
+      "id": "mr-shah-mr-sameer",
+      "client": "Mr Shah & Mr Sameer",
+      "role": "CEO & Director",
+      "project": "Multi-Supplier HBL/MBL Consolidation",
+      "image": "/testimonials/shah-sameer.jpg",
+      "quote": "One of our complicated shipments from China was stuck for many days due to documentation issues from factories. SHL came to us offering immediate solutions—managing export documentation, warehousing, container stuffing, and combining seven suppliers into a single HBL/MBL.",
+      "visible": true
+    },
+    {
+      "id": "mr-shakeel",
+      "client": "Mr Shakeel",
+      "role": "Head of Business",
+      "project": "Bahrain Government Project (Expedited 10-Day)",
+      "image": "/testimonials/mr-shakeel.jpg",
+      "quote": "SHL provided a wonderful experience by offering the fastest solution for one of our Government Projects in Bahrain. We were looking for suppliers in China to export lab equipment within 10 days to Bahrain. SHL assured quality products within the given timeframe.",
+      "visible": true
+    },
+    {
+      "id": "mr-lotfi",
+      "client": "Mr Lotfi",
+      "role": "CEO",
+      "project": "China to Morocco One-Stop SCM",
+      "image": "/testimonials/mr-lotfi.jpg",
+      "quote": "SHL comprehensive export and logistics services saved us money compared to managing multiple providers. We appreciate the transparent pricing and no hidden fees from SHL GROUP. We get one-stop quality service from China to Morocco saving time and costs.",
+      "visible": true
+    },
+    {
+      "id": "mr-qasim",
+      "client": "Mr Qasim",
+      "role": "Head of Business",
+      "project": "Dubai & Africa Tire Logistics & SCM",
+      "image": "/testimonials/mr-qasim.jpg",
+      "quote": "SHL offers freight flow management in real-time, dynamic pricing, and tracking through their 24/7 flexible support team. For our tire supplies from China to Dubai and Africa, SHL always delivers cost-effective logistics with quality inspection and insurance.",
+      "visible": true
+    },
+    {
+      "id": "mr-rashed",
+      "client": "Mr Rashed",
+      "role": "Managing Director",
+      "project": "Urgent Packaging & Indonesia Export",
+      "image": "/testimonials/mr-rashed.jpg",
+      "quote": "SHL has always been supportive when it comes to China, no matter what products, services, or information is required. Working with them feels like having our own branch in China in terms of service quality, responsiveness, and transparency.",
+      "visible": true
+    },
+    {
+      "id": "mr-suman",
+      "client": "Mr Suman",
+      "role": "Head of Business",
+      "project": "Bangladesh Regional Expansion",
+      "image": "/testimonials/mr-suman.jpg",
+      "quote": "We are so confident to move more aggressively in the market because the SHL team is very responsive and addresses concerns promptly. SHL goes above and beyond to ensure customer satisfaction at every step with real-time solutions.",
+      "visible": true
+    }
+  ],
+  "partners": [
+    {
+      "id": "ispahani",
+      "name": "Ispahani",
+      "logo": "/brands/ispahani.png",
+      "visible": true
+    },
+    {
+      "id": "reginox",
+      "name": "Reginox",
+      "logo": "/brands/reginox.png",
+      "visible": true
+    },
+    {
+      "id": "marqury-marketing",
+      "name": "Marqury Marketing",
+      "logo": "/brands/marqury.png",
+      "visible": true
+    },
+    {
+      "id": "logigate",
+      "name": "Logigate",
+      "logo": "/brands/logigate.png",
+      "visible": true
+    },
+    {
+      "id": "orchid",
+      "name": "Orchid",
+      "logo": "/brands/orchid.png",
+      "visible": true
+    },
+    {
+      "id": "soconia",
+      "name": "SOCONIA",
+      "logo": "/brands/soconia.png",
+      "visible": true
+    },
+    {
+      "id": "azb",
+      "name": "AZB",
+      "logo": "/brands/azb.png",
+      "visible": true
+    },
+    {
+      "id": "hns",
+      "name": "HNS",
+      "logo": "/brands/hns.png",
+      "visible": true
+    },
+    {
+      "id": "nmc",
+      "name": "NMC",
+      "logo": "/brands/nmc.png",
+      "visible": true
+    }
+  ],
+  "valueAdded": [
+    {
+      "id": "authentic-factory-sourcing",
+      "icon": "🏭",
+      "title": "Authentic Factory Sourcing",
+      "description": "Connecting global businesses with verified, authentic Chinese manufacturing plants. Comprehensive supplier background checks and direct price negotiation.",
+      "visible": true
+    },
+    {
+      "id": "quality-control-testing",
+      "icon": "🔬",
+      "title": "Quality Control & Testing",
+      "description": "Strict quality standards compliance, defect prevention, laboratory testing, and comprehensive inspection reports before dispatch.",
+      "visible": true
+    },
+    {
+      "id": "inspections-survey-ppi-ipi-psi-clc",
+      "icon": "📋",
+      "title": "Inspections & Survey (PPI, IPI, PSI, CLC)",
+      "description": "Pre-Production (PPI), In-Process (IPI), Pre-Shipment (PSI), and Container Loading Checks (CLC) with photo & video evidence.",
+      "visible": true
+    },
+    {
+      "id": "cargo-transit-insurance",
+      "icon": "🛡️",
+      "title": "Cargo Transit Insurance",
+      "description": "Comprehensive financial protection for goods in transit against unforeseen events across air, ocean, rail, and road.",
+      "visible": true
+    },
+    {
+      "id": "china-enterprise-legal-consulting",
+      "icon": "⚖️",
+      "title": "China Enterprise & Legal Consulting",
+      "description": "Specialized advisory for foreign enterprises entering China, trade compliance, contract vetting, and business setup.",
+      "visible": true
+    },
+    {
+      "id": "specialized-freight-dg-iso-tank-breakbulk-roro",
+      "icon": "⚓",
+      "title": "Specialized Freight (DG, ISO Tank, Breakbulk, RORO)",
+      "description": "Handling Dangerous Goods (DG), ISO Tank chemicals, Out-of-Gauge (OOG), Breakbulk (BBK), and China-Europe freight railway.",
+      "visible": true
+    }
+  ],
+  "careers": [
+    {
+      "id": "bdm-overseas",
+      "title": "Global Business Development Manager",
+      "department": "Business Development",
+      "location": "Shanghai (HQ) / Hybrid",
+      "type": "Full-Time",
+      "experience": "3+ Years",
+      "summary": "Lead strategic international client acquisition, freight forwarder partnership expansions, and enterprise SCM account development.",
+      "requirements": [
+        "Proven track record in international freight forwarding or supply chain sales.",
+        "Strong network and proficiency in overseas logistics markets.",
+        "Fluent in English; working knowledge of Chinese is an advantage."
+      ],
+      "visible": true
+    },
+    {
+      "id": "freight-ops-specialist",
+      "title": "International Freight Operations Specialist",
+      "department": "Freight Forwarding",
+      "location": "Ningbo / Shanghai Port",
+      "type": "Full-Time",
+      "experience": "2+ Years",
+      "summary": "Coordinate ocean & air shipments, carrier booking allocations, customs clearance workflows, and multimodal logistics routing.",
+      "requirements": [
+        "Hands-on experience with ocean/air carrier documentation (MBL/HBL, COO, customs filing).",
+        "Familiarity with port container stuffing, warehouse cross-docking, and tracking tools.",
+        "Detail-oriented with exceptional crisis-resolution capabilities."
+      ],
+      "visible": true
+    },
+    {
+      "id": "qa-inspection-engineer",
+      "title": "Supply Chain QA & Inspection Engineer",
+      "department": "Quality Assurance",
+      "location": "Zhejiang & Jiangsu Provinces",
+      "type": "Full-Time",
+      "experience": "2+ Years",
+      "summary": "Execute on-site factory audits, pre-production (PPI), in-process (IPI), pre-shipment (PSI), and container loading checks (CLC).",
+      "requirements": [
+        "Background in industrial manufacturing inspection, QC protocols, and AQL standards.",
+        "Ability to produce rigorous bilingual inspection reports and photo-documentation.",
+        "High level of professional integrity and autonomous field diligence."
+      ],
+      "visible": true
+    },
+    {
+      "id": "cs-key-account",
+      "title": "Key Account Customer Service Specialist",
+      "department": "Customer Experience",
+      "location": "Shanghai / Remote",
+      "type": "Full-Time",
+      "experience": "1-3 Years",
+      "summary": "Act as dedicated liaison for key international accounts, providing 24/7 proactive milestone reporting, issue escalation, and delivery tracking.",
+      "requirements": [
+        "Excellent verbal and written communication skills in English.",
+        "Customer-centric attitude with strong problem-solving under tight deadlines.",
+        "Proficiency in TMS, CRM, and supply chain tracking portals."
+      ],
+      "visible": true
+    },
+    {
+      "id": "strategic-sourcing-specialist",
+      "title": "Strategic Sourcing & Procurement Specialist",
+      "department": "Procurement & SCM",
+      "location": "Shanghai (HQ)",
+      "type": "Full-Time",
+      "experience": "2+ Years",
+      "summary": "Source authentic Chinese factories, negotiate manufacturing terms, evaluate vendor compliance, and support international procurement projects.",
+      "requirements": [
+        "Direct experience negotiating with Chinese factories and industrial suppliers.",
+        "Solid understanding of export compliance, product specifications, and cost auditing.",
+        "Fluency in Mandarin Chinese and English."
+      ],
+      "visible": true
+    }
+  ],
+  "memberships": {
+    "eyebrow": "Global network memberships",
+    "headline": "Proud Member of Leading Global Logistics Networks",
+    "items": [
+      {
+        "id": "wcaworld",
+        "name": "WCAworld",
+        "logo": "/memberships/wcaworld.png",
+        "url": "https://www.wcaworld.com",
+        "visible": true
+      },
+      {
+        "id": "jctrans",
+        "name": "JCtrans",
+        "logo": "/memberships/jctrans.png",
+        "url": "https://www.jctrans.com",
+        "visible": true
+      },
+      {
+        "id": "df-alliance",
+        "name": "DF Alliance",
+        "logo": "/memberships/df-alliance.svg",
+        "url": "https://www.df-alliance.com",
+        "visible": true
+      },
+      {
+        "id": "tcda",
+        "name": "TCDA",
+        "logo": "/memberships/tcda.png",
+        "url": "https://www.isotank.cn",
+        "visible": true
+      },
+      {
+        "id": "millennium",
+        "name": "Millennium Logistics Network",
+        "logo": "/memberships/millennium.png",
+        "url": "https://www.millenniumln.com",
+        "visible": true
+      }
+    ]
+  }
+}
