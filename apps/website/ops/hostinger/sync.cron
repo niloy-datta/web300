@@ -1,0 +1,1 @@
+*/5 * * * * root /usr/local/bin/shl-hostinger-sync >> /var/log/shl-hostinger-sync.log 2>&1
