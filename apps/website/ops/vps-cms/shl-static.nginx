@@ -1,0 +1,57 @@
+server {
+    listen 80;
+    server_name shlshl.com www.shlshl.com;
+    return 301 https://shlshl.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name shlshl.com www.shlshl.com;
+    ssl_certificate /etc/letsencrypt/live/shlshl.com-0001/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/shlshl.com-0001/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    root /srv/shl-global-site;
+    disable_symlinks off;
+    index index.html;
+
+    # Global security headers
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    location ^~ /admin/api/ {
+        auth_basic "SHL Website Manager";
+        auth_basic_user_file /etc/nginx/shl-cms.htpasswd;
+        proxy_pass http://127.0.0.1:8765;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 900s;
+        client_max_body_size 4m;
+    }
+
+    location ^~ /admin/ {
+        auth_basic "SHL Website Manager";
+        auth_basic_user_file /etc/nginx/shl-cms.htpasswd;
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /editor-media/ {
+        alias /srv/shl-cms/media/;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+
+    location /_next/static/ {
+        try_files $uri =404;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

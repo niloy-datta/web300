@@ -1,0 +1,20 @@
+[Unit]
+Description=SHL Website Manager (Node.js & TypeScript Fastify CMS)
+After=network.target
+
+[Service]
+Type=simple
+User=shlcms
+Group=shlcms
+WorkingDirectory=/opt/shl-cms
+Environment=NODE_ENV=production
+Environment=PORT=8765
+Environment=HOST=127.0.0.1
+ExecStart=/opt/node24/bin/node /opt/shl-cms/dist/server.js
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
