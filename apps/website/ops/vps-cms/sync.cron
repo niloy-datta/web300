@@ -1,0 +1,1 @@
+*/5 * * * * shlcms /usr/local/bin/shl-cms-sync >> /var/log/shl-cms-sync.log 2>&1

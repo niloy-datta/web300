@@ -1,0 +1,13 @@
+name = "shl-analytics"
+main = "index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_REPO = "niloy-datta/shl-global"
+POSTHOG_HOST = "https://eu.posthog.com"
+# Websites allowed to call this Worker (comma separated, no trailing slash). Add your production domain here.
+ALLOWED_ORIGINS = "https://niloy-datta.github.io,http://localhost:3000"
+
+# Secrets are set with `wrangler secret put`, never written in this file:
+#   POSTHOG_PROJECT_ID
+#   POSTHOG_PERSONAL_API_KEY
