@@ -1,0 +1,35 @@
+name = "shl-lead"
+main = "index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Websites allowed to submit enquiries (comma separated, no trailing slash).
+ALLOWED_ORIGINS = "https://niloy-datta.github.io,https://shl-global.vercel.app,http://localhost:3000,https://shlshl.com"
+LEAD_TO_EMAIL = "shl@shlshl.com"
+LEAD_PROVIDER = "hostinger"
+HOSTINGER_MAILBOX_ID = "ACbe165bbd5ca9bc9112e9d24d2cc1"
+
+# Operations CRM intake (optional). Leave empty to keep email-only delivery.
+# Points at the exact relay route on the private workspace, e.g.
+#   https://ops.shlshl.com/api/integrations/website/leads
+CRM_INTAKE_URL = ""
+
+# Secrets are set with `wrangler secret put` and are never written in this file:
+#   CRM_INTAKE_SECRET  HMAC secret shared only with the Operations API (SHL_WEBSITE_INTAKE_SECRET), >= 32 chars
+#   HOSTINGER_API_TOKEN  Hostinger Agentic Mail token scoped to shl@shlshl.com
+#   RESEND_API_KEY     API key from resend.com
+#   LEAD_FROM_EMAIL    sender on a domain verified in Resend, e.g. "SHL Website <website@yourdomain.com>"
+
+# Durable CRM retries (optional). Create the queues first, then uncomment:
+#   npx wrangler queues create shl-lead-crm-retry
+#   npx wrangler queues create shl-lead-crm-dlq
+# Without these bindings, failed CRM copies are only logged (email delivery is unaffected).
+# [[queues.producers]]
+# binding = "CRM_RETRY_QUEUE"
+# queue = "shl-lead-crm-retry"
+#
+# [[queues.consumers]]
+# queue = "shl-lead-crm-retry"
+# max_batch_size = 10
+# max_retries = 12            # roughly 8 hours: 2, 4, 8, 16, 32 min, then hourly
+# dead_letter_queue = "shl-lead-crm-dlq"
