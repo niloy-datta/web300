@@ -1,0 +1,49 @@
+name: Build for Hostinger VPS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site for root domain
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://shlshl.com/
+          NEXT_PUBLIC_LEAD_API: ${{ vars.LEAD_API }}
+          NEXT_PUBLIC_LEAD_DELIVERY: ${{ vars.LEAD_DELIVERY }}
+          NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
+          NEXT_PUBLIC_QUOTE_FORM_ENDPOINT: ${{ vars.QUOTE_FORM_ENDPOINT }}
+          NEXT_PUBLIC_ANALYTICS_API: ${{ vars.ANALYTICS_API }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+
+      - name: Publish static files to hostinger-dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C out init -b hostinger-dist
+          git -C out add --all
+          git -C out -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build $GITHUB_SHA for Hostinger"
+          git -C out push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:hostinger-dist
