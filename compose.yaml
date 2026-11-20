@@ -23,9 +23,17 @@ services:
       BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
       MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-}
+      # Encrypts IMAP authorization codes for IT mail monitoring (64 hex). Empty = mailbox registration returns 503.
+      MAIL_ENCRYPTION_KEY: ${MAIL_ENCRYPTION_KEY:-}
       MFA_ENFORCEMENT_ENABLED: ${MFA_ENFORCEMENT_ENABLED:-false}
       SHL_DEPLOYMENT_MODE: ${SHL_DEPLOYMENT_MODE:-development}
       COMMISSION_AUTHORIZED_USERS: ${COMMISSION_AUTHORIZED_USERS:-}
+      # Website -> CRM intake stays disabled (503) unless a >=32 char secret is provided.
+      SHL_WEBSITE_INTAKE_SECRET: ${SHL_WEBSITE_INTAKE_SECRET:-}
+      SHL_STORAGE_ROOT: /app/data/storage
+    volumes:
+      # Document Vault binaries must outlive the container; metadata lives in PostgreSQL.
+      - vault_storage:/app/data/storage
     depends_on:
       db:
         condition: service_healthy
@@ -45,5 +53,35 @@ services:
     depends_on:
       api:
         condition: service_healthy
+  # Corporate website + CMS. Opt in with: docker compose --profile website up --build
+  # Both are published on loopback only; the local CMS has no Basic Auth (production does).
+  website:
+    profiles: ["website"]
+    build:
+      context: ./apps/website
+      args:
+        NEXT_PUBLIC_SITE_URL: http://127.0.0.1:${WEBSITE_PORT:-8081}/
+        NEXT_PUBLIC_STAFF_PORTAL_URL: http://127.0.0.1:${WEB_PORT:-3000}/login
+        NEXT_PUBLIC_LEAD_API: ${WEBSITE_LEAD_API:-}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEBSITE_PORT:-8081}:8080"
+    volumes:
+      - website_cms_data:/srv/shl-cms:ro
+    depends_on:
+      website-cms:
+        condition: service_started
+  website-cms:
+    profiles: ["website"]
+    build:
+      context: ./apps/website
+      dockerfile: ../../infra/docker/website-cms.Dockerfile
+    restart: unless-stopped
+    environment:
+      SHL_CMS_ORIGIN: http://127.0.0.1:${WEBSITE_PORT:-8081}
+    volumes:
+      - website_cms_data:/data
 volumes:
   postgres_data:
+  vault_storage:
+  website_cms_data:

@@ -1,3 +1,5 @@
+# Only combine with compose.yaml under a unique shl-e2e-* project name.
+# PostgreSQL is disposable memory storage; no working database volume is mounted.
 services:
   db:
     volumes: !reset []

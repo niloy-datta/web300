@@ -11,27 +11,37 @@
 /.e2e-evidence/
 *.log
 
+
 /backups/
 *.dump
 
+# Encrypted archives and private recovery keys are never committed.
 *.dump.age
 *.agekey
 *.age.key
 .recovery-secrets/
 
+# Isolated staging credentials (never commit actual values)
 .env.staging
 .env.staging.*
 !.env.staging.example
 
 /.nexus-evidence/
-/.claude/data/
+# Local Claude data stores can contain private workspace records.
+/.claude/
 
+# TypeScript sidecar build artifacts
 /apps/api-ts/dist/
 /packages/*/dist/
 .turbo/
 .vscode/
+.agents/
+.gemini/
+agent/
+skills-lock.json
+apps/api/data/
 
-*.md
-README*
-docs/
 
+# Python bytecode
+__pycache__/
+*.pyc

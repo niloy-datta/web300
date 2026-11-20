@@ -1,3 +1,8 @@
+# Imports partner-directory Excel workbooks into the local SHL Operations stack
+# through the existing Partner Intelligence pipeline:
+#   detect template -> staging -> normalisation -> duplicate detection -> review queue.
+# Talks to the API inside its container, so large workbooks are not cut off by
+# the web proxy's 30 s timeout. Requires `docker compose up` to be running.
 param(
     [string]$Folder = 'E:\shl\Directory Excel',
     [switch]$PreviewOnly
@@ -7,6 +12,8 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 
+# docker cp misreads Windows drive letters ("C:\x" looks like container "C"),
+# so copy from inside the file's folder using a relative name.
 function Copy-ToApi([string]$LocalPath, [string]$RemotePath) {
     Push-Location -LiteralPath (Split-Path -Parent $LocalPath)
     try { docker cp "./$(Split-Path -Leaf $LocalPath)" "${container}:$RemotePath" | Out-Null; $ok = $LASTEXITCODE -eq 0 }
@@ -33,6 +40,7 @@ $remoteDir = '/tmp/partner-import'
 docker compose exec -T api sh -c "rm -rf $remoteDir && mkdir -p $remoteDir" | Out-Null
 $container = docker compose ps -q api
 
+# Log in as the bootstrap admin. Credentials travel in a short-lived file, never the command line.
 $login = @{ username = (Get-EnvValue 'BOOTSTRAP_ADMIN_USERNAME'); password = (Get-EnvValue 'BOOTSTRAP_ADMIN_PASSWORD') } |
     ConvertTo-Json -Compress
 $loginFile = New-TemporaryFile
@@ -47,6 +55,8 @@ $token = ($auth | ConvertFrom-Json).token
 $results = @()
 try {
     foreach ($file in $files) {
+        # Shell-safe name: the WSL docker shim re-parses arguments, so spaces and ';' break curl.
+        # The name is kept as the batch's source provenance, so it stays recognisable.
         $safeName = ($file.BaseName -replace '[^A-Za-z0-9._-]', '_') + $file.Extension
         $remote = "$remoteDir/$safeName"
         Copy-ToApi $file.FullName $remote

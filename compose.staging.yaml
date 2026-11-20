@@ -1,3 +1,4 @@
+# Synthetic-data staging template only — not a production deployment.
 services:
   db:
     image: postgres:17.6
@@ -25,10 +26,14 @@ services:
       BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:?Set BOOTSTRAP_ADMIN_USERNAME}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set BOOTSTRAP_ADMIN_PASSWORD}
       MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?Set MFA_ENCRYPTION_KEY}
+      MAIL_ENCRYPTION_KEY: ${MAIL_ENCRYPTION_KEY:?Set MAIL_ENCRYPTION_KEY}
       MFA_ENFORCEMENT_ENABLED: "true"
       SHL_DEPLOYMENT_MODE: development
       COMMISSION_AUTHORIZED_USERS: ""
       SHL_WEBSITE_INTAKE_SECRET: ""
+      SHL_STORAGE_ROOT: /app/data/storage
+    volumes:
+      - vault_staging_storage:/app/data/storage
     depends_on:
       db: {condition: service_healthy}
     healthcheck:
@@ -65,6 +70,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 volumes:
   postgres_staging_data:
+  vault_staging_storage:
   caddy_staging_data:
   caddy_staging_config:
 networks:

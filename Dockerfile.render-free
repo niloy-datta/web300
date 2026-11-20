@@ -18,7 +18,11 @@ WORKDIR /app
 COPY --from=api /build/target/*.jar /app/app.jar
 COPY --from=web --chown=node:node /web /app/web
 COPY scripts/start-render-free.sh /app/start-render-free.sh
-RUN chmod 755 /app/start-render-free.sh
+RUN chmod 755 /app/start-render-free.sh \
+ && mkdir -p /app/data/storage \
+ && chown -R node:node /app/data \
+ && chmod 0750 /app/data /app/data/storage
+ENV SHL_STORAGE_ROOT=/app/data/storage
 USER node
 EXPOSE 10000
 ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/app/start-render-free.sh"]

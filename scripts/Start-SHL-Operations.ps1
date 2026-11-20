@@ -1,3 +1,5 @@
+# SHL Operations OS: localhost launcher for Windows PowerShell 5.1+ / PowerShell 7+
+# This script does not modify the GitHub repository or any existing .env file.
 param(
     [ValidateSet('Start','Check','Status','Logs','Stop')]
     [string]$Action = 'Start',

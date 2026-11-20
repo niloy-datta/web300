@@ -1,0 +1,5 @@
+# Append after the existing Operations Compose files to enable passkeys.
+services:
+  api:
+    environment:
+      AUTH_PASSKEY_ORIGIN: ${AUTH_PASSKEY_ORIGIN:?Set the exact HTTPS Operations origin}

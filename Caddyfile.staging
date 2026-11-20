@@ -1,3 +1,4 @@
+# Staging only — DNS must resolve for automatic HTTPS certificates.
 {$SHL_STAGING_DOMAIN} {
   encode zstd gzip
   reverse_proxy web:3000

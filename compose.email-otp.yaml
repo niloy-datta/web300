@@ -1,0 +1,13 @@
+# Add after the existing Compose files for a deployment using Gmail OTP.
+services:
+  api:
+    environment:
+      AUTH_EMAIL_OTP_USERNAME: ${AUTH_EMAIL_OTP_USERNAME:?Set the OTP target username}
+      AUTH_EMAIL_OTP_RECIPIENT: ${AUTH_EMAIL_OTP_RECIPIENT:?Set the trusted OTP recipient}
+      AUTH_EMAIL_OTP_HMAC_KEY: ${AUTH_EMAIL_OTP_HMAC_KEY:?Set a dedicated 32-byte hex key}
+      AUTH_EMAIL_OTP_GMAIL_USERNAME: ${AUTH_EMAIL_OTP_GMAIL_USERNAME:?Set the Gmail sender}
+      AUTH_EMAIL_OTP_GMAIL_APP_PASSWORD: ${AUTH_EMAIL_OTP_GMAIL_APP_PASSWORD:?Set the Google App Password}
+    networks:
+      email_otp_egress: {}
+networks:
+  email_otp_egress: {}

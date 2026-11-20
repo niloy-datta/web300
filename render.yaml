@@ -1,10 +1,19 @@
+# Free preview: Java API is loopback-only within the web container.
+# Render free PostgreSQL expires 30 days after creation; the blueprint
+# recreates it under the same name when it is gone.
+databases:
+  - name: shl-operations-staging-db
+    databaseName: shl_operations
+    user: shl_operations
+    region: singapore
+    plan: free
 services:
   - type: web
     name: shl-nexus-free
     runtime: docker
     region: singapore
     plan: free
-    branch: deploy/render-authenticated
+    branch: main
     dockerfilePath: Dockerfile.render-free
     dockerContext: .
     healthCheckPath: /login
@@ -33,3 +42,21 @@ services:
         generateValue: true
       - key: COMMISSION_AUTHORIZED_USERS
         value: ""
+      # One login per role (username = role in lower case). Render generates
+      # each password; read it from the service's Environment page.
+      - key: ROLE_ACCOUNT_CEO_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_MD_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_IT_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_MANAGEMENT_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_BD_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_SOURCING_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_LOGISTICS_PASSWORD
+        generateValue: true
+      - key: ROLE_ACCOUNT_FINANCE_PASSWORD
+        generateValue: true

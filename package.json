@@ -6,14 +6,22 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "lint": "eslint apps/api-ts packages --max-warnings=0"
+    "lint": "eslint apps/api-ts packages --max-warnings=0",
+    "web:install": "npm --prefix apps/web ci --no-audit --no-fund",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:verify": "npm --prefix apps/web test && npm --prefix apps/web run typecheck && npm --prefix apps/web run lint",
+    "website:install": "npm --prefix apps/website ci --no-audit --no-fund",
+    "website:dev": "npm --prefix apps/website run dev -- -p 3100",
+    "website:verify": "npm --prefix apps/website run lint && npm --prefix apps/website run typecheck && npm --prefix apps/website test",
+    "website:build": "npm --prefix apps/website run build",
+    "api:verify": "mvn -B -f apps/api/pom.xml verify"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
     "turbo": "2.11.7",
     "typescript": "5.9.3",
-    "@eslint/js": "10.0.1",
-    "eslint": "10.14.0",
-    "globals": "17.14.0",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.73.0"
   }
 }
