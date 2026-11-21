@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Local/development backup only. Never put database dumps in public GitHub repositories.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077

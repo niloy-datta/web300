@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Read-only GitHub release checks. Does not authorize production use.
 set -euo pipefail
 
 REPO="${SHL_GITHUB_REPO:-niloy-datta/shl-operations}"

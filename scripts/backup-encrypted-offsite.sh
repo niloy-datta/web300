@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Encrypt in transit through a pipe; never write a plaintext dump to the host disk.
+# This command is a building block, not a backup schedule or tested disaster recovery.
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
@@ -21,9 +23,11 @@ tmpdir="$(mktemp -d)"
 trap 'rm -rf -- "$tmpdir"' EXIT
 archive="$tmpdir/backup.dump.age"
 key="$prefix/$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 8).dump.age"
+# Any pg_dump or age error aborts the upload because pipefail is set.
 docker compose exec -T db sh -c 'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc --no-owner --no-acl' \
   | age -r "$recipient" > "$archive"
 [[ -s "$archive" ]] || die "Encrypted backup is empty"
+# Reject buckets where versioning is disabled.
 versioning="$(aws s3api get-bucket-versioning --bucket "$bucket" --query Status --output text)"
 [[ "$versioning" == "Enabled" ]] || die "S3 bucket versioning must be Enabled"
 aws s3 cp "$archive" "s3://$bucket/$key" --no-progress \
