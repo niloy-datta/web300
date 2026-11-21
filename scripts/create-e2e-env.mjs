@@ -14,4 +14,12 @@ const content = {
 writeFileSync(target, Object.entries(content).map(([key, value]) => `${key}=${value}`).join("\n") + "\n", {
   flag: "wx", mode: 0o600,
 });
+
+if (process.env.GITHUB_ACTIONS === "true")
+{
+  for (const secret of [content.POSTGRES_PASSWORD, password, content.MFA_ENCRYPTION_KEY])
+  {
+    console.log(`::add-mask::${secret}`);
+  }
+}
 console.log("Created private synthetic .env.e2e; existing files are never overwritten.");
