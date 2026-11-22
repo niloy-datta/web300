@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Pre-deployment configuration gate. This is NOT a security certification.
 set -euo pipefail
 
 failures=0
@@ -36,6 +37,7 @@ else
   fail "Docker Compose v2 is not installed"
 fi
 
+# Presence/format only; does not prove secrets are stored or rotated safely.
 if [[ -f .env ]]; then
   for key in POSTGRES_PASSWORD BOOTSTRAP_ADMIN_PASSWORD MFA_ENCRYPTION_KEY; do
     value=$(sed -n "s/^$key=//p" .env | tail -n 1 | tr -d '\r')
@@ -57,4 +59,4 @@ if (( failures )); then
   exit 1
 fi
 echo "Local configuration checks passed. PRODUCTION RELEASE IS STILL BLOCKED"
-echo "until the independent approvals in docs/production-release-gates.md are completed."
+echo "until the independent production release approvals are completed."
