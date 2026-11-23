@@ -5,6 +5,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 cat > "$TMP/gh" <<'MOCK'
+#!/usr/bin/env bash
 set -euo pipefail
 if [[ "${1:-}" == auth && "${2:-}" == status ]]; then
   [[ "${MOCK_AUTH:-ok}" == ok ]]
