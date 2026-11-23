@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Restores a local development archive to a disposable, isolated Postgres container.
+# Does not connect to or modify any existing SHL database.
 set -euo pipefail
 if [[ $# -ne 1 || ! -f "$1" ]]; then
   echo "Usage: bash scripts/restore-drill-local.sh backups/<archive>.dump" >&2

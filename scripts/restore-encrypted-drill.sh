@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Restore an encrypted archive into a disposable, offline PostgreSQL instance only.
 set -euo pipefail
 umask 077
 die() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
@@ -22,6 +23,7 @@ for (( i=0; i<45; i++ )); do
   sleep 1
 done
 [[ "$ready" -eq 1 ]] || die "Disposable database failed to start"
+# Decrypted data exists only in a pipe and the disposable database container.
 age -d -i "$identity" "$archive" | docker exec -i "$container" \
   pg_restore -U postgres -d postgres --no-owner --no-acl --exit-on-error
 count="$(docker exec "$container" psql -U postgres -d postgres -Atqc "
