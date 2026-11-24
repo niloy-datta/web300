@@ -15,7 +15,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - name: Check public preview scripts
-        run: node --check ../../docs/demo/demo.js && node --check ../../docs/demo/enterprise.js
+        run: node --check ../../apps/preview/demo.js && node --check ../../apps/preview/enterprise.js
       - run: npm run build
         env:
           SESSION_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -35,7 +35,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate recovery scripts
-        run: bash -n scripts/backup-local.sh scripts/restore-drill-local.sh scripts/predeploy-check.sh scripts/backup-encrypted-offsite.sh scripts/restore-encrypted-drill.sh
+        run: bash -n scripts/backup-local.sh scripts/restore-drill-local.sh scripts/predeploy-check.sh scripts/backup-encrypted-offsite.sh scripts/restore-encrypted-drill.sh scripts/ci-compose-diagnostics.sh scripts/backup-vault-bundle.sh scripts/restore-vault-drill.sh
+      - name: Verify vault bundle manifest handling
+        run: bash scripts/tests/test-vault-manifest.sh
+      - name: Verify safe vault archive extraction
+        run: python3 -m unittest discover -s scripts/tests -p test_safe_vault_extract.py
+      - name: Verify recoverable deleted document backups
+        run: bash scripts/tests/test-vault-deleted-restore.sh
+      - name: Verify vault backup publication
+        run: bash scripts/tests/test-vault-backup-publication.sh
       - name: Validate isolated staging topology (synthetic env)
         env:
           SHL_STAGING_DOMAIN: staging.example.test
@@ -45,6 +53,7 @@ jobs:
           BOOTSTRAP_ADMIN_USERNAME: staging_admin
           BOOTSTRAP_ADMIN_PASSWORD: synthetic-only-separate-password-not-real
           MFA_ENCRYPTION_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          MAIL_ENCRYPTION_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
         run: |
           docker compose -f compose.staging.yaml config --format json | python3 -c '
           import json,sys
@@ -57,6 +66,10 @@ jobs:
           assert cfg["web"]["environment"]["SHL_PUBLIC_ORIGIN"] == "https://staging.example.test"
           assert cfg["api"]["environment"]["SHL_WEBSITE_INTAKE_SECRET"] == ""
           assert cfg["api"]["environment"]["COMMISSION_AUTHORIZED_USERS"] == ""
+          assert cfg["api"]["environment"]["MAIL_ENCRYPTION_KEY"] == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          assert cfg["api"]["environment"]["SHL_STORAGE_ROOT"] == "/app/data/storage"
+          assert any(v.get("type") == "volume" and v.get("target") == "/app/data/storage"
+                     for v in cfg["api"].get("volumes", [])), "Vault binaries must live on a named volume"
           '
 
   api-ts:

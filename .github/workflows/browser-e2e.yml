@@ -41,6 +41,9 @@ jobs:
         run: |
           mkdir -p apps/web/test-results
           docker compose --env-file .env.e2e -f compose.yaml -f compose.e2e.yaml logs --no-color > apps/web/test-results/compose.log 2>&1 || true
+      - name: Report container state, health checks and API startup errors
+        if: failure()
+        run: bash scripts/ci-compose-diagnostics.sh apps/web/test-results/compose-diagnostics --env-file .env.e2e -f compose.yaml -f compose.e2e.yaml
       - name: Upload synthetic test reports, failure screenshots and traces
         if: always()
         uses: actions/upload-artifact@v4

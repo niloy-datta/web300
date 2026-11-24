@@ -1,0 +1,82 @@
+name: Website
+
+on:
+  pull_request:
+    paths:
+      - 'apps/website/**'
+      - 'infra/docker/website-cms.Dockerfile'
+      - 'scripts/website-docker-smoke.sh'
+      - 'compose.yaml'
+      - '.github/workflows/website.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/website/**'
+      - 'infra/docker/website-cms.Dockerfile'
+      - 'scripts/website-docker-smoke.sh'
+      - 'compose.yaml'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, typecheck, test (incl. CRM bridge + CMS) and build
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/website } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Production static export (root domain)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_SITE_URL: https://shlshl.com/
+      - name: Static export is complete
+        run: test -s out/index.html && test -s out/admin/index.html && grep -q 'Staff Login' out/index.html
+      - name: Committed CMS server build matches its source
+        run: git diff --exit-code -- ops/vps-cms/dist
+      - name: Shell scripts parse
+        run: bash -n ops/vps-cms/build.sh ops/vps-cms/sync.sh ops/hostinger/sync.sh ops/vps-cms/local/cms-build-local.sh ../../scripts/website-docker-smoke.sh
+
+  docker:
+    name: Docker integration (website + CMS publish/persistence)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose config is valid with and without the website profile
+        env: { POSTGRES_DB: x, POSTGRES_USER: x, POSTGRES_PASSWORD: x, BOOTSTRAP_ADMIN_USERNAME: x, BOOTSTRAP_ADMIN_PASSWORD: x }
+        run: |
+          docker compose config --quiet
+          docker compose --profile website config --quiet
+          docker compose --profile website config --format json | python3 -c '
+          import json,sys
+          s=json.load(sys.stdin)["services"]
+          for name in ("website","web"):
+              for p in s[name].get("ports",[]):
+                  assert p.get("host_ip")=="127.0.0.1", f"{name} must publish on loopback only: {p}"
+          assert not s["website-cms"].get("ports"), "CMS must not publish ports"
+          assert not s["db"].get("ports") and not s["api"].get("ports"), "DB/API must stay private"
+          '
+      - name: Website Docker smoke test
+        env: { POSTGRES_DB: x, POSTGRES_USER: x, POSTGRES_PASSWORD: x, BOOTSTRAP_ADMIN_USERNAME: x, BOOTSTRAP_ADMIN_PASSWORD: x }
+        run: bash scripts/website-docker-smoke.sh
+      - name: Logs on failure
+        if: failure()
+        env: { POSTGRES_DB: x, POSTGRES_USER: x, POSTGRES_PASSWORD: x, BOOTSTRAP_ADMIN_USERNAME: x, BOOTSTRAP_ADMIN_PASSWORD: x }
+        run: docker compose --profile website logs --no-color website website-cms

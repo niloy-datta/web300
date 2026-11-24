@@ -16,14 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build, boot and smoke-test disposable app
+      - name: Create disposable synthetic configuration
         shell: bash
         run: |
           set -euo pipefail
-          trap 'docker compose down -v --remove-orphans >/dev/null 2>&1 || true; rm -f .env' EXIT
           db_pass="$(openssl rand -hex 24)"
           admin_pass="$(openssl rand -hex 24)"
           mfa_key="$(openssl rand -hex 32)"
+          # Generated in-job, so GitHub cannot mask them automatically.
+          echo "::add-mask::$db_pass"
+          echo "::add-mask::$admin_pass"
+          echo "::add-mask::$mfa_key"
           {
             printf 'POSTGRES_DB=shl_integration\nPOSTGRES_USER=shl_test\n'
             printf 'POSTGRES_PASSWORD=%s\n' "$db_pass"
@@ -33,6 +36,10 @@ jobs:
             printf 'SHL_DEPLOYMENT_MODE=development\n'
           } > .env
           chmod 600 .env
+      - name: Build and boot disposable stack
+        shell: bash
+        run: |
+          set -euo pipefail
           docker compose up -d --build
           ready=0
           for i in $(seq 1 90); do
@@ -43,11 +50,39 @@ jobs:
             sleep 2
           done
           if [[ "$ready" -ne 1 ]]; then
-            docker compose ps
             echo "Test app did not become ready" >&2
             exit 1
           fi
+      - name: Run MFA, workspace and Document Vault smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          admin_pass="$(grep '^BOOTSTRAP_ADMIN_PASSWORD=' .env | cut -d= -f2-)"
           SHL_TEST_ADMIN_USERNAME=integration_admin \
           SHL_TEST_ADMIN_PASSWORD="$admin_pass" \
           SHL_TEST_BASE_URL=http://127.0.0.1:3000 \
             node --test scripts/staging-auth-smoke.test.mjs
+      - name: Back up database and vault binaries, then prove an isolated restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/backup-vault-bundle.sh "$RUNNER_TEMP/vault-bundle"
+          VAULT_DRILL_MIN_VERSIONS=2 bash scripts/restore-vault-drill.sh "$RUNNER_TEMP/vault-bundle"
+      - name: Collect service diagnostics
+        if: failure()
+        shell: bash
+        run: bash scripts/ci-compose-diagnostics.sh compose-diagnostics
+      - name: Upload service diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-smoke-diagnostics-${{ github.run_id }}
+          path: compose-diagnostics/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Remove disposable stack and credentials
+        if: always()
+        shell: bash
+        run: |
+          docker compose down -v --remove-orphans || true
+          rm -f .env

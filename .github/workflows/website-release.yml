@@ -1,0 +1,47 @@
+name: Website release artifact
+
+# Manual only. Builds the root-domain static export as a downloadable artifact for review or a
+# controlled Hostinger/AWS upload. It deploys nothing: production still builds from shl-global
+# on the Hostinger VPS until the monorepo cutover is approved.
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: Canonical site URL
+        default: https://shlshl.com/
+      staff_portal_url:
+        description: Staff Login target ('' hides the link)
+        default: https://ops.shlshl.com/login
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/website } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_SITE_URL: ${{ inputs.site_url }}
+          NEXT_PUBLIC_STAFF_PORTAL_URL: ${{ inputs.staff_portal_url }}
+          NEXT_PUBLIC_LEAD_API: ${{ vars.LEAD_API }}
+          NEXT_PUBLIC_LEAD_DELIVERY: ${{ vars.LEAD_DELIVERY }}
+          NEXT_PUBLIC_ANALYTICS_API: ${{ vars.ANALYTICS_API }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+      - run: test -s out/index.html && test -s out/admin/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-static-${{ github.sha }}
+          path: apps/website/out
+          retention-days: 30
