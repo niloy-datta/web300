@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 
-
+// Called only by the loopback-only, disposable-stack MFA smoke test.
 export async function verifyWorkspace({ api, cookie, password, sessionCookie, totp })
 {
   const pages = ["/workspace", "/workspace?view=customers", "/workspace?view=suppliers",
