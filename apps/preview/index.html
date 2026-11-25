@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1930" />
+  <meta name="description" content="Read-only visual preview of the SHL International Operations OS." />
+  <title>SHL Operations OS — Interface preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace sidebar">
+      <div class="brand-row"><div class="brand-emblem" aria-hidden="true">S</div><div><div class="brand">SHL<span>.</span></div><div class="brand-description">INTERNATIONAL</div></div></div>
+      <div class="workspace-pill"><span class="pill-dot"></span> OPERATIONS OS <span class="separator">/</span> PREVIEW</div>
+      <nav aria-label="Main navigation">
+        <p class="nav-heading">WORKSPACE</p>
+        <button class="nav-item selected" data-view="overview" aria-current="page"><span class="nav-symbol" aria-hidden="true">▦</span>Overview<span class="active-indicator"></span></button>
+        <button class="nav-item" data-view="customers"><span class="nav-symbol" aria-hidden="true">♙</span>Customers</button>
+        <button class="nav-item" data-view="suppliers"><span class="nav-symbol" aria-hidden="true">◇</span>Suppliers</button>
+        <p class="nav-heading future-heading">TRADING OPERATIONS</p>
+        <button class="nav-item" data-view="rfqs"><span class="nav-symbol" aria-hidden="true">▤</span>RFQ &amp; Sourcing<small class="live-chip">VIEW</small></button>
+        <p class="nav-heading future-heading">COMING NEXT</p>
+        <div class="nav-item planned"><span class="nav-symbol" aria-hidden="true">⬡</span>Procurement<small>SOON</small></div>
+        <div class="nav-item planned"><span class="nav-symbol" aria-hidden="true">♧</span>Shipments<small>SOON</small></div>
+        <div class="nav-item planned"><span class="nav-symbol" aria-hidden="true">▥</span>Finance<small>SOON</small></div>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-status">◇ &nbsp; Read-only interface demo</div><div class="account-row"><div class="avatar">P</div><div><strong>Preview mode</strong><small>No user session</small></div></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">SHL Operations <span>/</span> <strong id="crumb">Overview</strong></div><div style="display:flex;align-items:center;gap:16px"><a class="repo-link" href="./enterprise.html" style="background:#0d3544;color:#a9fbe0;border-radius:8px;padding:10px 13px">New enterprise experience ↗</a><a class="repo-link" href="https://github.com/niloy-datta/shl-operations" target="_blank" rel="noopener noreferrer">View source ↗</a></div></header>
+      <div class="content">
+        <div class="preview-banner" role="note"><span class="preview-dot"></span><strong>INTERFACE PREVIEW</strong><span>Read-only · No login, API, customer records, or storage</span></div>
+        <div id="overview" class="screen">
+          <section class="welcome-hero"><div class="hero-content"><p class="hero-kicker"><span></span> SHL INTERNATIONAL · OPERATIONS CONTROL</p>
+            <h1>One workspace.<br><em>Every connection.</em></h1>
+            <p>Bring customers, suppliers, and future trade workflows together in one focused operations hub.</p>
+            <div class="hero-buttons"><button class="hero-button" data-go="customers">Explore customers →</button><button class="hero-link" data-go="suppliers">View suppliers →</button></div>
+          </div><div class="hero-art" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="ring ring-three"></div><div class="hero-core">SHL<small>GLOBAL OPERATIONS</small></div><div class="node node-one"></div><div class="node node-two"></div></div></section>
+          <div class="section-head"><div><p class="overline">APPLICATION DATA</p><h2>At a glance</h2></div><span class="quiet-label">No live connection</span></div>
+          <div class="metric-grid">
+            <article class="metric"><div class="metric-head">TOTAL RELATIONSHIPS <span class="metric-icon">▤</span></div><strong>—</strong><small>Unavailable in static preview</small></article>
+            <article class="metric"><div class="metric-head">CUSTOMERS <span class="metric-icon">♙</span></div><strong>—</strong><small>Requires live database</small></article>
+            <article class="metric"><div class="metric-head">SUPPLIERS <span class="metric-icon">◇</span></div><strong>—</strong><small>Requires live database</small></article>
+            <article class="metric"><div class="metric-head">RFQ PIPELINE <span class="metric-icon">▤</span></div><strong>—</strong><small>Internal sourcing workspace</small></article>
+          </div>
+          <div class="overview-columns">
+            <section class="surface mix-panel"><div class="surface-top"><div><p class="overline">RELATIONSHIP MIX</p><h2>Network composition</h2></div><span class="quiet-tag">NO SAMPLE DATA</span></div>
+              <div class="mix-row"><div class="mix-icon blue">♙</div><div class="mix-content"><div><strong>Customers</strong><span>—</span></div><div class="track"></div></div></div>
+              <div class="mix-row"><div class="mix-icon green">◇</div><div class="mix-content"><div><strong>Suppliers</strong><span>—</span></div><div class="track"></div></div></div>
+              <p class="surface-note">Real counts and composition will appear in the full application after signing in.</p>
+            </section>
+            <section class="surface quick-panel"><div class="surface-top"><div><p class="overline">QUICK ACTIONS</p><h2>Explore the workspace</h2></div></div>
+              <button class="quick-action" data-go="customers"><span class="quick-icon blue">♙</span><span><strong>Customer directory</strong><small>Preview the customer module</small></span><span class="quick-arrow">→</span></button>
+              <button class="quick-action" data-go="suppliers"><span class="quick-icon green">◇</span><span><strong>Supplier directory</strong><small>Preview the supplier module</small></span><span class="quick-arrow">→</span></button>
+              <button class="quick-action" data-go="rfqs"><span class="quick-icon green">▤</span><span><strong>RFQ sourcing desk</strong><small>Explore the supplier quotation workflow</small></span><span class="quick-arrow">→</span></button>
+            </section>
+          </div>
+        </div>
+
+        <div id="rfqs" class="screen" hidden>
+          <section class="rfq-hero">
+            <div class="rfq-hero-copy">
+              <p class="hero-kicker"><span></span> SHL INTERNATIONAL · TRADING DESK</p>
+              <h1>Source smarter.<br><em>Quote with confidence.</em></h1>
+              <p>Manage customer RFQs, collect supplier quotations and review offers within one structured sourcing pipeline.</p>
+              <div class="rfq-note">READ-ONLY WORKFLOW PREVIEW <span>•</span> No company records are displayed</div>
+            </div>
+            <div class="rfq-hero-art" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="rfq-art-center">RFQ<small>CONTROL</small></div></div>
+          </section>
+          <div class="section-head"><div><p class="overline">TRADING OPERATIONS</p><h2>From inquiry to sourcing decision</h2></div><span class="quiet-label">Workflow available in private app</span></div>
+          <div class="rfq-flow">
+            <article><span class="rfq-step">01</span><strong>Customer inquiry</strong><p>Capture specifications, quantity, currency and target date.</p></article>
+            <article><span class="rfq-step">02</span><strong>Supplier sourcing</strong><p>Record supplier pricing, minimum order quantity and lead time.</p></article>
+            <article><span class="rfq-step">03</span><strong>Offer comparison</strong><p>Compare offers in one RFQ currency, with sourcing context.</p></article>
+            <article><span class="rfq-step">04</span><strong>Ready to quote</strong><p>Move the request through controlled workflow statuses.</p></article>
+          </div>
+          <div class="section-head"><div><p class="overline">INTERFACE PREVIEW</p><h2>RFQ pipeline</h2></div><span class="quiet-tag">NO SAMPLE DATA</span></div>
+          <section class="surface rfq-table"><div class="table-toolbar"><div><h2>Sourcing requests</h2><p class="muted">Customer-linked enquiries and supplier offers</p></div><span class="fake-search">⌕ &nbsp; Search within private application</span></div>
+            <div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>CUSTOMER / REQUEST</th><th>QUANTITY</th><th>SUPPLIER OFFERS</th><th>DEADLINE</th><th>STATUS</th></tr></thead></table></div>
+            <div class="empty"><div class="empty-icon">▤</div><h3>RFQ sourcing module</h3><p>Real customer inquiries, supplier prices, and business activities remain inside the authenticated SHL application. This preview does not connect to its database.</p></div>
+          </section>
+          <div class="rfq-next"><strong>Next modules</strong><span>Procurement &amp; POs</span><span>Shipment milestones</span><span>Invoicing &amp; approvals</span><span>Staff roles &amp; audit controls</span></div>
+        </div>
+        <div id="directory" class="screen" hidden>
+          <div class="page-heading"><div><p class="overline">RELATIONSHIP MANAGEMENT / <span id="directory-category">CUSTOMERS</span></p><h1 id="directory-title">Customers<span>.</span></h1><p class="muted" id="directory-subtitle">Keep every customer relationship organized and accessible.</p></div>
+            <button class="primary" disabled title="Creating records requires the authenticated application">+ Add record</button></div>
+          <div class="directory-summary"><div class="summary-icon">◇</div><div><p class="overline">DIRECTORY TOTAL</p><strong>—</strong></div><span>No live connection</span></div>
+          <section class="surface table-panel"><div class="table-toolbar"><div><h2 id="table-heading">Customers directory</h2><p class="muted">Preview only · No records loaded</p></div><div class="fake-search">⌕ &nbsp; Search available in full app</div></div>
+            <div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>COUNTRY</th><th>ADDED</th><th>ACTION</th></tr></thead></table></div>
+            <div class="empty"><div class="empty-icon">◇</div><h3>No data in preview mode</h3><p id="directory-empty">Customer records are stored only by the authenticated application. This public preview does not fetch or display them.</p></div>
+            <div class="table-footer">Read only <span>Full application required for editing and exports</span></div>
+          </section>
+        </div>
+        <footer class="site-footer">SHL Operations OS <span>·</span> Public visual preview only. It is not connected to production systems.</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
